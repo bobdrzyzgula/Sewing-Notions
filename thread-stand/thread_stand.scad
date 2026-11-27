@@ -272,14 +272,19 @@ module base() {
         // the cap's hole: thread, and a counterbore for its rim
         translate([0, 0, -eps])
             trapezoidal_threaded_rod(d = cap_d, l = cap_len + 1 + 2 * eps, pitch = cap_pitch, thread_angle = 90,
-                thread_depth = cap_dep, starts = 2, internal = true, bevel1 = true, bevel2 = false,
+                thread_depth = cap_dep, starts = 2, internal = true, bevel1 = false, bevel2 = false,
                 $slop = thread_slop, anchor = BOTTOM, $fn = 128);
+        // chamfer the thread's mouth (by hand: BOSL2's own lead-in is too long for so short a thread in some versions)
+        translate([0, 0, cap_lip_t + 0.2 - eps])
+            cylinder(d1 = cap_d + 2 * thread_slop + 1, d2 = cap_d - 2 * cap_dep, h = cap_dep + 0.5 + eps);
         translate([0, 0, -eps]) cylinder(r = cap_r + cap_lip + 0.3, h = cap_lip_t + 0.2 + eps);
         // the post's socket
         translate([0, 0, base_h - post_thread_len - 1])
             trapezoidal_threaded_rod(d = post_thread_d, l = post_thread_len + 1 + eps, pitch = post_thread_pitch,
-                thread_angle = 90, thread_depth = pt_dep, starts = 1, internal = true, bevel1 = false, bevel2 = true,
+                thread_angle = 90, thread_depth = pt_dep, starts = 1, internal = true, bevel1 = false, bevel2 = false,
                 $slop = thread_slop, anchor = BOTTOM);
+        translate([0, 0, base_h - pt_dep - 0.5])
+            cylinder(d1 = post_thread_d - 2 * pt_dep, d2 = post_thread_d + 2 * thread_slop + 1, h = pt_dep + 0.5 + eps);
         // the rod's socket
         translate([mast_x, 0, base_h - rod_socket]) cylinder(d = rod_d + rod_clear_base, h = rod_socket + eps);
         translate([mast_x, 0, base_h - 0.8]) cylinder(d1 = rod_d + rod_clear_base, d2 = rod_d + rod_clear_base + 1.6, h = 0.8 + eps);
@@ -316,9 +321,13 @@ module cap() {
     difference() {
         union() {
             cylinder(r = cap_r + cap_lip, h = cap_lip_t);
-            translate([0, 0, cap_lip_t - eps])
-                trapezoidal_threaded_rod(d = cap_d, l = cap_len - cap_lip_t + 0.5, pitch = cap_pitch, thread_angle = 90,
-                    thread_depth = cap_dep, starts = 2, bevel1 = false, bevel2 = true, anchor = BOTTOM, $fn = 128);
+            intersection() {
+                translate([0, 0, cap_lip_t - eps])
+                    trapezoidal_threaded_rod(d = cap_d, l = cap_len - cap_lip_t + 0.5, pitch = cap_pitch, thread_angle = 90,
+                        thread_depth = cap_dep, starts = 2, bevel1 = false, bevel2 = false, anchor = BOTTOM, $fn = 128);
+                // chamfer the top end
+                cylinder(r1 = cap_r - cap_dep + cap_len + 0.5, r2 = cap_r - cap_dep, h = cap_len + 0.5);
+            }
         }
         // hollow, to save plastic, leaving a 3 mm floor and wall
         translate([0, 0, 3]) cylinder(r = cap_r - cap_dep - 3, h = cap_len);
@@ -340,9 +349,14 @@ module post() {
                                [[tip_r, post_h - tip_r]],
                                [for (a = [10 : 10 : 90]) [tip_r * cos(a), post_h - tip_r + tip_r * sin(a)]],
                                [[0, post_h]]));
-            translate([0, 0, -post_thread_len])
-                trapezoidal_threaded_rod(d = post_thread_d, l = post_thread_len + eps, pitch = post_thread_pitch,
-                    thread_angle = 90, thread_depth = pt_dep, starts = 1, bevel1 = true, bevel2 = false, anchor = BOTTOM);
+            intersection() {
+                translate([0, 0, -post_thread_len])
+                    trapezoidal_threaded_rod(d = post_thread_d, l = post_thread_len + eps, pitch = post_thread_pitch,
+                        thread_angle = 90, thread_depth = pt_dep, starts = 1, bevel1 = false, bevel2 = false, anchor = BOTTOM);
+                // chamfer the bottom end
+                translate([0, 0, -post_thread_len])
+                    cylinder(d1 = post_thread_d - 2 * pt_dep - 1, d2 = post_thread_d + 2 * (post_thread_len + 1), h = post_thread_len + 1);
+            }
         }
         if (post_pin_d > 0)
             translate([0, 0, -post_thread_len - eps]) cylinder(d = post_pin_d, h = post_h + post_thread_len - 3);
