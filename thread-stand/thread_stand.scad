@@ -9,13 +9,16 @@
 // from 20 mm at the base to a 5 mm tip: anything with a core from 5 to
 // 20 mm drops down until it wedges. A sleeve over the post's lower part
 // (the adapter) takes cores from 20 to 40 mm. The base is hollow, for
-// ballast, behind a threaded cap underneath. The guide is a printed arm
-// with a rounded eye, on a collar that slides on a bought steel rod and
-// locks with a hand knob.
+// ballast, behind a threaded cap underneath. The thread runs up through a
+// closed ring, standing upright at the end of an arm over the post. The arm
+// is on a mast of two printed sections that slide along a dovetail (the
+// default), or on a collar that slides on a bought steel rod. Each locks
+// with a hand knob.
 //
-// Parts: base, cap, post, adapter, guide, knob (two), rod_cap.
-// Bought: a 1/4" (or 6 mm) steel rod about 400 mm long, two M5 x 20 hex
-// bolts and two M5 hex nuts, and ballast.
+// Parts: base, cap, post, adapter, knob (two); and pole_lower and
+// pole_upper, or guide and rod_cap for the rod.
+// Bought: two M5 x 20 hex bolts and two M5 hex nuts, ballast, and for the
+// rod mast a 1/4" (or 6 mm) steel rod.
 //
 // Designed, and written, by Claude (Anthropic) at Robert Drzyzgula's
 // direction. Requires BOSL2 (for the threads).
@@ -25,9 +28,9 @@ include <BOSL2/threading.scad>
 
 /* [Output] */
 // What to render: one part, all parts laid out, or the assembled stand
-part = "assembly"; // [assembly, cutaway, all, base, cap, post, adapter, guide, knob, rod_cap]
-// Height of the guide's collar foot in the assembly views, above the table
-show_guide_z = 230; // [36 : 5 : 420]
+part = "assembly"; // [assembly, cutaway, all, base, cap, post, adapter, pole_lower, pole_upper, guide, knob, rod_cap]
+// Height of the upper pole's foot (printed mast) or the guide's collar (rod) in the assembly views
+show_guide_z = 150; // [36 : 5 : 420]
 // Show a ghost spool in the assembly views
 show_spool = true;
 // Show the adapter in the assembly views
@@ -109,33 +112,55 @@ post_thread_pitch = 2.5; // [1 : 0.25 : 4]
 // Thread clearance (BOSL2 $slop)
 thread_slop = 0.15; // [0 : 0.01 : 0.5]
 
-/* [Rod and guide] */
-// Steel rod diameter (1/4" = 6.35)
+/* [Mast] */
+// The mast that carries the thread guide: two printed poles sliding on a dovetail, or a bought steel rod
+mast = "printed"; // [printed, rod]
+// Depth of the mast's socket in the base
+mast_socket = 30; // [10 : 1 : 55]
+
+/* [Printed mast] */
+// Length of each pole
+pole_len = 250; // [120 : 1 : 255]
+// Least overlap of the two poles (the lower pole is marked there)
+pole_min_overlap = 60; // [30 : 1 : 150]
+// Pole size: along the arm (X)
+pole_d = 20; // [12 : 0.5 : 30]
+// Pole size: across the arm (Y); the two poles side by side are twice this
+pole_t = 14; // [10 : 0.5 : 25]
+// Dovetail: width at its root
+dove_w = 8; // [4 : 0.5 : 14]
+// Dovetail: depth
+dove_dt = 4; // [2 : 0.25 : 7]
+// Dovetail: flank angle from the pole's face (60 prints well)
+dove_ang = 60; // [45 : 1 : 75]
+// Dovetail: clearance at each flank
+dove_clear = 0.25; // [0.05 : 0.05 : 0.6]
+// Clearance of the lower pole in the base's socket
+pole_clear = 0.3; // [0.1 : 0.05 : 0.8]
+
+/* [Steel rod] */
+// Rod diameter (1/4" = 6.35)
 rod_d = 6.35; // [4 : 0.05 : 10]
 // Rod length
-rod_len = 400; // [200 : 5 : 1000]
+rod_len = 400; // [150 : 5 : 1000]
 // Clearance in the base socket (snug)
 rod_clear_base = 0.2; // [0 : 0.05 : 1]
 // Clearance in the sliding collar
 rod_clear_collar = 0.4; // [0.1 : 0.05 : 1]
-// Depth of the rod's socket in the base
-rod_socket = 30; // [10 : 1 : 55]
 // Collar height
 collar_h = 30; // [15 : 1 : 60]
-// Collar diameter
-collar_d = 26; // [18 : 0.5 : 40]
-// Guide arm width
-arm_w = 12; // [6 : 0.5 : 20]
-// Guide arm thickness (also the eye's)
+
+/* [Guide arm and ring] */
+// Arm thickness, across (Y): also the ring's
 arm_t = 8; // [4 : 0.5 : 15]
-// Diameter of the pad around the eye
-eye_pad_d = 20; // [10 : 0.5 : 30]
-// Narrowest diameter of the eye
-eye_d = 3.5; // [2 : 0.25 : 8]
-// A slot to slip the thread into the eye from the side
-eye_slot = true;
-// Slot width
-eye_slot_w = 1.2; // [0.6 : 0.1 : 2.5]
+// Arm depth, top to bottom
+arm_h = 10; // [6 : 0.5 : 20]
+// Inside diameter of the ring, at its narrowest
+eye_d = 10; // [4 : 0.5 : 20]
+// Width of the ring round it
+ring_w = 4; // [2.5 : 0.25 : 8]
+// Gusset under the arm, where it meets the mast
+gusset = 15; // [0 : 1 : 30]
 
 /* [Hardware] */
 // Bolt (M5): clearance hole diameter
@@ -151,16 +176,32 @@ head_t = 3.5; // [2 : 0.1 : 6]
 // Knob diameter
 knob_d = 26; // [14 : 0.5 : 40]
 // Knob height
-knob_h = 12; // [6 : 0.5 : 20]
+knob_h = 10; // [6 : 0.5 : 20]
 
 /* [Hidden] */
 $fn = 96;
 eps = 0.01;
 
 // ------------------------------------------------------------------ derived
+printed = mast == "printed";
 rod_r   = rod_d / 2;
-mast_x  = max_spool_d / 2 + spool_rod_clear + rod_r;      // rod axis from the post's
-boss_r  = rod_r + rod_clear_base / 2 + 1 + nut_t + 3.5;   // rod, gap, nut slot, wall
+mh      = printed ? pole_d / 2 : rod_r;                      // the mast's half-size along X
+mast_x  = max_spool_d / 2 + spool_rod_clear + mh;           // mast axis from the post's
+nut_gap = 1.2;                                              // from the mast's face to the nut
+lock_out = mh + nut_gap + nut_t + 3.5;                      // mast axis to the boss's outer face
+// Printed mast, across (Y): the ring centered on the post, flush with the
+// upper pole's outer face; the lower pole beside it
+yu1     = arm_t / 2;
+yu0     = yu1 - pole_t;
+yl0     = yu0 - pole_t;
+// Rod: the collar block round the rod, and the rod placed so the ring is centered
+cb      = rod_r + 5;                                        // collar half-width (X)
+cy0     = -(rod_r + rod_clear_collar / 2 + nut_gap + nut_t + 2.5);   // knob face
+cy1     = rod_r + rod_clear_collar / 2 + 3;                 // bed face, with the arm
+y_rod   = -(cy1 - arm_t / 2);
+mast_y  = printed ? (yu0 + yl0) / 2 : y_rod;                // the socket's center
+boss_r  = rod_r + rod_clear_base / 2 + nut_gap + nut_t + 3.5;
+ring_or = eye_d / 2 + ring_w;
 R       = base_d / 2;
 r_in    = R - base_wall;
 cap_r   = cap_d / 2;
@@ -187,46 +228,67 @@ v_out   = PI * col_r * col_r * (z_cham - z_cone) + PI * boss_r * boss_r * (z_cha
         + ribs * rib_t * (r_in - col_r) * (z_cham - z_cone) * 0.85;
 v_ball  = (v_cyl + v_cone - v_out) / 1000;
 
-eye_lo  = base_h + collar_h - arm_t / 2;                    // eye at the collar's top...
-eye_hi  = base_h + rod_len - rod_socket - 10 - arm_t / 2;   // ...collar just under the rod cap
-bolt_len_base = (boss_r - rod_r - rod_clear_base / 2) + (knob_h - head_t);
+lower_top = base_h - mast_socket + pole_len;
+upper_lo  = base_h;                                         // upper pole resting on the base
+upper_hi  = lower_top - pole_min_overlap;
+eye_lo  = printed ? upper_lo + pole_len - arm_h / 2 : base_h + collar_h - arm_h / 2;
+eye_hi  = printed ? upper_hi + pole_len - arm_h / 2 : base_h - mast_socket + rod_len - 10 - arm_h / 2;
+// bolt length: through the knob below its head, then to the mast (each lock)
+bolt_path = max(lock_out - mh,
+                printed ? pole_t - dove_dt + 0.3 : -cy0 - rod_r - rod_clear_collar / 2);
+bolt_len_base = bolt_path + knob_h - head_t;
 
 // ------------------------------------------------------------------ checks
-assert(mast_x + boss_r > R - 1, "the rod's boss must reach the base's edge; raise max_spool_d or lower base_d");
+assert(mast_x + lock_out > R - 1, "the mast's boss must reach the base's edge; raise max_spool_d or lower base_d");
+assert(!printed || pole_t >= dove_dt + nut_t + 5, "pole_t is too thin for the dovetail and the lock nut");
+assert(!printed || dove_w + 2 * dove_dt / tan(dove_ang) + 2 * dove_clear <= pole_d - 5, "the dovetail is too wide for pole_d: keep 2.5 mm of wall each side");
+assert(!printed || pole_min_overlap > 25, "pole_min_overlap must cover the lock bolt");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
 assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
-assert(rod_socket <= base_h - 4, "rod_socket leaves under 4 mm under the rod");
+assert(mast_socket <= base_h - 4, "mast_socket leaves under 4 mm under the mast");
 assert(post_thread_len + 2 <= z_cham - z_cone + base_top, "the post thread is longer than the base allows");
 assert(post_top_d > post_pin_d + 1.6, "post_pin_d leaves too thin a tip");
 assert(adapter_bot_d > post_bot_d + 2 * adapter_clear + 4, "the adapter's foot is too thin over the post");
 
 echo(str("=== Thread stand ==="));
-echo(str("Base: ", base_d, " mm across (", round((R + mast_x + boss_r) * 10) / 10, " with the rod's boss), ",
-         base_h, " mm tall; spools up to ", max_spool_d, " mm across stand clear of the rod"));
+echo(str("Base: ", base_d, " mm across (", round((R + mast_x + lock_out) * 10) / 10, " with the mast's boss), ",
+         base_h, " mm tall; spools up to ", max_spool_d, " mm across stand clear of the mast"));
 echo(str("Ballast: about ", round(v_ball), " cm^3, about ", round(v_ball * 1.6 / 10) / 100, " kg of dry sand, ",
          round(v_ball * 4.6 / 10) / 100, " kg of steel shot or BBs"));
 echo(str("Post: ", post_h, " mm, ", post_bot_d, " mm at the foot to ", post_top_d, " mm; cores ",
          post_top_d, "-", post_bot_d, " mm"));
 echo(str("Adapter: ", adapter_h, " mm, ", adapter_bot_d, " to ", adapter_top_d, " mm; cores ",
          adapter_top_d, "-", adapter_bot_d, " mm"));
-echo(str("Guide eye: about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on a ",
-         rod_d, " mm rod ", rod_len, " mm long (", rod_len - rod_socket, " mm above the base's socket)"));
-echo(str("Hardware: two M5 hex bolts, at least ", ceil(bolt_len_base) + 2, " mm long (20 suits the defaults), two M5 hex nuts"));
+if (printed)
+    echo(str("Ring: its center about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on two ",
+             pole_len, " mm poles overlapping at least ", pole_min_overlap, " mm"));
+else
+    echo(str("Ring: its center about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on a ",
+             rod_d, " mm rod ", rod_len, " mm long"));
+echo(str("Hardware: two M5 hex bolts, ", ceil(bolt_len_base) + 2, " mm long or a little longer (M5 x 20 suits the defaults), two M5 hex nuts"));
 if (flare_slope((post_bot_d - post_top_d) / 2, post_h - post_tip_len, post_flare) > 1)
     echo("WARNING: the post's flare is flatter than 45 degrees at its foot");
 if (flare_slope((adapter_bot_d - adapter_top_d) / 2, adapter_h, adapter_flare) > 1)
     echo("WARNING: the adapter's flare is flatter than 45 degrees at its foot");
 if (adapter_top_d > post_r(adapter_h) * 2 + 2 * adapter_clear && adapter_top_d < post_r(adapter_h) * 2 + 2 * adapter_clear + 2.4)
     echo("WARNING: the adapter's top is thin over the post");
-if (R + mast_x + boss_r > 250) echo("WARNING: the base may not fit a 256 mm bed");
+if (R + mast_x + lock_out > 250) echo("WARNING: the base may not fit a 256 mm bed");
 echo("====================");
 
 // ------------------------------------------------------------------ base
-// 2D outline: the base's circle and the rod's boss
+// 2D: the boss that holds the mast. For the printed mast it also carries
+// the upper pole, which rests on it at its lowest.
+module boss2d(inset = 0) {
+    if (printed)
+        offset(r = 4 - inset) offset(delta = -4)
+            translate([mast_x - mh - 5, yl0 - 5]) square([mh + 5 + lock_out, yu1 + 3 - yl0 + 5]);
+    else translate([mast_x, y_rod]) circle(r = boss_r - inset);
+}
+// 2D outline: the base's circle and the boss
 module base_outline(inset = 0) {
     hull() {
         circle(r = R - inset);
-        translate([mast_x, 0]) circle(r = boss_r - inset);
+        boss2d(inset);
     }
 }
 
@@ -254,8 +316,8 @@ module base() {
                 base_shell();
                 difference() {
                     chamber();
-                    // the rod's boss stays solid
-                    translate([mast_x, 0, 0]) cylinder(r = boss_r, h = base_h);
+                    // the mast's boss stays solid
+                    linear_extrude(base_h) boss2d();
                 }
             }
             // column under the post socket
@@ -285,11 +347,23 @@ module base() {
                 $slop = thread_slop, anchor = BOTTOM);
         translate([0, 0, base_h - pt_dep - 0.5])
             cylinder(d1 = post_thread_d - 2 * pt_dep, d2 = post_thread_d + 2 * thread_slop + 1, h = pt_dep + 0.5 + eps);
-        // the rod's socket
-        translate([mast_x, 0, base_h - rod_socket]) cylinder(d = rod_d + rod_clear_base, h = rod_socket + eps);
-        translate([mast_x, 0, base_h - 0.8]) cylinder(d1 = rod_d + rod_clear_base, d2 = rod_d + rod_clear_base + 1.6, h = 0.8 + eps);
-        // its locking bolt: from the outside, through a nut, onto the rod
-        bolt_lock(mast_x, base_h - rod_socket / 2, +1, false, 0);
+        // the mast's socket, with an eased mouth
+        translate([mast_x, mast_y, base_h - mast_socket]) {
+            if (printed) {
+                sx = pole_d + pole_clear; sy = pole_t + pole_clear;
+                translate([-sx / 2, -sy / 2, 0]) cube([sx, sy, mast_socket + eps]);
+                translate([0, 0, mast_socket - 0.8])
+                    hull() {
+                        translate([-sx / 2, -sy / 2, 0]) cube([sx, sy, eps]);
+                        translate([-sx / 2 - 0.8, -sy / 2 - 0.8, 0.8]) cube([sx + 1.6, sy + 1.6, eps]);
+                    }
+            } else {
+                cylinder(d = rod_d + rod_clear_base, h = mast_socket + eps);
+                translate([0, 0, mast_socket - 0.8]) cylinder(d1 = rod_d + rod_clear_base, d2 = rod_d + rod_clear_base + 1.6, h = 0.8 + eps);
+            }
+        }
+        // its locking bolt: from the outside, through a nut, onto the mast
+        translate([0, mast_y, 0]) bolt_lock(mast_x, base_h - mast_socket / 2, +1, false, 0);
         // feet
         if (foot_d > 0)
             for (a = [45 : 90 : 315])
@@ -301,10 +375,10 @@ module base() {
 // (dir -1). A slot for its nut runs from the nut to a face: up (open_up,
 // through `reach` mm) or down to z = 0.
 module bolt_lock(x0, z, dir, open_up, reach) {
-    gap = rod_d / 2 + 1.2;
+    gap = mh + nut_gap;
     translate([x0, 0, z]) rotate(dir > 0 ? 0 : -90) {
         // bolt hole, pointed (teardrop) both ways so it prints either way up
-        rotate([0, 90, 0]) linear_extrude(boss_r + 20) teardrop2d(bolt_d / 2);
+        rotate([0, 90, 0]) linear_extrude(lock_out + 20) teardrop2d(bolt_d / 2);
         if (open_up) translate([gap, -nut_af / 2, -nut_af / 2]) cube([nut_t, nut_af, reach]);
         else translate([gap, -nut_af / 2, -z - eps]) cube([nut_t, nut_af, z + nut_af / 2]);
     }
@@ -374,57 +448,116 @@ module adapter() {
 }
 
 // ------------------------------------------------------------------ guide
-// Collar on the rod at the origin; arm along -X to the eye, over the post.
-// Printed arm-down as drawn; turned either way up on the rod.
-module eye_hole() {
-    t = arm_t;
+// All in the stand's own coordinates: X toward the mast from the post,
+// Z up, the ring's axis along Y. The guide parts print lying down, the
+// ring flat on the bed, so it comes out perfectly round with no supports.
+
+// The ring's bore, its axis along Z: a straight throat, then on each face an
+// arc turning into a 45° flare, so it prints either way up and the thread
+// never runs over a sharp edge
+module eye_hole(t) {
     r0 = eye_d / 2;
-    // throat, then an arc turning to 45°, then a 45° flare to each face
     rf = 2;                       // radius of the arc
-    za = rf * sin(45);            // height the arc takes
+    za = rf * sin(45);
     ra = r0 + rf * (1 - cos(45));
-    zt = 0.6;                     // straight throat, half-length
+    zt = max(0.3, t / 2 - za - 1.2);   // straight throat, half-length
+    ro = ra + (t / 2 - zt - za);
     prof = concat(
-        [[0, -t / 2 - eps]],
-        [[ra + (t / 2 - zt - za) + eps, -t / 2 - eps]],
+        [[0, -t / 2 - eps], [ro + eps, -t / 2 - eps]],
         [for (a = [45 : -9 : 0]) [r0 + rf * (1 - cos(a)), -zt - rf * sin(a)]],
         [for (a = [0 : 9 : 45]) [r0 + rf * (1 - cos(a)), zt + rf * sin(a)]],
-        [[ra + (t / 2 - zt - za) + eps, t / 2 + eps]],
-        [[0, t / 2 + eps]]);
+        [[ro + eps, t / 2 + eps], [0, t / 2 + eps]]);
     rotate_extrude($fn = 64) polygon(prof);
 }
 
-module guide() {
-    L = mast_x;
+// The arm, ring and gusset in X-Z, the mast's inner face at x = xf, the
+// arm's top at z = zt; extruded across Y from y0 to y0 + arm_t
+module arm_ring(L, xf, zt, y0) {
+    zr = zt - arm_h / 2;
+    difference() {
+        translate([0, y0 + arm_t, 0]) rotate([90, 0, 0]) linear_extrude(arm_t)
+            union() {
+                translate([-L, zt - arm_h]) square([L + xf + 1, arm_h]);
+                translate([-L, zr]) circle(r = ring_or);
+                if (gusset > 0)
+                    polygon([[xf + 1, zt - arm_h + eps], [xf - gusset, zt - arm_h + eps], [xf + 1, zt - arm_h - gusset - 1]]);
+            }
+        translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) eye_hole(arm_t);
+    }
+}
+
+// The dovetail's section in X-Y: root width w at y = 0, widening to depth h
+module dovetail2d(w, h) {
+    e = h / tan(dove_ang);
+    polygon([[-w / 2, 0], [w / 2, 0], [w / 2 + e, h], [-w / 2 - e, h]]);
+}
+
+// Lower pole: stands in the base's socket; a dovetail tongue on its +Y face
+// from the base up; a line round it where the upper pole's foot may rise to
+module pole_lower() {
+    th = dove_dt - 0.3;                         // tongue height, clear of the groove's floor
     difference() {
         union() {
-            cylinder(d = collar_d, h = collar_h);
-            // arm and eye pad
-            hull() {
-                translate([0, -arm_w / 2, 0]) cube([eps, arm_w, arm_t]);
-                translate([-L, -arm_w / 2, 0]) cube([eps, arm_w, arm_t]);
-            }
-            translate([-L, 0, 0]) cylinder(d = eye_pad_d, h = arm_t);
-            translate([-collar_d / 2 + eps, -arm_w / 2, 0]) cube([collar_d / 2, arm_w, arm_t]);
-            // gusset: 45° from the arm up the collar
-            hull() {
-                translate([-collar_d / 2 + 4, -arm_w / 2 + 1, arm_t - 1]) cube([0.1, arm_w - 2, 0.1]);
-                translate([-collar_d / 2 - 12, -arm_w / 2 + 1, arm_t - 1]) cube([0.1, arm_w - 2, 0.1]);
-                translate([-collar_d / 2 + 4, -arm_w / 2 + 1, arm_t + 12]) cube([0.1, arm_w - 2, 0.1]);
+            translate([-pole_d / 2, yl0, 0]) cube([pole_d, pole_t, pole_len]);
+            // tongue, its top end chamfered for a lead-in
+            intersection() {
+                translate([0, yu0 - eps, mast_socket]) linear_extrude(pole_len - mast_socket) dovetail2d(dove_w, th + eps);
+                translate([0, 0, mast_socket]) hull() {
+                    translate([-pole_d, yu0 - 1, 0]) cube([2 * pole_d, th + 2, pole_len - mast_socket - th - 1]);
+                    translate([-pole_d, yu0 - 1, 0]) cube([2 * pole_d, 1, pole_len - mast_socket]);
+                }
             }
         }
-        // rod bore, eased at both ends
-        translate([0, 0, -eps]) cylinder(d = rod_d + rod_clear_collar, h = collar_h + 2 * eps);
+        // the limit line, 0.6 deep, round the three plain faces
+        zl = pole_len - pole_min_overlap;
+        translate([-pole_d / 2 - eps, yl0 - eps, zl - 0.5]) cube([0.6 + eps, pole_t + 2 * eps, 1]);
+        translate([pole_d / 2 - 0.6, yl0 - eps, zl - 0.5]) cube([0.6 + eps, pole_t + 2 * eps, 1]);
+        translate([-pole_d / 2 - eps, yl0 - eps, zl - 0.5]) cube([pole_d + 2 * eps, 0.6 + eps, 1]);
+    }
+}
+
+// Upper pole: a dovetail groove up its -Y face, closed at the top; the arm
+// and ring at its top; a lock bolt near its foot, through a nut, onto the
+// lower pole's tongue
+module pole_upper() {
+    w0 = dove_w + 2 * dove_clear;
+    zb = 15;                                    // lock bolt, above the foot
+    yn = yu0 + dove_dt + 1.5;                   // nut, between the groove and the outer face
+    difference() {
+        union() {
+            translate([-pole_d / 2, yu0, 0]) cube([pole_d, pole_t, pole_len]);
+            arm_ring(mast_x, -pole_d / 2, pole_len, yu1 - arm_t);
+        }
+        translate([0, yu0 - eps, -eps]) linear_extrude(pole_len - 5 + eps) dovetail2d(w0, dove_dt + eps);
+        // a lead-in at the groove's mouth
+        translate([0, yu0 - eps, -eps]) hull() {
+            linear_extrude(eps) dovetail2d(w0 + 1.6, dove_dt + eps);
+            translate([0, 0, 0.8]) linear_extrude(eps) dovetail2d(w0, dove_dt + eps);
+        }
+        // lock bolt and nut slot (open to +X)
+        translate([0, yu0 + dove_dt - eps, zb]) rotate([-90, 0, 0]) cylinder(d = bolt_d, h = pole_t);
+        translate([-nut_af / 2 / cos(30), yn, zb - nut_af / 2]) cube([pole_d, nut_t, nut_af]);
+    }
+}
+
+// Rod guide: a block that slides on the rod, its bore a teardrop pointing
+// up as printed; the arm and ring at its top; a lock bolt through a nut
+module guide() {
+    zb = (collar_h - arm_h) / 2;
+    yn = -(rod_r + rod_clear_collar / 2 + nut_gap + nut_t);
+    difference() {
+        union() {
+            translate([-cb, cy0, 0]) cube([2 * cb, cy1 - cy0, collar_h]);
+            arm_ring(mast_x, -cb, collar_h, cy1 - arm_t);
+        }
+        translate([0, 0, -eps]) linear_extrude(collar_h + 2 * eps)
+            hull() { circle(d = rod_d + rod_clear_collar); translate([0, -(rod_d + rod_clear_collar) / 2 * sqrt(2)]) square(0.01, center = true); }
+        // eased ends
         for (z = [0, collar_h]) translate([0, 0, z]) mirror([0, 0, z > 0 ? 1 : 0])
             translate([0, 0, -eps]) cylinder(d1 = rod_d + rod_clear_collar + 1.6, d2 = rod_d + rod_clear_collar, h = 0.8);
-        // locking bolt, across the collar (along -Y), nut slot from the top
-        bolt_lock(0, collar_h / 2 + arm_t / 2, -1, true, collar_h);
-        // the eye
-        translate([-L, 0, arm_t / 2]) eye_hole();
-        // slot to slip the thread in: from the pad's edge, at 45° to the arm
-        if (eye_slot)
-            translate([-L, 0, -eps]) rotate(135)
-                translate([0, -eye_slot_w / 2, 0]) cube([eye_pad_d, eye_slot_w, arm_t + 2 * eps]);
+        // lock bolt (along -Y to the knob face) and nut slot (open at the collar's foot)
+        translate([0, 0, zb]) rotate([90, 0, 0]) cylinder(d = bolt_d, h = -cy0 + eps);
+        translate([-nut_af / 2, yn, -eps]) cube([nut_af, nut_t, zb + nut_af / 2 / cos(30) + eps]);
     }
 }
 
@@ -462,6 +595,25 @@ module ghost_spool() {
         difference() { cylinder(d = 80, h = 145); translate([0, 0, -1]) cylinder(d = 30, h = 147); }
 }
 
+// Printing orientations: the poles and the guide lie on their sides, the
+// ring flat on the bed
+module pole_lower_print() translate([0, 0, -yl0]) rotate([90, 0, 0]) pole_lower();   // tongue up
+module pole_upper_print() translate([0, 0, yu1]) rotate([-90, 0, 0]) pole_upper();   // groove up
+module guide_print()      translate([0, 0, cy1]) rotate([-90, 0, 0]) guide();        // knob face up
+
+module mast_parts() {
+    if (printed) {
+        zu = min(max(show_guide_z, upper_lo), upper_hi);
+        color("SteelBlue") translate([mast_x, 0, base_h - mast_socket]) pole_lower();
+        color("LightSteelBlue") translate([mast_x, 0, zu]) pole_upper();
+    } else {
+        zc = min(max(show_guide_z, base_h), base_h - mast_socket + rod_len - 10 - collar_h);
+        color("Silver") translate([mast_x, y_rod, base_h - mast_socket]) cylinder(d = rod_d, h = rod_len);
+        color("LightSteelBlue") translate([mast_x, y_rod, base_h - mast_socket + rod_len - 10]) rod_cap();
+        color("SteelBlue") translate([mast_x, y_rod, zc]) guide();
+    }
+}
+
 module assembly(cut = false) {
     module maybe_cut() {
         if (cut) difference() { children(); translate([-500, -1000, -100]) cube([1000, 1000, 1000]); }
@@ -472,9 +624,7 @@ module assembly(cut = false) {
         color("DimGray") cap();
         color("LightSteelBlue") translate([0, 0, base_h]) post();
         if (show_adapter) color("SteelBlue") translate([0, 0, base_h]) adapter();
-        color("Silver") translate([mast_x, 0, base_h - rod_socket]) cylinder(d = rod_d, h = rod_len);
-        color("LightSteelBlue") translate([mast_x, 0, base_h - rod_socket + rod_len - 10]) rod_cap();
-        color("SteelBlue") translate([mast_x, 0, show_guide_z + collar_h]) mirror([0, 0, 1]) guide();
+        mast_parts();
     }
     if (show_spool && !cut) ghost_spool();
 }
@@ -484,10 +634,15 @@ module layout() {
     translate([0, R + cap_r + 12, 0]) cap();
     translate([R + 30, 30, post_thread_len]) post();
     translate([R + 30, -30, 0]) adapter();
-    translate([-R - 30, 0, 0]) rotate(90) guide();
     translate([R + 70, 30, 0]) knob();
     translate([R + 70, 0, 0]) knob();
-    translate([R + 70, -30, 0]) rod_cap();
+    if (printed) {
+        translate([-R - 20, -pole_len / 2, 0]) rotate(90) pole_lower_print();
+        translate([-R - 60, -pole_len / 2, 0]) rotate(90) pole_upper_print();
+    } else {
+        translate([-R - 20, 0, 0]) guide_print();
+        translate([R + 70, -30, 0]) rod_cap();
+    }
 }
 
 // ------------------------------------------------------------------ output
@@ -498,6 +653,8 @@ else if (part == "base") translate([0, 0, base_h]) mirror([0, 0, 1]) base();   /
 else if (part == "cap") cap();
 else if (part == "post") translate([0, 0, post_thread_len]) post();
 else if (part == "adapter") adapter();
-else if (part == "guide") guide();
+else if (part == "pole_lower") pole_lower_print();
+else if (part == "pole_upper") pole_upper_print();
+else if (part == "guide") guide_print();
 else if (part == "knob") knob();
 else if (part == "rod_cap") rod_cap();
