@@ -325,7 +325,9 @@ module base() {
             // ribs
             if (ribs > 0)
                 intersection() {
-                    for (i = [0 : ribs - 1])
+                    // union() matters: with lazy union (newer OpenSCAD) a bare
+                    // for() hands each rib to intersection() separately
+                    union() for (i = [0 : ribs - 1])
                         rotate(180 / ribs + i * 360 / ribs)
                             translate([0, -rib_t / 2, z_cone]) cube([R, rib_t, base_h - z_cone]);
                     chamber();
@@ -616,7 +618,7 @@ module mast_parts() {
 
 module assembly(cut = false) {
     module maybe_cut() {
-        if (cut) difference() { children(); translate([-500, -1000, -100]) cube([1000, 1000, 1000]); }
+        if (cut) difference() { union() children(); translate([-500, -1000, -100]) cube([1000, 1000, 1000]); }
         else children();
     }
     maybe_cut() {

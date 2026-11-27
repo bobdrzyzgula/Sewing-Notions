@@ -363,6 +363,9 @@ Rendering prints a short report:
   round. Shorter knobs, so M5 × 20 bolts suit every lock. The threads'
   ends are chamfered by hand rather than by BOSL2, which some versions
   reject on so short a thread.
+  Later fix: the base's ribs are joined before they are trimmed to the
+  chamber, so newer OpenSCAD builds with lazy union turned on no longer drop
+  them. The STLs were unaffected.
 - **1.0** (untested): base with a ballast chamber and threaded cap, post,
   adapter, guide on a steel rod, knobs and rod cap.
 
