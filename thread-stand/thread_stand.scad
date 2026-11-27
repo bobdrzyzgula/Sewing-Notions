@@ -630,18 +630,20 @@ module assembly(cut = false) {
 }
 
 module layout() {
+    // a column to the right of the base, clear of its boss
+    xc = max(R, mast_x + lock_out) + 12 + adapter_bot_d / 2;
     translate([0, 0, base_h]) mirror([0, 0, 1]) base();        // upside down
-    translate([0, R + cap_r + 12, 0]) cap();
-    translate([R + 30, 30, post_thread_len]) post();
-    translate([R + 30, -30, 0]) adapter();
-    translate([R + 70, 30, 0]) knob();
-    translate([R + 70, 0, 0]) knob();
+    translate([0, R + cap_r + cap_lip + 12, 0]) cap();
+    translate([xc, -adapter_bot_d / 2 - 6, 0]) adapter();
+    translate([xc, post_bot_d / 2 + 6, post_thread_len]) post();
+    translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, -knob_d / 2 - 4, 0]) knob();
+    translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, knob_d / 2 + 4, 0]) knob();
     if (printed) {
         translate([-R - 20, -pole_len / 2, 0]) rotate(90) pole_lower_print();
         translate([-R - 60, -pole_len / 2, 0]) rotate(90) pole_upper_print();
     } else {
         translate([-R - 20, 0, 0]) guide_print();
-        translate([R + 70, -30, 0]) rod_cap();
+        translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, 3 * knob_d / 2 + 12, 0]) rod_cap();
     }
 }
 
