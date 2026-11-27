@@ -18,11 +18,12 @@ copied) on its own.
 | [Point Turner](point-turner/) | A curved, blunt-pointed tool for pushing out the corners of a bag, pillow or collar after it's turned right side out. Small (3 in), medium (4½ in) and large (6 in), with the same tip and grips shaped for their size; right- or left-handed; optional creaser end and hanging hole. | Settled. Printed in PLA and PETG, every size, hand and butt end; no brim needed |
 | [Pattern Weights](pattern-weights/) | Weights made from a stack of standard steel washers (USS, SAE or metric, ¾ to 4 in) in a printed cup with a felt-pad base and a screw-down lid that clamps any stack within the washers' thickness tolerance, plus a storage box with a hinged, snap-latched lid. Optional artwork on the lids and under the box; the console reports each weight's mass. | Weights and box printed and working |
 | [Pincushion](pincushion/) | A no-sew pincushion: a cup lined with steel washers and filled with batting, fabric cut from a generated pattern that lies flat without bunching, and a cover that presses on over it, its ribs ratcheting into the cup's through the fabric. Optional artwork wrapped onto the cover and under the cup. | Untested: modeled, not yet printed |
+| [Thread Stand](thread-stand/) | A weighted stand for anything from a spool to a 16 oz cone. The spool sits still on a post that tapers from 20 mm to a 5 mm tip (cores 5–20 mm), or on a sleeve over it (cores 20–40 mm), and the thread runs up through a rounded printed eye on an arm that slides on a steel rod. The hollow base fills with ballast through a threaded cap underneath. | Untested: modeled, not yet printed |
 
 ## Using the models
 
 The models are OpenSCAD files. Some use no libraries; the Needle Inserter,
-the Bobbin Box and the Pattern Weights need [BOSL2](https://github.com/BelfrySCAD/BOSL2)
+the Bobbin Box, the Pattern Weights and the Thread Stand need [BOSL2](https://github.com/BelfrySCAD/BOSL2)
 installed in OpenSCAD's libraries folder. Open one in
 [OpenSCAD](https://openscad.org/), adjust it in the Customizer
 (Window › Customizer), render (F6) and export an STL or 3MF for your
