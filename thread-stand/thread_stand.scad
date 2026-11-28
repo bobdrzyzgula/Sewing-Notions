@@ -7,8 +7,8 @@
 // Thread pulled off the top of a spool doesn't need the spool to turn, so
 // the spool sits still on a post that tapers, in a smooth concave curve,
 // from 20 mm at the base to a 5 mm tip: anything with a core from 5 to
-// 20 mm drops down until it wedges. A sleeve over the post's lower part
-// (the adapter) takes cores from 20 to 40 mm. The base is hollow, for
+// 20 mm drops down until it wedges. A larger cone stands on the base's flat
+// top, the post keeping it in place. The base is hollow, for
 // ballast, behind a threaded cap underneath. The thread runs up through a
 // closed ring, standing upright at the end of an arm over the post. The arm
 // is on a mast of two printed sections that slide along a dovetail (the
@@ -17,7 +17,7 @@
 // pole, held down by a spring under a third knob (or, as an option, is part
 // of the upper pole).
 //
-// Parts: base, cap, post, adapter, knob (two); and pole_lower, pole_upper,
+// Parts: base, cap, post, knob (two); and pole_lower, pole_upper,
 // swivel_arm and a third knob, or guide and rod_cap for the rod.
 // Bought: two M5 x 20 hex bolts and two M5 hex nuts, ballast; for the
 // swivel an M5 x 45 hex bolt, an M5 nylon-insert lock nut and a compression
@@ -31,13 +31,11 @@ include <BOSL2/threading.scad>
 
 /* [Output] */
 // What to render: one part, all parts laid out, or the assembled stand
-part = "assembly"; // [assembly, cutaway, all, base, cap, post, adapter, pole_lower, pole_upper, swivel_arm, guide, knob, rod_cap]
+part = "assembly"; // [assembly, cutaway, all, base, cap, post, pole_lower, pole_upper, swivel_arm, guide, knob, rod_cap]
 // Height of the upper pole's foot (printed mast) or the guide's collar (rod) in the assembly views
 show_guide_z = 150; // [36 : 5 : 420]
 // Show a ghost spool in the assembly views
 show_spool = true;
-// Show the adapter in the assembly views
-show_adapter = true;
 // Swivel arm's angle in the assembly views (0 = the ring over the post)
 show_swivel = 0; // [-180 : 5 : 180]
 
@@ -61,19 +59,6 @@ post_flare = 2; // [1 : 0.1 : 4]
 // Optional steel pin down the post's middle (e.g. a cut nail or 3/32" rod), 0 for none
 post_pin_d = 0; // [0 : 0.1 : 3]
 
-/* [Adapter (20-40 mm cores)] */
-// Height of the adapter sleeve
-adapter_h = 70; // [30 : 1 : 150]
-// Diameter at its foot
-adapter_bot_d = 40; // [25 : 0.5 : 60]
-// Diameter at its top
-adapter_top_d = 20; // [10 : 0.5 : 40]
-// Shape of its taper (as post_flare)
-adapter_flare = 2; // [1 : 0.1 : 4]
-// Radial clearance between adapter and post
-adapter_clear = 0.3; // [0.1 : 0.05 : 1]
-// Where the adapter comes to rest: its foot this far above the post's foot
-adapter_lift = 1; // [0 : 0.25 : 5]
 
 /* [Base] */
 // Diameter of the base
@@ -110,6 +95,10 @@ cap_lip_t = 1.6; // [1 : 0.2 : 3]
 cap_slot_w = 3; // [0 : 0.25 : 6]
 // The cap's thread: right-hand, or left-hand (base and cap must match)
 cap_hand = "right"; // [right, left]
+// Engrave OPEN and CLOSE arrows on the cap's face, to suit its hand
+cap_arrows = true;
+// Their depth
+cap_mark_depth = 0.6; // [0.2 : 0.1 : 1.2]
 
 /* [Post thread] */
 // Thread diameter of the post's stub
@@ -251,18 +240,8 @@ function post_r(z) =
     z >= post_h - post_tip_len ? post_top_d / 2
   : let(t = z / (post_h - post_tip_len))
     post_top_d / 2 + (post_bot_d - post_top_d) / 2 * pow(1 - t, post_flare);
-function adapter_r(z) =
-    let(t = z / adapter_h) adapter_top_d / 2 + (adapter_bot_d - adapter_top_d) / 2 * pow(1 - t, adapter_flare);
 // steepest slope (dr/dz) of a flare, to check against 45°
 function flare_slope(dr, len, p) = dr * p / len;
-// The adapter's bore is the post's profile from this height up, plus
-// adapter_clear. It slides down the post until its foot meets the post's
-// flare, which is where the flare is steepest; so the bore starts higher
-// up the post, by enough that it comes to rest adapter_lift above the
-// post's foot. (Solves post_r(ad_z0) = post_r(adapter_lift) - adapter_clear.)
-ad_lf   = post_h - post_tip_len;
-ad_z0   = ad_lf * (1 - pow(max(0, (post_r(adapter_lift) - adapter_clear - post_top_d / 2)
-                                  / ((post_bot_d - post_top_d) / 2)), 1 / post_flare));
 
 // ballast volume (cm^3), roughly: cylinder and funnel, less the column, boss and ribs
 v_cyl   = PI * r_in * r_in * max(0, z_cham - cone_top);
@@ -299,7 +278,6 @@ assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
 assert(mast_socket <= base_h - 4, "mast_socket leaves under 4 mm under the mast");
 assert(post_thread_len + 2 <= z_cham - z_cone + base_top, "the post thread is longer than the base allows");
 assert(post_top_d > post_pin_d + 1.6, "post_pin_d leaves too thin a tip");
-assert(adapter_bot_d > post_bot_d + 2 * adapter_clear + 4, "the adapter's foot is too thin over the post");
 
 echo(str("=== Thread stand ==="));
 echo(str("Base: ", base_d, " mm across (", round((R + mast_x + lock_out) * 10) / 10, " with the mast's boss), ",
@@ -308,8 +286,6 @@ echo(str("Ballast: about ", round(v_ball), " cm^3, about ", round(v_ball * 1.6 /
          round(v_ball * 4.6 / 10) / 100, " kg of steel shot or BBs"));
 echo(str("Post: ", post_h, " mm, ", post_bot_d, " mm at the foot to ", post_top_d, " mm; cores ",
          post_top_d, "-", post_bot_d, " mm"));
-echo(str("Adapter: ", adapter_h, " mm, ", adapter_bot_d, " to ", adapter_top_d, " mm; cores ",
-         adapter_top_d, "-", adapter_bot_d, " mm"));
 if (printed)
     echo(str("Ring: its center about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on two ",
              pole_len, " mm poles overlapping at least ", pole_min_overlap, " mm"));
@@ -323,10 +299,6 @@ if (sw)
              spring_d, " mm across (at least 5.5 mm inside) that squeezes to ", spring_work, " mm"));
 if (flare_slope((post_bot_d - post_top_d) / 2, post_h - post_tip_len, post_flare) > 1)
     echo("WARNING: the post's flare is flatter than 45 degrees at its foot");
-if (flare_slope((adapter_bot_d - adapter_top_d) / 2, adapter_h, adapter_flare) > 1)
-    echo("WARNING: the adapter's flare is flatter than 45 degrees at its foot");
-if (adapter_top_d > post_r(adapter_h) * 2 + 2 * adapter_clear && adapter_top_d < post_r(adapter_h) * 2 + 2 * adapter_clear + 2.4)
-    echo("WARNING: the adapter's top is thin over the post");
 if (R + mast_x + lock_out > 250) echo("WARNING: the base may not fit a 256 mm bed");
 echo("====================");
 
@@ -467,7 +439,37 @@ module cap() {
         // coin slot underneath
         if (cap_slot_w > 0)
             translate([-cap_r * 0.45, -cap_slot_w / 2, -eps]) cube([cap_r * 0.9, cap_slot_w, 1.8]);
+        // OPEN and CLOSE arrows, drawn as seen from outside (from below, the
+        // stand turned over), so mirrored into the cap's own frame
+        if (cap_arrows)
+            translate([0, 0, -eps]) linear_extrude(cap_mark_depth + eps) mirror([1, 0, 0]) cap_marks2d();
     }
+}
+
+// Seen from outside, a right-hand thread opens anticlockwise
+module cap_marks2d() {
+    ra = cap_r * 0.72;                          // the arrows' radius
+    w  = max(1.6, cap_r * 0.05);                // their line width
+    th = max(5, cap_r * 0.16);                  // the lettering's height
+    cw = cap_hand == "left" ? -1 : 1;           // +1: OPEN runs anticlockwise
+    // OPEN above the coin slot, CLOSE below; each arrow runs the way it says
+    arc_arrow(ra, 90 - 40 * cw, 90 + 40 * cw, w);
+    arc_arrow(ra, 270 + 40 * cw, 270 - 40 * cw, w);
+    for (m = [["OPEN", 1], ["CLOSE", -1]])
+        translate([0, m[1] * (cap_slot_w / 2 + th * 0.4 + th / 2)])
+            text(m[0], size = th, font = "Liberation Sans:style=Bold", halign = "center", valign = "center");
+}
+
+// An arc of radius r from angle a0 to a1 (either way round), w wide, with
+// an arrowhead at a1
+module arc_arrow(r, a0, a1, w) {
+    d  = a1 > a0 ? 1 : -1;
+    hl = (2.2 * w) / (PI * r) * 180;            // the head's length, in degrees
+    e  = a1 - d * hl;                           // where the line meets the head
+    n  = 24;
+    pts = [for (i = [0 : n]) let(a = a0 + (e - a0) * i / n) [cos(a), sin(a)]];
+    polygon(concat([for (p = pts) p * (r + w / 2)], [for (i = [n : -1 : 0]) pts[i] * (r - w / 2)]));
+    polygon([[cos(e), sin(e)] * (r + 1.3 * w), [cos(a1), sin(a1)] * r, [cos(e), sin(e)] * (r - 1.3 * w)]);
 }
 
 // ------------------------------------------------------------------ post
@@ -495,16 +497,6 @@ module post() {
         if (post_pin_d > 0)
             translate([0, 0, -post_thread_len - eps]) cylinder(d = post_pin_d, h = post_h + post_thread_len - 3);
     }
-}
-
-// ------------------------------------------------------------------ adapter
-module adapter() {
-    n = 60;
-    zs = [for (i = [0 : n]) i * adapter_h / n];
-    rotate_extrude($fn = 96)
-        polygon(concat([for (z = zs) [post_r(z + ad_z0) + adapter_clear, z]],
-                       [[adapter_r(adapter_h) - 0.8, adapter_h], [adapter_r(adapter_h), adapter_h - 0.8]],
-                       [for (i = [n - 1 : -1 : 0]) [adapter_r(zs[i]), zs[i]]]));
 }
 
 // ------------------------------------------------------------------ guide
@@ -695,8 +687,8 @@ module rod_cap() {
 
 // ------------------------------------------------------------------ views
 module ghost_spool() {
-    // a large spool, as on the adapter: 80 mm across, 145 tall, 30 mm core
-    color("OrangeRed", 0.35) translate([0, 0, base_h + 20])
+    // a large spool standing on the base: 80 mm across, 145 tall, 30 mm core
+    color("OrangeRed", 0.35) translate([0, 0, base_h])
         difference() { cylinder(d = 80, h = 145); translate([0, 0, -1]) cylinder(d = 30, h = 147); }
 }
 
@@ -736,7 +728,6 @@ module assembly(cut = false) {
         color("SlateGray") base();
         color("DimGray") cap();
         color("LightSteelBlue") translate([0, 0, base_h]) post();
-        if (show_adapter) color("SteelBlue") translate([0, 0, base_h + adapter_lift]) adapter();
         mast_parts();
     }
     if (show_spool && !cut) ghost_spool();
@@ -744,25 +735,25 @@ module assembly(cut = false) {
 
 module layout() {
     // a column to the right of the base, clear of its boss
-    xc = max(R, mast_x + lock_out) + 12 + adapter_bot_d / 2;
+    a  = post_bot_d / 2;
+    xk = max(R, mast_x + lock_out) + 12 + 2 * a + knob_d / 2 + 8;     // the knobs' column
     translate([0, 0, base_h]) rotate([180, 0, 0]) base();      // upside down (turned over, not mirrored, which would reverse its threads)
     translate([0, R + cap_r + cap_lip + 12, 0]) cap();
-    translate([xc, -adapter_bot_d / 2 - 6, 0]) adapter();
-    translate([xc, post_bot_d / 2 + 6, post_thread_len]) post();
-    translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, -knob_d / 2 - 4, 0]) knob();
-    translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, knob_d / 2 + 4, 0]) knob();
+    translate([max(R, mast_x + lock_out) + 12 + a, 0, post_thread_len]) post();
+    translate([xk, -knob_d / 2 - 4, 0]) knob();
+    translate([xk, knob_d / 2 + 4, 0]) knob();
     if (printed) {
         // in front of the base, however short the poles
         yp = -max(pole_len / 2, R + 20);
         translate([-R - 20, yp, 0]) rotate(90) pole_lower_print();
         translate([-R - 60, yp, 0]) rotate(90) pole_upper_print();
         if (sw) {
-            translate([xc + 10, -max(adapter_bot_d, R) - 30, 0]) swivel_print();
-            translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, -3 * knob_d / 2 - 12, 0]) knob();
+            translate([xk - 30, -R - 30, 0]) swivel_print();
+            translate([xk, -3 * knob_d / 2 - 12, 0]) knob();
         }
     } else {
         translate([-R - 20, 0, 0]) guide_print();
-        translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, 3 * knob_d / 2 + 12, 0]) rod_cap();
+        translate([xk, 3 * knob_d / 2 + 12, 0]) rod_cap();
     }
 }
 
@@ -773,7 +764,6 @@ else if (part == "all") layout();
 else if (part == "base") translate([0, 0, base_h]) rotate([180, 0, 0]) base();   // prints top-down (turned over: a mirror would reverse its threads)
 else if (part == "cap") cap();
 else if (part == "post") translate([0, 0, post_thread_len]) post();
-else if (part == "adapter") adapter();
 else if (part == "pole_lower") pole_lower_print();
 else if (part == "pole_upper") pole_upper_print();
 else if (part == "guide") guide_print();

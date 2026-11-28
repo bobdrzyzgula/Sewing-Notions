@@ -1,13 +1,12 @@
 # Thread Stand
 
-> **Partly tested.** A version 1.1 base, post and adapter and a short test
-> pair of poles have been printed in PETG and assembled. The base printed
-> cleanly; the poles slid loosely at the default dovetail clearance but
-> locked firmly. That print found two faults, fixed in version 1.3: the
-> base's threads came out left-hand, against the right-hand cap and post,
-> and the adapter sat 1.4 mm below the post's foot. The fixes and the
-> swivel arm (version 1.2) have been checked in OpenSCAD but not yet
-> printed. Expect the thread, dovetail and rod clearances to need
+> **Partly tested.** A base, cap, post and a short test pair of poles have
+> been printed in PETG, assembled and tried with spools and cones. The base
+> printed cleanly; the poles slid loosely at the default dovetail clearance
+> but locked firmly; the cap and post fit well. The first base's threads
+> came out left-hand against the right-hand cap and post, fixed in version
+> 1.3. A 1.2 upper pole and swivel arm have been printed, but not yet
+> assembled with their bolt and spring. Expect the thread, dovetail and rod clearances to need
 > tuning for your printer.
 
 A weighted stand for anything from an ordinary spool to a 16 oz cone, with
@@ -20,9 +19,9 @@ a 5 mm tip, and wedges wherever its core fits.
 |---|---|
 | ![The stand with its printed mast, a large spool shown as a ghost](images/render_assembly.png) | ![The stand with a steel rod](images/render_assembly_rod.png) |
 
-- **Cores from 5 to 40 mm.** The post takes cores from 5 to 20 mm. A sleeve
-  that drops over the post's lower part, the adapter, takes cores from 20
-  to 40 mm.
+- **Spools to large cones.** Spools, mini cones and anything else with a
+  core from 5 to 20 mm wedge on the post. Larger cones stand on the base's
+  flat top, the post keeping them from shifting.
 - **A heavy base.** The base is hollow, with ribs inside, and fills through
   a threaded cap underneath with about 250 cm³ of ballast: about 0.4 kg of
   dry sand, or 1.2 kg of steel shot or BBs.
@@ -49,7 +48,7 @@ a 5 mm tip, and wedges wherever its core fits.
 
 ## What you need
 
-- The printed parts: base, cap, post, adapter and two knobs; and either the
+- The printed parts: base, cap, post and two knobs; and either the
   two poles, the swivel arm and a third knob, or the rod's guide and rod
   cap. PETG is recommended. Ready-made STLs at the default settings are in
   [`stl/`](stl/). The rod's base, guide and cap are the files named
@@ -74,7 +73,7 @@ assembly and use.
 
 Made at the request of Bob Drzyzgula, who set out what it should do: hold
 everything from a spool to a 16 oz cone, keep the spool from turning on a
-filleted post, take large cores on an adapter, and carry ballast behind a
+filleted post, and carry ballast behind a
 threaded cover. He chose a fully printed mast of two poles on a dovetail,
 with the steel rod as an option, and a closed ring standing upright for the
 guide. The design, the OpenSCAD model, this README and the User's Guide

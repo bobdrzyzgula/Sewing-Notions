@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 1.3 (partly tested: see the README)
+Version 1.4 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -28,7 +28,6 @@ from an ordinary stack-wound spool to a 16 oz cone.
 - The **base** is hollow and filled with ballast through a threaded
   **cap** underneath.
 - The **post** screws into the base. A spool drops onto it and wedges.
-- The **adapter** is a sleeve over the post's lower part, for large cores.
 - The **mast** stands in a socket at the base's edge and carries an arm
   with the **ring** at its end, over the post. There are two kinds, chosen
   with `mast`:
@@ -72,18 +71,15 @@ The tip is printed plastic, 5 mm across. For extra strength, `post_pin_d`
 leaves a hole down its middle for a steel pin, such as a cut nail or a
 3/32" rod.
 
-### The adapter
+### Large cones
 
-Cores from 20 to 40 mm, like the 30 mm core of a 2500 yd spool of bonded
-thread, go on the adapter. It's a sleeve that drops over the post and
-rests on it, its foot 1 mm above the post's foot (`adapter_lift`), clear
-of the base. It's 70 mm tall, curving from 40 mm across at its foot to
-20 mm at its top. Its bore follows the post's curve with 0.3 mm of
-clearance all round, but taken from a little higher up the post: a sleeve
-with the same clearance everywhere slides down until its foot meets the
-flare, about 1.3 mm lower than drawn, and the first print came to rest
-1.41 mm below the post's foot (measured with calipers). The model works out how much higher to take
-the bore so that it rests at `adapter_lift`.
+Cones with cores wider than the post's foot stand on the base's flat top,
+the post inside the core keeping them from shifting. They're steady there:
+a flat seat matters more for a large cone than a snug fit on the post, and
+an uneven platform is what makes a large cone sit badly on many commercial
+stands. Versions up to 1.3 had an adapter, a sleeve over the post for
+cores of 20 to 40 mm, but in use large cones rocked on it and sat better
+without it, so it was removed.
 
 ### The base and its ballast
 
@@ -92,7 +88,9 @@ post's socket to the wall, both to stiffen it and to stop the ballast from
 surging when the stand is bumped. The ballast chamber narrows at 45° toward
 the filling hole underneath, so the whole base prints upside down without
 supports. The hole takes a 90 mm cap on a two-start thread. The cap seats
-flush in a counterbore, and has a coin slot.
+flush in a counterbore, and has a coin slot. OPEN and CLOSE arrows are
+engraved on its face, the right way round for its thread (`cap_hand`);
+they read from outside, with the stand on its back.
 
 At the default size the chamber holds about 250 cm³. That's about 0.4 kg
 of dry sand, or about 1.2 kg of steel shot or BBs. Use something dry and
@@ -195,7 +193,6 @@ tumble.
 | Base | Upside down, as exported | No supports. 4 walls and 25% or more infill, for strength in a fall. The nut slot opens underneath. The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
 | Post | Upright, thread down, as exported | No supports. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
-| Adapter | Upright, as exported | No supports. |
 | Lower pole | On its side, tongue up, as exported | No supports. 250 mm long: lay it along the bed's long axis, or diagonally. 4 walls. |
 | Upper pole | On its side, groove up, as exported | No supports. 4 walls. With the fixed arm, the ring and arm lie flat on the bed. |
 | Swivel arm | On its side, ring flat on the bed, as exported | No supports. 4 walls. |
@@ -245,8 +242,7 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
 
 - **Spools and cones with cores of 5 to 20 mm** go straight onto the post,
   and settle where they fit.
-- **Cores of 20 to 40 mm**: drop the adapter over the post first. To take
-  the adapter off, lift it straight up.
+- **Larger cones** stand on the base, over the post.
 - **The ring's height.** Set it well above the top of the spool: at least
   the spool's height above it, more for a tall cone. Thread unwinding off
   the top balloons out in a loop as it goes. If the ring is too low, the
@@ -265,11 +261,11 @@ Rendering prints a short report:
 
 - the base's size, and the largest spool that stands clear of the mast;
 - the ballast volume, and its mass in dry sand and in steel shot;
-- the post's and the adapter's core ranges;
+- the post's core range;
 - the range of heights for the ring's center, for the mast chosen;
 - the bolt length the knobs need, and for the swivel arm its bolt, lock
   nut and spring;
-- warnings: a flare flatter than 45°, a thin adapter top, or a base too
+- warnings: a flare flatter than 45°, or a base too
   big for a 256 mm bed.
 
 ## 7. Settings reference
@@ -280,7 +276,7 @@ Rendering prints a short report:
 |---|---|---|
 | `part` | assembly | *assembly* and *cutaway* are previews; *all* lays out every part for the mast chosen; the rest are single parts for printing. |
 | `show_guide_z` | 150 | In the assembly views, how high the upper pole's foot, or the guide, sits above the table (kept within its range) |
-| `show_spool`, `show_adapter` | true | Show a ghost spool and the adapter in the assembly views |
+| `show_spool` | true | Show a ghost spool in the assembly views |
 | `show_swivel` | 0 | The swivel arm's angle in the assembly views (0: the ring over the post) |
 
 ### Spools
@@ -301,16 +297,6 @@ Rendering prints a short report:
 | `post_flare` | 2 | Shape of the taper: 1 is a straight cone; 2 and up, a concave flare |
 | `post_pin_d` | 0 | Hole for a steel pin down the middle (0 for none) |
 
-### Adapter
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `adapter_h` | 70 | Height |
-| `adapter_bot_d`, `adapter_top_d` | 40, 20 | Diameters at foot and top: the range of cores it takes |
-| `adapter_flare` | 2 | Shape of its taper |
-| `adapter_clear` | 0.3 | Radial clearance over the post |
-| `adapter_lift` | 1 | Where it comes to rest: its foot this far above the post's foot |
-
 ### Base
 
 | Setting | Default | Meaning |
@@ -329,6 +315,8 @@ Rendering prints a short report:
 | `cap_lip`, `cap_lip_t` | 2, 1.6 | The rim that seats flush in a counterbore |
 | `cap_slot_w` | 3 | Coin slot width (0 for none) |
 | `cap_hand` | right | The cap's thread, right- or left-hand; the base's hole follows it |
+| `cap_arrows` | true | Engrave OPEN and CLOSE arrows on the cap's face, to suit `cap_hand` |
+| `cap_mark_depth` | 0.6 | Their depth |
 
 ### Post thread
 
@@ -401,8 +389,6 @@ Rendering prints a short report:
   threads turn the same way. A base printed from version 1.2 or earlier
   has left-hand threads (see the version history): print the cap and
   post with `cap_hand` and `post_hand` set to `left`, or reprint the base.
-- **The adapter sits on the base, or rocks.** Raise `adapter_lift`, or
-  lower `adapter_clear`; or the reverse if it rides too high.
 - **The upper pole binds, or rattles.** Adjust `dove_clear`. A long print
   can bow slightly. If the poles bind only in places, print them with more
   walls, or lay them diagonally to keep them away from the bed's edges.
@@ -414,8 +400,8 @@ Rendering prints a short report:
 - **The mast is loose in the base.** Tighten the base's knob. If it's still
   loose, lower `pole_clear` or `rod_clear_base`.
 - **A spool turns on the post.** Its core is a loose fit at every height,
-  which can happen with a parallel-sided core near 20 mm. Use the adapter.
-  Or wrap a turn of masking tape round the post where the spool sits.
+  which can happen with a parallel-sided core near 20 mm. Wrap a turn of
+  masking tape round the post where the spool sits.
 - **The thread snatches.** Raise the ring. With the swivel arm, check that
   the ring is over the post.
 - **The swivel arm flops, or won't turn.** Turn its knob in, or out. If the
@@ -425,6 +411,10 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **1.4** (partly tested): the adapter is gone: in use, large cones rocked
+  on it, and stood steadily on the base's flat top without it. The cap's
+  face is engraved with OPEN and CLOSE arrows, which follow `cap_hand`.
 
 - **1.3** (partly tested): the base was exported mirrored to print upside
   down, which made its threads left-hand while the cap's and post's are
@@ -460,7 +450,7 @@ Rendering prints a short report:
 
 Made at the request of Bob Drzyzgula, who set out what it should do: hold
 everything from a spool to a 16 oz cone, keep the spool from turning on a
-filleted post, take large cores on an adapter, and carry ballast behind a
+filleted post, and carry ballast behind a
 threaded cover. He chose a fully printed mast of two poles on a dovetail,
 with the steel rod as an option, and a closed ring standing upright for the
 guide. The design, the OpenSCAD model and this guide were written by
