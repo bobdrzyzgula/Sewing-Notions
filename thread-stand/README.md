@@ -5,7 +5,7 @@
 > cleanly; the poles slid loosely at the default dovetail clearance but
 > locked firmly. That print found two faults, fixed in version 1.3: the
 > base's threads came out left-hand, against the right-hand cap and post,
-> and the adapter sat 1.5 mm below the post's foot. The fixes and the
+> and the adapter sat 1.4 mm below the post's foot. The fixes and the
 > swivel arm (version 1.2) have been checked in OpenSCAD but not yet
 > printed. Expect the thread, dovetail and rod clearances to need
 > tuning for your printer.

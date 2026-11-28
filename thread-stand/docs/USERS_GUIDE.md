@@ -82,7 +82,7 @@ of the base. It's 70 mm tall, curving from 40 mm across at its foot to
 clearance all round, but taken from a little higher up the post: a sleeve
 with the same clearance everywhere slides down until its foot meets the
 flare, about 1.3 mm lower than drawn, and the first print came to rest
-1.5 mm below the post's foot. The model works out how much higher to take
+1.41 mm below the post's foot (measured with calipers). The model works out how much higher to take
 the bore so that it rests at `adapter_lift`.
 
 ### The base and its ballast
