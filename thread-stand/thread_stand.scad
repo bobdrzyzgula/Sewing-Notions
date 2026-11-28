@@ -641,8 +641,10 @@ module layout() {
     translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, -knob_d / 2 - 4, 0]) knob();
     translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, knob_d / 2 + 4, 0]) knob();
     if (printed) {
-        translate([-R - 20, -pole_len / 2, 0]) rotate(90) pole_lower_print();
-        translate([-R - 60, -pole_len / 2, 0]) rotate(90) pole_upper_print();
+        // in front of the base, however short the poles
+        yp = -max(pole_len / 2, R + 20);
+        translate([-R - 20, yp, 0]) rotate(90) pole_lower_print();
+        translate([-R - 60, yp, 0]) rotate(90) pole_upper_print();
     } else {
         translate([-R - 20, 0, 0]) guide_print();
         translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, 3 * knob_d / 2 + 12, 0]) rod_cap();
