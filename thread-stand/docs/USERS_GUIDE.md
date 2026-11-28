@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 1.2 (partly tested: see the README)
+Version 1.3 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -75,10 +75,15 @@ leaves a hole down its middle for a steel pin, such as a cut nail or a
 ### The adapter
 
 Cores from 20 to 40 mm, like the 30 mm core of a 2500 yd spool of bonded
-thread, go on the adapter. It's a sleeve that drops over the post and sits
-on the base. It's 70 mm tall, curving from 40 mm across at its foot to
-20 mm at its top. Its bore follows the post's curve, with 0.4 mm of
-clearance all round.
+thread, go on the adapter. It's a sleeve that drops over the post and
+rests on it, its foot 1 mm above the post's foot (`adapter_lift`), clear
+of the base. It's 70 mm tall, curving from 40 mm across at its foot to
+20 mm at its top. Its bore follows the post's curve with 0.3 mm of
+clearance all round, but taken from a little higher up the post: a sleeve
+with the same clearance everywhere slides down until its foot meets the
+flare, about 1.3 mm lower than drawn, and the first print came to rest
+1.5 mm below the post's foot. The model works out how much higher to take
+the bore so that it rests at `adapter_lift`.
 
 ### The base and its ballast
 
@@ -303,7 +308,8 @@ Rendering prints a short report:
 | `adapter_h` | 70 | Height |
 | `adapter_bot_d`, `adapter_top_d` | 40, 20 | Diameters at foot and top: the range of cores it takes |
 | `adapter_flare` | 2 | Shape of its taper |
-| `adapter_clear` | 0.4 | Radial clearance over the post |
+| `adapter_clear` | 0.3 | Radial clearance over the post |
+| `adapter_lift` | 1 | Where it comes to rest: its foot this far above the post's foot |
 
 ### Base
 
@@ -322,12 +328,14 @@ Rendering prints a short report:
 | `cap_d`, `cap_len`, `cap_pitch` | 90, 8, 3 | Thread diameter (the filling hole), length and pitch; two starts |
 | `cap_lip`, `cap_lip_t` | 2, 1.6 | The rim that seats flush in a counterbore |
 | `cap_slot_w` | 3 | Coin slot width (0 for none) |
+| `cap_hand` | right | The cap's thread, right- or left-hand; the base's hole follows it |
 
 ### Post thread
 
 | Setting | Default | Meaning |
 |---|---|---|
 | `post_thread_d`, `post_thread_len`, `post_thread_pitch` | 14, 12, 2.5 | The post's threaded stub |
+| `post_hand` | right | The post's thread, right- or left-hand; the base's socket follows it |
 | `thread_slop` | 0.15 | Thread clearance, for the cap and the post (BOSL2 `$slop`) |
 
 ### Mast
@@ -389,6 +397,12 @@ Rendering prints a short report:
 - **The cap or post is too tight, or too loose.** Adjust `thread_slop`:
   up for tight, down for loose. Changing the slop changes the internal
   threads in the base too, so test with a cap before reprinting the base.
+- **The cap or post won't start in the base at all.** Check that their
+  threads turn the same way. A base printed from version 1.2 or earlier
+  has left-hand threads (see the version history): print the cap and
+  post with `cap_hand` and `post_hand` set to `left`, or reprint the base.
+- **The adapter sits on the base, or rocks.** Raise `adapter_lift`, or
+  lower `adapter_clear`; or the reverse if it rides too high.
 - **The upper pole binds, or rattles.** Adjust `dove_clear`. A long print
   can bow slightly. If the poles bind only in places, print them with more
   walls, or lay them diagonally to keep them away from the bed's edges.
@@ -412,12 +426,21 @@ Rendering prints a short report:
 
 ## 9. Version history
 
+- **1.3** (partly tested): the base was exported mirrored to print upside
+  down, which made its threads left-hand while the cap's and post's are
+  right-hand; it's now turned over instead, so all are right-hand. The cap
+  and post threads can be made left-hand (`cap_hand`, `post_hand`), to
+  match a base printed from an earlier version. The adapter's bore is
+  taken from a little higher up the post, so it comes to rest 1 mm above
+  the post's foot (`adapter_lift`) rather than below it, and its clearance
+  is 0.3 mm (was 0.4).
+
 - **1.2** (partly tested: the base and a short pair of poles from 1.1 have
   been printed): the arm and ring of the printed mast are a separate part
   that swivels on top of the upper pole, on a spigot, held down by a
   spring under a knob, and set to turn as stiffly as you like; now the
   default. The fixed arm stays an option (`swivel` off). The base and the
-  lower pole are unchanged. The "all" layout keeps short poles clear of
+  lower pole are as in 1.1. The "all" layout keeps short poles clear of
   the base.
 
 - **1.1** (untested): a fully printed mast, two 250 mm poles sliding on a

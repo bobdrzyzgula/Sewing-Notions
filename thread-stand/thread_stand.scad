@@ -71,7 +71,9 @@ adapter_top_d = 20; // [10 : 0.5 : 40]
 // Shape of its taper (as post_flare)
 adapter_flare = 2; // [1 : 0.1 : 4]
 // Radial clearance between adapter and post
-adapter_clear = 0.4; // [0.1 : 0.05 : 1]
+adapter_clear = 0.3; // [0.1 : 0.05 : 1]
+// Where the adapter comes to rest: its foot this far above the post's foot
+adapter_lift = 1; // [0 : 0.25 : 5]
 
 /* [Base] */
 // Diameter of the base
@@ -106,6 +108,8 @@ cap_lip = 2; // [1 : 0.25 : 5]
 cap_lip_t = 1.6; // [1 : 0.2 : 3]
 // Coin slot in the cap: width (0 for none)
 cap_slot_w = 3; // [0 : 0.25 : 6]
+// The cap's thread: right-hand, or left-hand (base and cap must match)
+cap_hand = "right"; // [right, left]
 
 /* [Post thread] */
 // Thread diameter of the post's stub
@@ -114,6 +118,8 @@ post_thread_d = 14; // [8 : 0.5 : 20]
 post_thread_len = 12; // [6 : 0.5 : 20]
 // Its pitch
 post_thread_pitch = 2.5; // [1 : 0.25 : 4]
+// Its hand: right-hand, or left-hand (base and post must match)
+post_hand = "right"; // [right, left]
 // Thread clearance (BOSL2 $slop)
 thread_slop = 0.15; // [0 : 0.01 : 0.5]
 
@@ -249,6 +255,14 @@ function adapter_r(z) =
     let(t = z / adapter_h) adapter_top_d / 2 + (adapter_bot_d - adapter_top_d) / 2 * pow(1 - t, adapter_flare);
 // steepest slope (dr/dz) of a flare, to check against 45°
 function flare_slope(dr, len, p) = dr * p / len;
+// The adapter's bore is the post's profile from this height up, plus
+// adapter_clear. It slides down the post until its foot meets the post's
+// flare, which is where the flare is steepest; so the bore starts higher
+// up the post, by enough that it comes to rest adapter_lift above the
+// post's foot. (Solves post_r(ad_z0) = post_r(adapter_lift) - adapter_clear.)
+ad_lf   = post_h - post_tip_len;
+ad_z0   = ad_lf * (1 - pow(max(0, (post_r(adapter_lift) - adapter_clear - post_top_d / 2)
+                                  / ((post_bot_d - post_top_d) / 2)), 1 / post_flare));
 
 // ballast volume (cm^3), roughly: cylinder and funnel, less the column, boss and ribs
 v_cyl   = PI * r_in * r_in * max(0, z_cham - cone_top);
@@ -377,7 +391,7 @@ module base() {
         // the cap's hole: thread, and a counterbore for its rim
         translate([0, 0, -eps])
             trapezoidal_threaded_rod(d = cap_d, l = cap_len + 1 + 2 * eps, pitch = cap_pitch, thread_angle = 90,
-                thread_depth = cap_dep, starts = 2, internal = true, bevel1 = false, bevel2 = false,
+                thread_depth = cap_dep, starts = 2, internal = true, bevel1 = false, bevel2 = false, left_handed = cap_hand == "left",
                 $slop = thread_slop, anchor = BOTTOM, $fn = 128);
         // chamfer the thread's mouth (by hand: BOSL2's own lead-in is too long for so short a thread in some versions)
         translate([0, 0, cap_lip_t + 0.2 - eps])
@@ -387,6 +401,7 @@ module base() {
         translate([0, 0, base_h - post_thread_len - 1])
             trapezoidal_threaded_rod(d = post_thread_d, l = post_thread_len + 1 + eps, pitch = post_thread_pitch,
                 thread_angle = 90, thread_depth = pt_dep, starts = 1, internal = true, bevel1 = false, bevel2 = false,
+                left_handed = post_hand == "left",
                 $slop = thread_slop, anchor = BOTTOM);
         translate([0, 0, base_h - pt_dep - 0.5])
             cylinder(d1 = post_thread_d - 2 * pt_dep, d2 = post_thread_d + 2 * thread_slop + 1, h = pt_dep + 0.5 + eps);
@@ -441,7 +456,8 @@ module cap() {
             intersection() {
                 translate([0, 0, cap_lip_t - eps])
                     trapezoidal_threaded_rod(d = cap_d, l = cap_len - cap_lip_t + 0.5, pitch = cap_pitch, thread_angle = 90,
-                        thread_depth = cap_dep, starts = 2, bevel1 = false, bevel2 = false, anchor = BOTTOM, $fn = 128);
+                        thread_depth = cap_dep, starts = 2, bevel1 = false, bevel2 = false, anchor = BOTTOM, $fn = 128,
+                        left_handed = cap_hand == "left");
                 // chamfer the top end
                 cylinder(r1 = cap_r - cap_dep + cap_len + 0.5, r2 = cap_r - cap_dep, h = cap_len + 0.5);
             }
@@ -469,7 +485,8 @@ module post() {
             intersection() {
                 translate([0, 0, -post_thread_len])
                     trapezoidal_threaded_rod(d = post_thread_d, l = post_thread_len + eps, pitch = post_thread_pitch,
-                        thread_angle = 90, thread_depth = pt_dep, starts = 1, bevel1 = false, bevel2 = false, anchor = BOTTOM);
+                        thread_angle = 90, thread_depth = pt_dep, starts = 1, bevel1 = false, bevel2 = false, anchor = BOTTOM,
+                        left_handed = post_hand == "left");
                 // chamfer the bottom end
                 translate([0, 0, -post_thread_len])
                     cylinder(d1 = post_thread_d - 2 * pt_dep - 1, d2 = post_thread_d + 2 * (post_thread_len + 1), h = post_thread_len + 1);
@@ -485,7 +502,7 @@ module adapter() {
     n = 60;
     zs = [for (i = [0 : n]) i * adapter_h / n];
     rotate_extrude($fn = 96)
-        polygon(concat([for (z = zs) [post_r(z) + adapter_clear, z]],
+        polygon(concat([for (z = zs) [post_r(z + ad_z0) + adapter_clear, z]],
                        [[adapter_r(adapter_h) - 0.8, adapter_h], [adapter_r(adapter_h), adapter_h - 0.8]],
                        [for (i = [n - 1 : -1 : 0]) [adapter_r(zs[i]), zs[i]]]));
 }
@@ -719,7 +736,7 @@ module assembly(cut = false) {
         color("SlateGray") base();
         color("DimGray") cap();
         color("LightSteelBlue") translate([0, 0, base_h]) post();
-        if (show_adapter) color("SteelBlue") translate([0, 0, base_h]) adapter();
+        if (show_adapter) color("SteelBlue") translate([0, 0, base_h + adapter_lift]) adapter();
         mast_parts();
     }
     if (show_spool && !cut) ghost_spool();
@@ -728,7 +745,7 @@ module assembly(cut = false) {
 module layout() {
     // a column to the right of the base, clear of its boss
     xc = max(R, mast_x + lock_out) + 12 + adapter_bot_d / 2;
-    translate([0, 0, base_h]) mirror([0, 0, 1]) base();        // upside down
+    translate([0, 0, base_h]) rotate([180, 0, 0]) base();      // upside down (turned over, not mirrored, which would reverse its threads)
     translate([0, R + cap_r + cap_lip + 12, 0]) cap();
     translate([xc, -adapter_bot_d / 2 - 6, 0]) adapter();
     translate([xc, post_bot_d / 2 + 6, post_thread_len]) post();
@@ -753,7 +770,7 @@ module layout() {
 if (part == "assembly") assembly();
 else if (part == "cutaway") assembly(true);
 else if (part == "all") layout();
-else if (part == "base") translate([0, 0, base_h]) mirror([0, 0, 1]) base();   // prints top-down
+else if (part == "base") translate([0, 0, base_h]) rotate([180, 0, 0]) base();   // prints top-down (turned over: a mirror would reverse its threads)
 else if (part == "cap") cap();
 else if (part == "post") translate([0, 0, post_thread_len]) post();
 else if (part == "adapter") adapter();

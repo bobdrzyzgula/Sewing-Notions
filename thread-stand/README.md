@@ -1,11 +1,13 @@
 # Thread Stand
 
-> **Partly tested.** A version 1.1 base and a short test pair of poles
-> have been printed in PETG and assembled: the base printed cleanly, and the
-> poles slid loosely at the default dovetail clearance but locked firmly.
-> The swivel arm, new in version 1.2, has been checked in OpenSCAD (every
-> part is a clean solid, and it turns on the pole without interference) but
-> not yet printed. Expect the thread, dovetail and rod clearances to need
+> **Partly tested.** A version 1.1 base, post and adapter and a short test
+> pair of poles have been printed in PETG and assembled. The base printed
+> cleanly; the poles slid loosely at the default dovetail clearance but
+> locked firmly. That print found two faults, fixed in version 1.3: the
+> base's threads came out left-hand, against the right-hand cap and post,
+> and the adapter sat 1.5 mm below the post's foot. The fixes and the
+> swivel arm (version 1.2) have been checked in OpenSCAD but not yet
+> printed. Expect the thread, dovetail and rod clearances to need
 > tuning for your printer.
 
 A weighted stand for anything from an ordinary spool to a 16 oz cone, with
