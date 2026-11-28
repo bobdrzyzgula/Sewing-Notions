@@ -1,8 +1,12 @@
 # Pincushion
 
-> **Untested.** Version 1.2 has been checked in OpenSCAD (the meshes are
-> clean and the parts fit on paper) but has not yet been printed or
-> assembled. Expect the snap fit and the fabric pattern to need tuning.
+> **Partly tested.** Version 1.2 has been printed and assembled. Two layers
+> of seven washers fit the cup's floor, and the pattern, cut on a Cricut
+> Maker with its rotary blade, came out exactly. Filled with polyfill rather
+> than batting, though, the default pattern was too small: with enough
+> polyfill for a taut dome, the tabs wouldn't reach down over the ribs. The
+> pattern is sized for a dome `dome_h` high (14 mm, for batting), and
+> polyfill stands taller; the right setting for it hasn't been found yet.
 
 A two-part pincushion with no sewing. A round **cup** is lined with steel
 washers for weight, filled with batting mounded into a dome, and draped with
@@ -23,6 +27,10 @@ match the cup, so the fabric lies flat down the wall instead of bunching.
 |---|---|
 | Cover and cup | Fabric pattern (default size, 117 mm across) |
 
+<img src="images/photo_cup_washers.jpg" alt="A printed cup with two layers of seven 3/8 inch washers on its floor" width="450">
+
+*A printed cup with two layers of seven 3/8" washers, about 95 g.*
+
 ## Files
 
 | File | Purpose |
@@ -33,7 +41,7 @@ match the cup, so the fabric lies flat down the wall instead of bunching.
 | `pattern/pincushion_pattern.svg` | Fabric pattern for the default settings, true size |
 | `examples/` | Sample artwork (a thread spool and a pin) |
 | `docs/USERS_GUIDE.md` | How it works, settings, printing, assembly |
-| `images/` | OpenSCAD renders |
+| `images/` | OpenSCAD renders, and a photo of a printed cup |
 | `LICENSE` | MIT License |
 
 ## Quick start
@@ -52,7 +60,7 @@ what to adjust after a test print.
 
 ## Status
 
-Version 1.2, untested. 1.0 was the first model: cup, ribbed cover and
+Version 1.2, partly tested (see the note at the top). 1.0 was the first model: cup, ribbed cover and
 pattern generator. 1.1 added artwork: two SVG locations wrapped onto the
 outside of the cover and one under the cup. 1.2 sizes the cup by its inside
 diameter, 77.5 mm by default so a layer of seven 1"-OD washers fits on the
