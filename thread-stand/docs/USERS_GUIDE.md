@@ -192,7 +192,7 @@ tumble.
 |---|---|---|
 | Base | Upside down, as exported | No supports. 4 walls and 25% or more infill, for strength in a fall. The nut slot opens underneath. The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
-| Post | Upright, thread down, as exported | No supports. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
+| Post | Upright, thread down, as exported | No supports. A 45° collar under the foot carries most of its overhang beyond the thread; the base has a shallow groove under the rest, so a little droop there doesn't hold the post up. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
 | Lower pole | On its side, tongue up, as exported | No supports. 250 mm long: lay it along the bed's long axis, or diagonally. 4 walls. |
 | Upper pole | On its side, groove up, as exported | No supports. 4 walls. With the fixed arm, the ring and arm lie flat on the bed. |
 | Swivel arm | On its side, ring flat on the bed, as exported | No supports. 4 walls. |
@@ -323,6 +323,7 @@ Rendering prints a short report:
 | Setting | Default | Meaning |
 |---|---|---|
 | `post_thread_d`, `post_thread_len`, `post_thread_pitch` | 14, 12, 2.5 | The post's threaded stub |
+| `post_seat_relief` | 0.6 | Depth of a groove in the base's top round the socket, under the overhang of the post's foot (0 for none) |
 | `post_hand` | right | The post's thread, right- or left-hand; the base's socket follows it |
 | `thread_slop` | 0.15 | Thread clearance, for the cap and the post (BOSL2 `$slop`) |
 
@@ -415,6 +416,11 @@ Rendering prints a short report:
 - **1.4** (partly tested): the adapter is gone: in use, large cones rocked
   on it, and stood steadily on the base's flat top without it. The cap's
   face is engraved with OPEN and CLOSE arrows, which follow `cap_hand`.
+  The post's foot drooped where it overhangs the thread: it now has a 45°
+  collar under the foot, seating in a countersink at the socket's mouth,
+  and the base has a groove round that under the rest of the overhang
+  (`post_seat_relief`), so the foot seats flat on its outer edge. A
+  post from 1.3 still fits a 1.4 base, and a 1.4 post needs a 1.4 base.
 
 - **1.3** (partly tested): the base was exported mirrored to print upside
   down, which made its threads left-hand while the cap's and post's are

@@ -111,6 +111,9 @@ post_thread_pitch = 2.5; // [1 : 0.25 : 4]
 post_hand = "right"; // [right, left]
 // Thread clearance (BOSL2 $slop)
 thread_slop = 0.15; // [0 : 0.01 : 0.5]
+// A groove in the base's top round the post's socket, under the overhang of
+// the post's foot, so any droop there doesn't hold the post up: depth (0 for none)
+post_seat_relief = 0.6; // [0 : 0.1 : 1.5]
 
 /* [Mast] */
 // The mast that carries the thread guide: two printed poles sliding on a dovetail, or a bought steel rod
@@ -231,6 +234,13 @@ r_in    = R - base_wall;
 cap_r   = cap_d / 2;
 cap_dep = 0.3 * cap_pitch;                                  // thread depth (45° flanks)
 pt_dep  = 0.3 * post_thread_pitch;
+// The post's foot overhangs its thread as it prints. A 45° collar under the
+// foot, from the thread out to pc_r, carries part of that, and sits in a
+// 45° countersink at the socket's mouth (pc_r + 0.3 across its top); a
+// groove round the countersink, to pr_r, takes any droop from the rest,
+// and the foot seats outside it.
+pc_r    = post_thread_d / 2 + 1.2;
+pr_r    = min(post_bot_d / 2 - 0.8, pc_r + 1.2);
 col_r   = post_thread_d / 2 + 4;                            // column round the post socket
 z_cone  = cap_len + 1;                                      // top of the cap's zone
 z_cham  = base_h - base_top;                                // chamber roof
@@ -278,6 +288,7 @@ assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
 assert(mast_socket <= base_h - 4, "mast_socket leaves under 4 mm under the mast");
 assert(post_thread_len + 2 <= z_cham - z_cone + base_top, "the post thread is longer than the base allows");
 assert(post_top_d > post_pin_d + 1.6, "post_pin_d leaves too thin a tip");
+assert(pc_r + 1 < post_bot_d / 2, "post_bot_d is too small over the post's thread for its collar");
 
 echo(str("=== Thread stand ==="));
 echo(str("Base: ", base_d, " mm across (", round((R + mast_x + lock_out) * 10) / 10, " with the mast's boss), ",
@@ -375,8 +386,11 @@ module base() {
                 thread_angle = 90, thread_depth = pt_dep, starts = 1, internal = true, bevel1 = false, bevel2 = false,
                 left_handed = post_hand == "left",
                 $slop = thread_slop, anchor = BOTTOM);
-        translate([0, 0, base_h - pt_dep - 0.5])
-            cylinder(d1 = post_thread_d - 2 * pt_dep, d2 = post_thread_d + 2 * thread_slop + 1, h = pt_dep + 0.5 + eps);
+        // its mouth: a 45° countersink for the post's collar, and the relief groove
+        translate([0, 0, base_h - (pc_r + 0.3 - (post_thread_d / 2 - pt_dep))])
+            cylinder(r1 = post_thread_d / 2 - pt_dep, r2 = pc_r + 0.3 + eps, h = pc_r + 0.3 - (post_thread_d / 2 - pt_dep) + eps);
+        if (post_seat_relief > 0)
+            translate([0, 0, base_h - post_seat_relief]) cylinder(r = pr_r, h = post_seat_relief + eps);
         // the mast's socket, with an eased mouth
         translate([mast_x, mast_y, base_h - mast_socket]) {
             if (printed) {
@@ -493,6 +507,9 @@ module post() {
                 translate([0, 0, -post_thread_len])
                     cylinder(d1 = post_thread_d - 2 * pt_dep - 1, d2 = post_thread_d + 2 * (post_thread_len + 1), h = post_thread_len + 1);
             }
+            // the 45° collar under the foot, carrying its overhang
+            translate([0, 0, -(pc_r - post_thread_d / 2)])
+                cylinder(r1 = post_thread_d / 2, r2 = pc_r, h = pc_r - post_thread_d / 2 + eps, $fn = 64);
         }
         if (post_pin_d > 0)
             translate([0, 0, -post_thread_len - eps]) cylinder(d = post_pin_d, h = post_h + post_thread_len - 3);
