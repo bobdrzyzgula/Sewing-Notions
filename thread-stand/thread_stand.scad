@@ -13,12 +13,15 @@
 // closed ring, standing upright at the end of an arm over the post. The arm
 // is on a mast of two printed sections that slide along a dovetail (the
 // default), or on a collar that slides on a bought steel rod. Each locks
-// with a hand knob.
+// with a hand knob. On the printed mast the arm swivels on top of the upper
+// pole, held down by a spring under a third knob (or, as an option, is part
+// of the upper pole).
 //
-// Parts: base, cap, post, adapter, knob (two); and pole_lower and
-// pole_upper, or guide and rod_cap for the rod.
-// Bought: two M5 x 20 hex bolts and two M5 hex nuts, ballast, and for the
-// rod mast a 1/4" (or 6 mm) steel rod.
+// Parts: base, cap, post, adapter, knob (two); and pole_lower, pole_upper,
+// swivel_arm and a third knob, or guide and rod_cap for the rod.
+// Bought: two M5 x 20 hex bolts and two M5 hex nuts, ballast; for the
+// swivel an M5 x 45 hex bolt, an M5 nylon-insert lock nut and a compression
+// spring; and for the rod mast a 1/4" (or 6 mm) steel rod.
 //
 // Designed, and written, by Claude (Anthropic) at Robert Drzyzgula's
 // direction. Requires BOSL2 (for the threads).
@@ -28,13 +31,15 @@ include <BOSL2/threading.scad>
 
 /* [Output] */
 // What to render: one part, all parts laid out, or the assembled stand
-part = "assembly"; // [assembly, cutaway, all, base, cap, post, adapter, pole_lower, pole_upper, guide, knob, rod_cap]
+part = "assembly"; // [assembly, cutaway, all, base, cap, post, adapter, pole_lower, pole_upper, swivel_arm, guide, knob, rod_cap]
 // Height of the upper pole's foot (printed mast) or the guide's collar (rod) in the assembly views
 show_guide_z = 150; // [36 : 5 : 420]
 // Show a ghost spool in the assembly views
 show_spool = true;
 // Show the adapter in the assembly views
 show_adapter = true;
+// Swivel arm's angle in the assembly views (0 = the ring over the post)
+show_swivel = 0; // [-180 : 5 : 180]
 
 /* [Spools] */
 // Largest spool or cone to stand on the base (diameter at its foot)
@@ -138,6 +143,18 @@ dove_clear = 0.25; // [0.05 : 0.05 : 0.6]
 // Clearance of the lower pole in the base's socket
 pole_clear = 0.3; // [0.1 : 0.05 : 0.8]
 
+/* [Swivel arm] */
+// Printed mast: the arm and ring are a separate part that swivels on top of the upper pole, held by a bolt and a spring
+swivel = true;
+// Height of the swivel's hub
+hub_h = 16; // [12 : 0.5 : 30]
+// Compression spring on the bolt: outside diameter (its inside must clear an M5 bolt)
+spring_d = 8; // [6 : 0.5 : 12]
+// Its length as set (squeezed between the knob and the hub)
+spring_work = 10; // [5 : 0.5 : 20]
+// Nylon-insert lock nut (M5) in the pole's top: thickness, plus clearance
+lock_nut_t = 5.4; // [4 : 0.1 : 8]
+
 /* [Steel rod] */
 // Rod diameter (1/4" = 6.35)
 rod_d = 6.35; // [4 : 0.05 : 10]
@@ -191,9 +208,21 @@ nut_gap = 1.2;                                              // from the mast's f
 lock_out = mh + nut_gap + nut_t + 3.5;                      // mast axis to the boss's outer face
 // Printed mast, across (Y): the ring centered on the post, flush with the
 // upper pole's outer face; the lower pole beside it
+sw      = printed && swivel;
+sp_d    = min(pole_d, pole_t) - 2;                          // spigot on the pole's top, the swivel's pivot
+sp_h    = 2;
+hub_x   = max(pole_d, sp_d + 6);                            // hub: along the arm
+hh      = max(pole_t, sp_d + 6) / 2;                        // hub: half its width across
+sw_wall = 4;                                                // pole's top over the lock nut
+head_h  = sw_wall + lock_nut_t + 13;                         // solid top of the upper pole, above its groove
+spr_pk  = 2.5;                                              // spring's pocket in the hub's top
 yu1     = arm_t / 2;
 yu0     = yu1 - pole_t;
 yl0     = yu0 - pole_t;
+// the swivel's pivot is the upper pole's center; its arm lies flush with the
+// hub's bed face, so the ring is a little off the post's center line
+// (2 mm at the defaults), and the poles and base are as with the fixed arm
+yc_sw   = (yu0 + yu1) / 2;
 // Rod: the collar block round the rod, and the rod placed so the ring is centered
 cb      = rod_r + 5;                                        // collar half-width (X)
 cy0     = -(rod_r + rod_clear_collar / 2 + nut_gap + nut_t + 2.5);   // knob face
@@ -231,8 +260,12 @@ v_ball  = (v_cyl + v_cone - v_out) / 1000;
 lower_top = base_h - mast_socket + pole_len;
 upper_lo  = base_h;                                         // upper pole resting on the base
 upper_hi  = lower_top - pole_min_overlap;
-eye_lo  = printed ? upper_lo + pole_len - arm_h / 2 : base_h + collar_h - arm_h / 2;
-eye_hi  = printed ? upper_hi + pole_len - arm_h / 2 : base_h - mast_socket + rod_len - 10 - arm_h / 2;
+eye_up  = sw ? hub_h : 0;                                   // the swivel's hub raises the ring
+eye_lo  = printed ? upper_lo + pole_len + eye_up - arm_h / 2 : base_h + collar_h - arm_h / 2;
+eye_hi  = printed ? upper_hi + pole_len + eye_up - arm_h / 2 : base_h - mast_socket + rod_len - 10 - arm_h / 2;
+// swivel bolt: through the knob, the spring, the hub and the pole's top, through the lock nut and 1.5 mm out
+sw_bolt = knob_h - head_t + spring_work - spr_pk + hub_h + sw_wall + lock_nut_t + 1.5;
+sw_stock = [for (l = [20 : 5 : 80]) if (l >= sw_bolt) l][0];   // next stock length
 // bolt length: through the knob below its head, then to the mast (each lock)
 bolt_path = max(lock_out - mh,
                 printed ? pole_t - dove_dt + 0.3 : -cy0 - rod_r - rod_clear_collar / 2);
@@ -243,6 +276,10 @@ assert(mast_x + lock_out > R - 1, "the mast's boss must reach the base's edge; r
 assert(!printed || pole_t >= dove_dt + nut_t + 5, "pole_t is too thin for the dovetail and the lock nut");
 assert(!printed || dove_w + 2 * dove_dt / tan(dove_ang) + 2 * dove_clear <= pole_d - 5, "the dovetail is too wide for pole_d: keep 2.5 mm of wall each side");
 assert(!printed || pole_min_overlap > 25, "pole_min_overlap must cover the lock bolt");
+assert(!sw || head_h <= mast_socket, "the swivel's solid pole top is longer than mast_socket; raise mast_socket");
+assert(!sw || hub_h >= arm_h + 1, "hub_h must exceed arm_h");
+assert(!sw || spring_d + 1 <= 2 * hh - 3, "the spring is too wide for the hub");
+assert(!sw || pole_t >= nut_af + 4, "pole_t is too thin for the swivel's lock nut");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
 assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
 assert(mast_socket <= base_h - 4, "mast_socket leaves under 4 mm under the mast");
@@ -266,6 +303,10 @@ else
     echo(str("Ring: its center about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on a ",
              rod_d, " mm rod ", rod_len, " mm long"));
 echo(str("Hardware: two M5 hex bolts, ", ceil(bolt_len_base) + 2, " mm long or a little longer (M5 x 20 suits the defaults), two M5 hex nuts"));
+if (sw)
+    echo(str("Swivel: one M5 x ", sw_stock, " hex bolt (at least ", ceil(sw_bolt),
+             " mm), an M5 nylon-insert lock nut, and a compression spring about ",
+             spring_d, " mm across (at least 5.5 mm inside) that squeezes to ", spring_work, " mm"));
 if (flare_slope((post_bot_d - post_top_d) / 2, post_h - post_tip_len, post_flare) > 1)
     echo("WARNING: the post's flare is flatter than 45 degrees at its foot");
 if (flare_slope((adapter_bot_d - adapter_top_d) / 2, adapter_h, adapter_flare) > 1)
@@ -474,15 +515,15 @@ module eye_hole(t) {
 
 // The arm, ring and gusset in X-Z, the mast's inner face at x = xf, the
 // arm's top at z = zt; extruded across Y from y0 to y0 + arm_t
-module arm_ring(L, xf, zt, y0) {
+module arm_ring(L, xf, zt, y0, g = gusset) {
     zr = zt - arm_h / 2;
     difference() {
         translate([0, y0 + arm_t, 0]) rotate([90, 0, 0]) linear_extrude(arm_t)
             union() {
                 translate([-L, zt - arm_h]) square([L + xf + 1, arm_h]);
                 translate([-L, zr]) circle(r = ring_or);
-                if (gusset > 0)
-                    polygon([[xf + 1, zt - arm_h + eps], [xf - gusset, zt - arm_h + eps], [xf + 1, zt - arm_h - gusset - 1]]);
+                if (g > 0)
+                    polygon([[xf + 1, zt - arm_h + eps], [xf - g, zt - arm_h + eps], [xf + 1, zt - arm_h - g - 1]]);
             }
         translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) eye_hole(arm_t);
     }
@@ -519,18 +560,31 @@ module pole_lower() {
 }
 
 // Upper pole: a dovetail groove up its -Y face, closed at the top; the arm
-// and ring at its top; a lock bolt near its foot, through a nut, onto the
-// lower pole's tongue
+// and ring at its top (or, with the swivel, a spigot and a lock nut for the
+// swivel arm); a lock bolt near its foot, through a nut, onto the lower
+// pole's tongue
 module pole_upper() {
+    yc = (yu0 + yu1) / 2;
+    zn = pole_len - sw_wall - lock_nut_t;       // swivel: the lock nut's foot
     w0 = dove_w + 2 * dove_clear;
     zb = 15;                                    // lock bolt, above the foot
     yn = yu0 + dove_dt + 1.5;                   // nut, between the groove and the outer face
     difference() {
         union() {
             translate([-pole_d / 2, yu0, 0]) cube([pole_d, pole_t, pole_len]);
-            arm_ring(mast_x, -pole_d / 2, pole_len, yu1 - arm_t);
+            if (sw)
+                translate([0, yc, pole_len - eps]) {
+                    cylinder(d = sp_d, h = sp_h - 0.5 + eps);
+                    translate([0, 0, sp_h - 0.5]) cylinder(d1 = sp_d, d2 = sp_d - 1, h = 0.5);
+                }
+            else arm_ring(mast_x, -pole_d / 2, pole_len, yu1 - arm_t);
         }
-        translate([0, yu0 - eps, -eps]) linear_extrude(pole_len - 5 + eps) dovetail2d(w0, dove_dt + eps);
+        translate([0, yu0 - eps, -eps]) linear_extrude(pole_len - (sw ? head_h : 5) + eps) dovetail2d(w0, dove_dt + eps);
+        if (sw) {
+            // swivel bolt, pointed up as printed, and the lock nut's slot (open to +X)
+            translate([0, yc, zn - 12]) linear_extrude(pole_len + sp_h - zn + 12 + eps) tear_y(bolt_d / 2);
+            translate([-nut_af / 2 / cos(30), yc - nut_af / 2, zn]) cube([pole_d, nut_af, lock_nut_t]);
+        }
         // a lead-in at the groove's mouth
         translate([0, yu0 - eps, -eps]) hull() {
             linear_extrude(eps) dovetail2d(w0 + 1.6, dove_dt + eps);
@@ -539,6 +593,38 @@ module pole_upper() {
         // lock bolt and nut slot (open to +X)
         translate([0, yu0 + dove_dt - eps, zb]) rotate([-90, 0, 0]) cylinder(d = bolt_d, h = pole_t);
         translate([-nut_af / 2 / cos(30), yn, zb - nut_af / 2]) cube([pole_d, nut_t, nut_af]);
+    }
+}
+
+// A hole's section, pointed toward -Y (up, as the swivel parts print), the
+// point cut off flat at `cap` past the circle
+module tear_y(r, cap = 1.5) {
+    intersection() {
+        hull() { circle(r = r); translate([0, -r * sqrt(2)]) square(0.01, center = true); }
+        translate([-r - 1, -r - cap]) square([2 * r + 2, 2 * r + cap + 1]);
+    }
+}
+
+// Swivel arm: a hub that turns on the upper pole's spigot, with the arm and
+// ring. The pivot is at the origin, the hub's foot at z = 0. A bolt comes
+// down through the knob, a spring, the hub and the pole's top into a lock
+// nut; the spring holds the hub down on the pole, so it stays where it is
+// put and turns when pushed.
+module swivel_arm() {
+    c = 3;                                      // chamfer on the hub's corners
+    x = hub_x / 2;
+    difference() {
+        union() {
+            linear_extrude(hub_h)
+                polygon([[-x + c, -hh], [x - c, -hh], [x, -hh + c], [x, hh - c],
+                         [x - c, hh], [-x + c, hh], [-x, hh - c], [-x, -hh + c]]);
+            arm_ring(mast_x, -x + c, hub_h, hh - arm_t, max(0, min(gusset, hub_h - arm_h - 1)));
+        }
+        // the spigot's seat, the bolt's clearance and the spring's pocket,
+        // each pointed up as printed
+        translate([0, 0, -eps]) linear_extrude(sp_h + 0.4 + eps) tear_y(sp_d / 2 + 0.3);
+        translate([0, 0, -eps]) linear_extrude(hub_h + 2 * eps) tear_y(bolt_d / 2 + 0.2);
+        translate([0, 0, hub_h - spr_pk]) linear_extrude(spr_pk + eps) tear_y(spring_d / 2 + 0.5);
     }
 }
 
@@ -602,12 +688,20 @@ module ghost_spool() {
 module pole_lower_print() translate([0, 0, -yl0]) rotate([90, 0, 0]) pole_lower();   // tongue up
 module pole_upper_print() translate([0, 0, yu1]) rotate([-90, 0, 0]) pole_upper();   // groove up
 module guide_print()      translate([0, 0, cy1]) rotate([-90, 0, 0]) guide();        // knob face up
+module swivel_print()     translate([0, 0, hh]) rotate([-90, 0, 0]) swivel_arm();    // ring flat on the bed
 
 module mast_parts() {
     if (printed) {
         zu = min(max(show_guide_z, upper_lo), upper_hi);
         color("SteelBlue") translate([mast_x, 0, base_h - mast_socket]) pole_lower();
         color("LightSteelBlue") translate([mast_x, 0, zu]) pole_upper();
+        if (sw) {
+            zt = zu + pole_len;
+            color("SteelBlue") translate([mast_x, yc_sw, zt]) rotate(show_swivel) swivel_arm();
+            color("DimGray") translate([mast_x, yc_sw, zt + hub_h - spr_pk + spring_work]) knob();
+            color("Silver") translate([mast_x, yc_sw, zt + hub_h - spr_pk])
+                difference() { cylinder(d = spring_d, h = spring_work); translate([0, 0, -1]) cylinder(d = spring_d - 1.6, h = spring_work + 2); }
+        }
     } else {
         zc = min(max(show_guide_z, base_h), base_h - mast_socket + rod_len - 10 - collar_h);
         color("Silver") translate([mast_x, y_rod, base_h - mast_socket]) cylinder(d = rod_d, h = rod_len);
@@ -645,6 +739,10 @@ module layout() {
         yp = -max(pole_len / 2, R + 20);
         translate([-R - 20, yp, 0]) rotate(90) pole_lower_print();
         translate([-R - 60, yp, 0]) rotate(90) pole_upper_print();
+        if (sw) {
+            translate([xc + 10, -max(adapter_bot_d, R) - 30, 0]) swivel_print();
+            translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, -3 * knob_d / 2 - 12, 0]) knob();
+        }
     } else {
         translate([-R - 20, 0, 0]) guide_print();
         translate([xc + adapter_bot_d / 2 + knob_d / 2 + 10, 3 * knob_d / 2 + 12, 0]) rod_cap();
@@ -662,5 +760,6 @@ else if (part == "adapter") adapter();
 else if (part == "pole_lower") pole_lower_print();
 else if (part == "pole_upper") pole_upper_print();
 else if (part == "guide") guide_print();
+else if (part == "swivel_arm") swivel_print();
 else if (part == "knob") knob();
 else if (part == "rod_cap") rod_cap();

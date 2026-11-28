@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 1.1 (untested)
+Version 1.2 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -30,16 +30,17 @@ from an ordinary stack-wound spool to a 16 oz cone.
 - The **post** screws into the base. A spool drops onto it and wedges.
 - The **adapter** is a sleeve over the post's lower part, for large cores.
 - The **mast** stands in a socket at the base's edge and carries an arm
-  with the **ring** at its end, centered over the post. There are two
-  kinds, chosen with `mast`:
+  with the **ring** at its end, over the post. There are two kinds, chosen
+  with `mast`:
   - **printed** (the default): a **lower pole** and an **upper pole** that
-    slide along each other on a dovetail. The arm and ring are part of the
-    upper pole.
+    slide along each other on a dovetail. The arm and ring are a separate
+    **swivel arm** that turns on top of the upper pole (or, with `swivel`
+    off, part of the upper pole).
   - **rod**: a bought steel rod. The arm and ring are on a **guide**, a
     collar that slides on the rod, and a **rod cap** covers the rod's cut
     end.
 - Two **knobs**, on M5 bolts, lock the mast in the base, and the upper
-  pole or the guide at its height.
+  pole or the guide at its height. A third holds the swivel arm down.
 
 At the default settings the base is 140 mm across and 40 mm tall, 160 mm
 long including the printed mast's boss (147 with the rod's). Spools up to
@@ -113,13 +114,41 @@ A knob near the upper pole's foot drives an M5 bolt through a trapped nut
 onto the face of the tongue. That pulls the dovetail's flanks tight and
 locks the pole. The bolt is always within the overlap.
 
-The ring's center can then be set anywhere from about 285 mm (upper pole
-resting on the base) to 445 mm (at the limit line) above the table. With
+The ring's center can then be set anywhere from about 300 mm (upper pole
+resting on the base) to 460 mm (at the limit line) above the table, with
+the swivel arm; 16 mm lower with the fixed arm. With
 shorter poles (`pole_len`) the whole range moves down.
 
 The poles print lying on their sides, the lower with its tongue up and the
 upper with its groove up. Lying down, a pole is strong along its length,
-which is the way a tumble loads it, and the ring lies flat on the bed.
+which is the way a tumble loads it, and (with the fixed arm) the ring lies
+flat on the bed.
+
+### The swivel arm
+
+With `swivel` on (the default, for the printed mast), the arm and ring are
+a separate part with a hub that sits on the upper pole's top. A short
+round spigot on the pole's top fits a seat under the hub, and is the
+pivot. An M5 bolt comes down through a knob, a compression spring, the hub
+and the pole's top into a nylon-insert lock nut trapped in the pole. The
+spring holds the hub down on the pole, so the arm stays where it's put and
+turns, all the way round, when pushed. Turning the knob sets how stiffly it
+turns. The lock nut's grip on the bolt is much greater than the spring's
+drag, so swinging the arm doesn't wind the knob in or out.
+
+The arm turns about the mast, not about the ring. Turned from straight
+over the post, the ring moves off the post's center: at 30° it's about
+37 mm off. A little of that does no harm, but keep the ring near the post
+for sewing, and use the swivel to aim the ring toward the machine by a few
+degrees, or to swing the arm aside, or along the base for storage.
+
+The swivel arm prints lying on its side, like the fixed arm, so its ring
+lies flat on the bed and comes out round. Its holes are pointed upward, as
+printed, so they need no support. Its ring is 2 mm off the post's center
+line, so that the poles and base are the same as for the fixed arm.
+
+The rod mast has no swivel: its guide already turns on the round rod when
+its knob is loosened.
 
 ### The steel-rod mast
 
@@ -163,14 +192,16 @@ tumble.
 | Post | Upright, thread down, as exported | No supports. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
 | Adapter | Upright, as exported | No supports. |
 | Lower pole | On its side, tongue up, as exported | No supports. 250 mm long: lay it along the bed's long axis, or diagonally. 4 walls. |
-| Upper pole | On its side, groove up, as exported | No supports. The ring and arm lie flat on the bed. 4 walls. |
+| Upper pole | On its side, groove up, as exported | No supports. 4 walls. With the fixed arm, the ring and arm lie flat on the bed. |
+| Swivel arm | On its side, ring flat on the bed, as exported | No supports. 4 walls. |
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
-| Knob (×2) | Pocket up, as exported | No supports. |
+| Knob (×2, or ×3 with the swivel arm) | Pocket up, as exported | No supports. |
 | Rod cap (rod) | Open end down, as exported | No supports. |
 
 Check that the poles slide before printing the base: print a short pair
 (set `pole_len` to 80), and adjust `dove_clear` until the upper slides
-freely and locks firmly.
+freely and locks firmly. At 0.25 the first test pair slid loosely but
+locked firmly; try 0.15 to 0.2 for a closer fit.
 
 ## 4. Assembly
 
@@ -179,7 +210,8 @@ freely and locks firmly.
 2. **Nuts.** Push an M5 nut into the slot in the base's boss, from
    underneath, until it lines up with its bolt hole. Push the other into
    the slot in the upper pole (from the side) or the guide (from the
-   collar's foot).
+   collar's foot). For the swivel arm, push the lock nut, nylon side
+   down, into the slot just under the upper pole's top.
 3. **Ballast.** Turn the base over. Pour the ballast in through the filling
    hole, using a funnel. Fill to just below the threads, and screw in the
    cap with a coin.
@@ -189,8 +221,15 @@ freely and locks firmly.
 6. **Mast.**
    - **Printed:** push the lower pole into the base's socket, its tongue
      facing the empty part of the boss beside the socket (where the upper
-     pole will stand), and tighten the base's knob. Slide the upper pole down over the tongue from the top, the ring
-     over the post. Thread its knob in.
+     pole will stand), and tighten the base's knob. Slide the upper pole
+     down over the tongue from the top. Thread its knob in. With the fixed
+     arm, the ring goes over the post.
+   - **Swivel arm:** set the hub on the upper pole's top, over the spigot.
+     Put the spring over the third knob's bolt, pass the bolt down through
+     the hub, and screw it into the lock nut until the spring is
+     compressed to about 10 mm (it will turn stiffly once the bolt meets
+     the nylon). Swing the ring over the post. If the arm turns too
+     freely, or too stiffly, turn the knob in or out.
    - **Rod:** cut the rod to length. File the cut end smooth, and round its
      edge. Push it into the base's socket and tighten the base's knob.
      Slide the guide on, ring over the post, thread its knob in, and press
@@ -212,7 +251,8 @@ freely and locks firmly.
   through the ring, then on to the machine's first thread guide.
 - **Position.** The thread leaves the ring across the arm. So stand the
   stand with the arm running across the line to the machine, the ring
-  facing the machine's first thread guide.
+  facing the machine's first thread guide. With the swivel arm, a small
+  turn of the arm fine-tunes that; keep the ring near the post.
 
 ## 6. The console report
 
@@ -222,7 +262,8 @@ Rendering prints a short report:
 - the ballast volume, and its mass in dry sand and in steel shot;
 - the post's and the adapter's core ranges;
 - the range of heights for the ring's center, for the mast chosen;
-- the bolt length the knobs need;
+- the bolt length the knobs need, and for the swivel arm its bolt, lock
+  nut and spring;
 - warnings: a flare flatter than 45°, a thin adapter top, or a base too
   big for a 256 mm bed.
 
@@ -235,6 +276,7 @@ Rendering prints a short report:
 | `part` | assembly | *assembly* and *cutaway* are previews; *all* lays out every part for the mast chosen; the rest are single parts for printing. |
 | `show_guide_z` | 150 | In the assembly views, how high the upper pole's foot, or the guide, sits above the table (kept within its range) |
 | `show_spool`, `show_adapter` | true | Show a ghost spool and the adapter in the assembly views |
+| `show_swivel` | 0 | The swivel arm's angle in the assembly views (0: the ring over the post) |
 
 ### Spools
 
@@ -306,6 +348,16 @@ Rendering prints a short report:
 | `dove_clear` | 0.25 | Dovetail clearance at each flank |
 | `pole_clear` | 0.3 | Clearance of the lower pole in the base's socket |
 
+### Swivel arm
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `swivel` | true | Printed mast: the arm and ring are a separate part that swivels on the upper pole's top. Off: they are part of the upper pole, as in version 1.1. |
+| `hub_h` | 16 | Height of the swivel's hub |
+| `spring_d` | 8 | The spring's outside diameter (its inside must clear an M5 bolt) |
+| `spring_work` | 10 | The spring's length as set, between the knob and the hub |
+| `lock_nut_t` | 5.4 | The nylon-insert lock nut's thickness, with clearance |
+
 ### Steel rod
 
 | Setting | Default | Meaning |
@@ -350,11 +402,23 @@ Rendering prints a short report:
 - **A spool turns on the post.** Its core is a loose fit at every height,
   which can happen with a parallel-sided core near 20 mm. Use the adapter.
   Or wrap a turn of masking tape round the post where the spool sits.
-- **The thread snatches.** Raise the ring.
+- **The thread snatches.** Raise the ring. With the swivel arm, check that
+  the ring is over the post.
+- **The swivel arm flops, or won't turn.** Turn its knob in, or out. If the
+  knob turns with the arm, the lock nut's nylon isn't gripping: use a new
+  lock nut.
 - **The stand tips.** Add more ballast, or a denser one, or make the base
   larger (`base_d`).
 
 ## 9. Version history
+
+- **1.2** (partly tested: the base and a short pair of poles from 1.1 have
+  been printed): the arm and ring of the printed mast are a separate part
+  that swivels on top of the upper pole, on a spigot, held down by a
+  spring under a knob, and set to turn as stiffly as you like; now the
+  default. The fixed arm stays an option (`swivel` off). The base and the
+  lower pole are unchanged. The "all" layout keeps short poles clear of
+  the base.
 
 - **1.1** (untested): a fully printed mast, two 250 mm poles sliding on a
   dovetail with a limit line, now the default; the steel rod stays an
