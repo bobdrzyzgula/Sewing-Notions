@@ -35,7 +35,7 @@ a 5 mm tip, and wedges wherever its core fits.
   of its own at a fixed height, 9" above the base, clear of an 8" cone,
   and swings aside when you change a cone.
 - **Five kinds of eye.** Each eye can be printed closed, or printed with a
-  zigzag slot the thread slips into from the side, or made to take a #00
+  slanted slot the thread slips into from the side, or made to take a #00
   brass grommet (3/16" bore), a ceramic textile eyelet, or a screw-on
   ceramic slip-in guide. The bought ones wear far better than plastic.
 - **Pegs for spools that must turn.** Stack-wound spools and bobbins should

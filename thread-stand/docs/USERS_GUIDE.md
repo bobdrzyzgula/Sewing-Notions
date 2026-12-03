@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.1 (partly tested: see the README)
+Version 2.2 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -200,14 +200,16 @@ Each eye has five styles, set separately: `ring_style` for the ring and
 
 - **closed** (the default): the printed eye, a closed circle. You thread
   it by passing the thread's end through.
-- **zigzag**: printed, with a slot the thread slips into from the side,
-  so you needn't find its end. The slot's two halves, each half the eye's
-  thickness, run out at an angle to each other (90° by default, `zz_ang`),
-  so a thread pulled straight through the eye can't find its way back out.
-  To thread it, lay the thread in one half of the slot and turn it into
-  the other. On the ring the slot opens upward: the thread bears on the
-  ring's lower side, where it bends toward the machine, so it pulls away
-  from the slot. On the lower eye it opens away from the mast.
+- **slip**: printed, with a slot the thread slips into from the side, so
+  you needn't find its end, as on the ceramic guides. The slot goes right
+  through the eye, but slanted, 45° from the eye's axis (`slip_tilt`). Tip
+  the thread to the slant and it slides in. Pulled straight through the
+  eye, it lies across the slant, and to get out it would have to cross
+  the slot's whole sideways shift, about as much as the eye is thick,
+  through a slot 1.2 mm wide (`slip_w`): it can't. On the ring the slot
+  opens upward: the thread bears on the ring's lower side, where it bends
+  toward the machine, so it pulls away from the slot. On the lower eye it
+  opens away from the mast. A 45° slant prints without support.
 - **grommet**: a #00 brass grommet, 3/16" bore, set with its washer as in
   canvas. Its rolled edges give the thread a smooth path. The eye is
   thinned to 1.5 mm where the grommet goes through (a #00 takes up to
@@ -454,7 +456,7 @@ Rendering prints a short report:
 | `eye_d` | 10 | Inside diameter of the ring, at its narrowest |
 | `ring_w` | 4 | Width of the ring round it |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
-| `ring_style` | closed | The ring's style: *closed*, *zigzag*, *grommet*, *eyelet* or *guide* |
+| `ring_style` | closed | The ring's style: *closed*, *slip*, *grommet*, *eyelet* or *guide* |
 
 ### Lower eye
 
@@ -471,8 +473,8 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `zz_w` | 1.2 | Zigzag: width of the slot |
-| `zz_ang` | 90 | Zigzag: angle between the slot's two halves |
+| `slip_w` | 1.2 | Slip: width of the slot |
+| `slip_tilt` | 45 | Slip: the slot's slant from the eye's axis |
 | `grommet_hole` | 5.8 | Hole for a #00 grommet's barrel |
 | `grommet_web` | 1.5 | The plastic it's set through (a #00 takes up to 1.6 mm) |
 | `grommet_cb_d` | 13 | Counterbore for the washer and the setting tool |
@@ -535,13 +537,18 @@ Rendering prints a short report:
 - **A ceramic guide doesn't fit its pocket, or its aperture isn't over the
   post.** Measure it and set `gd_w`, `gd_d`, `gd_hole_x`, `gd_ap_x` and
   `gd_ap_z`.
-- **The thread jumps out of a zigzag.** Raise `zz_ang`, or narrow `zz_w`.
+- **The thread jumps out of a slip slot.** Raise `slip_tilt`, or narrow
+  `slip_w`. If it's hard to slip in, widen `slip_w` a little.
 - **A peg is loose in the cap.** Lower `peg_fit`, or glue it.
 - **The stand tips.** Add more ballast, or a denser one, or make the base
   larger (`base_d`).
 
 ## 9. Version history
 
+- **2.2**: the printed slip-in eye (*slip*, was *zigzag*) is now one slot
+  right through the eye, slanted 45°, as on the ceramic guides. The 2.1
+  zigzag's two half-depth notches didn't line up, so a thread couldn't
+  simply slip in.
 - **2.1** (partly tested): five styles for each eye, set separately
   (`ring_style`, `low_style`): the printed closed eye, a printed zigzag
   that the thread slips into, a brass grommet, a round ceramic eyelet, or

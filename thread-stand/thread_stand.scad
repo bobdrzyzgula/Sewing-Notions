@@ -166,8 +166,8 @@ eye_d = 10; // [4 : 0.5 : 20]
 ring_w = 4; // [2.5 : 0.25 : 8]
 // Gusset under the arm, where it meets the mast
 gusset = 15; // [0 : 1 : 30]
-// The ring (upper eye): printed closed; printed zigzag (the thread slips in from above); a #00 brass grommet; a round ceramic eyelet; or a screw-on ceramic slip-in guide
-ring_style = "closed"; // [closed, zigzag, grommet, eyelet, guide]
+// The ring (upper eye): printed closed; printed with a slanted slot the thread slips in by (from above); a #00 brass grommet; a round ceramic eyelet; or a screw-on ceramic slip-in guide
+ring_style = "closed"; // [closed, slip, grommet, eyelet, guide]
 
 /* [Lower eye] */
 // A second, horizontal eye on a collar on the mast, between the spool and the ring
@@ -177,7 +177,7 @@ low_eye_h = 229; // [60 : 1 : 400]
 // Its inside diameter, unlined (narrower than the ring, to keep the thread from twisting)
 low_eye_d = 5; // [3 : 0.25 : 10]
 // Its style: the same choices as the ring's
-low_style = "closed"; // [closed, zigzag, grommet, eyelet, guide]
+low_style = "closed"; // [closed, slip, grommet, eyelet, guide]
 // Thickness of its arm and of the tab round the eye
 low_tab_t = 6; // [3 : 0.5 : 12]
 // Width of its arm
@@ -207,10 +207,10 @@ peg_cap_d = 30; // [20 : 1 : 50]
 peg_cap_len = 75; // [40 : 1 : 100]
 
 /* [Eye styles] */
-// Zigzag: width of the slot the thread slips in by
-zz_w = 1.2; // [0.6 : 0.1 : 2.5]
-// Zigzag: the angle between the slot's two halves, each half the eye's thickness
-zz_ang = 90; // [40 : 5 : 150]
+// Slip: width of the slot the thread slips in by
+slip_w = 1.2; // [0.6 : 0.1 : 2.5]
+// Slip: the slot's slant from the eye's axis (a thread pulled straight through can't follow it out)
+slip_tilt = 45; // [25 : 5 : 60]
 // Grommet (#00, 3/16" ID): hole for its barrel
 grommet_hole = 5.8; // [4.5 : 0.1 : 7.5]
 // The plastic it's set through (a #00 takes up to 1.6 mm)
@@ -373,6 +373,9 @@ assert(!printed || !lower_eye || lc_z >= base_h + 2, "low_eye_h is too low for i
 assert(low_style != "grommet" || low_tab_t >= grommet_web, "low_tab_t must be at least grommet_web");
 assert(gd_ap_x > gd_hole_x + gd_hole_d / 2 + gd_ap_d / 2 || gd_ap_z > gd_ap_d / 2, "the guide's aperture and mounting hole overlap: check gd_ap_x and gd_hole_x");
 assert(gd_ap_z - gd_pocket > gd_ap_d / 2 + 0.5, "the guide's aperture would be in its pocket: raise gd_ap_z or lower gd_pocket");
+for (e = [["ring", arm_t, ring_style], ["lower eye", low_tab_t, low_style]])
+    if (e[2] == "slip" && e[1] * tan(slip_tilt) < 2 * slip_w)
+        echo(str("WARNING: the ", e[0], "'s slip slot is too shallow a slant for its thickness to hold the thread: raise slip_tilt or narrow slip_w"));
 assert(peg_cap_d / 2 - peg_socket > post_top_d / 2 + pc_cl + 1.2, "peg_socket is too deep for peg_cap_d");
 assert(peg_cap_len > peg_d + pc_top + 10, "peg_cap_len is too short for its pegs");
 assert(pc_z < post_h - post_tip_len - 10, "the peg cap must reach at least 10 mm down the post's flare: raise peg_cap_len");
@@ -664,9 +667,10 @@ module arm_ring(L, xf, zt, y0, g = gusset, up = -1) {
 }
 
 // An eye's bore through a plate from z = -t/2 to t/2, in one of the styles:
-// closed (the printed eye_hole), zigzag (a slot, its two halves through the
-// thickness at an angle, so the thread slips in but can't slip out when
-// pulled straight; the slot opens toward angle `dir` in the plate), grommet
+// closed (the printed eye_hole), slip (a slot right through, slanted at
+// slip_tilt from the eye's axis, opening toward angle `dir` in the plate:
+// the thread, tipped to the slant, slips in; pulled straight through the
+// eye, it can't follow the slant back out), grommet
 // or eyelet. A liner goes in from +z (its counterbore), which is up as the
 // plate prints: a grommet's flange against the -z face, its washer in the
 // counterbore; a ceramic eyelet's flange in the counterbore, its shank
@@ -680,10 +684,9 @@ module eye_bore(t, d, st, dir = 0) {
         translate([0, 0, t / 2 - cer_flange_t]) cylinder(d = cer_flange_d + 0.3, h = cer_flange_t + eps);
     } else {
         eye_hole(t, d);
-        if (st == "zigzag")
-            for (k = [0, 1]) translate([0, 0, k == 0 ? -t / 2 - eps : 0])
-                rotate(dir + (k == 0 ? -1 : 1) * zz_ang / 2)
-                    translate([0, -zz_w / 2, 0]) cube([d + 30, zz_w, t / 2 + eps]);
+        if (st == "slip")
+            rotate(dir) multmatrix([[1, 0, 0, 0], [0, 1, tan(slip_tilt), 0], [0, 0, 1, 0]])
+                translate([0, -slip_w / 2, -t / 2 - 1]) cube([d + 30, slip_w, t + 2]);
     }
 }
 
@@ -789,7 +792,7 @@ module lower_eye_part() {
         for (z = [0, low_col_h]) translate([0, 0, z]) mirror([0, 0, z > 0 ? 1 : 0])
             translate([0, 0, -eps]) cylinder(r1 = lc_r + 0.8, r2 = lc_r, h = 0.8);
         // the eye: its liner goes in from below, which is up as it prints;
-        // a zigzag opens away from the mast
+        // a slip slot opens away from the mast
         if (!gq) translate([ex, ey, zt - t / 2]) mirror([0, 0, 1]) eye_bore(t, low_eye_d, low_style, ua);
         // the guide's pocket, its screw along the arm, and the nut's slot (open at the foot)
         else translate([ex, ey, 0]) rotate(ua) {
