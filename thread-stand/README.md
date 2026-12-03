@@ -7,7 +7,7 @@
 > version 1.3. A base dropped about 30" onto concrete, still warm from the
 > printer, lost a piece of the mast boss's outer wall over the nut's slot;
 > version 1.5 doubled that wall. The telescoping mast and the lower eye's
-> collar (2.0), the eye liners and the peg cap have been checked in
+> collar (2.0), the eye styles (2.1) and the peg cap have been checked in
 > OpenSCAD but not yet printed. Expect the thread, tube and rod clearances
 > to need tuning for your printer.
 
@@ -34,9 +34,10 @@ a 5 mm tip, and wedges wherever its core fits.
   the ring keeps the thread from twisting as it comes off. It's on a collar
   of its own at a fixed height, 9" above the base, clear of an 8" cone,
   and swings aside when you change a cone.
-- **Eyes lined with brass or ceramic, if you like.** Both eyes can be made
-  to take a #00 brass grommet (3/16" bore) or a ceramic textile eyelet,
-  which wear far better than plastic.
+- **Five kinds of eye.** Each eye can be printed closed, or printed with a
+  zigzag slot the thread slips into from the side, or made to take a #00
+  brass grommet (3/16" bore), a ceramic textile eyelet, or a screw-on
+  ceramic slip-in guide. The bought ones wear far better than plastic.
 - **Pegs for spools that must turn.** Stack-wound spools and bobbins should
   turn as they unwind, not have the thread pulled off their ends. A cap
   over the post carries 3/16" steel pegs for them, like a machine's spool
@@ -70,8 +71,9 @@ a 5 mm tip, and wedges wherever its core fits.
   and cap are the files named `thread_stand_rod_…`.
 - Three M5 × 20 hex bolts and three M5 hex nuts.
 - For the peg cap: 3/16" steel rod, about 85 mm for each peg.
-- To line the eyes, if you choose to: two #00 brass grommets with their
-  washers and a #00 setting tool, or two ceramic eyelets.
+- For eyes of bought parts, if you choose them: #00 brass grommets with
+  their washers and a #00 setting tool; ceramic eyelets; or ceramic
+  slip-in guides, each with an M4 screw and nut.
 - Ballast: dry sand, or steel shot or BBs.
 - For the rod mast, a steel rod 1/4" (or 6 mm) across: a 36" rod from a
   hardware store, cut down.

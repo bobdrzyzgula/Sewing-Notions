@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.0 (partly tested: see the README)
+Version 2.1 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -175,7 +175,7 @@ little of that does no harm; keep the ring near the post for sewing.
 
 A printed ring will wear, slowly, with heavy use. Polyester thread pulled
 fast over plastic can cut a groove in time. If it does, reprint it, or
-line it (see "Lined eyes" below).
+line it (see "Eye styles" below).
 
 ### The lower eye
 
@@ -193,25 +193,50 @@ aside to lift a cone off over the post, and back. It sits below the inner
 tube's lock, so the two never meet. It prints upside down, the arm on the
 bed, so the eye and the collar's bore come out round.
 
-### Lined eyes
+### Eye styles
 
-`eye_liner` lines both eyes, the ring and the lower eye, with a bought
-part, which wears far better than plastic:
+Each eye has five styles, set separately: `ring_style` for the ring and
+`low_style` for the lower eye.
 
+- **closed** (the default): the printed eye, a closed circle. You thread
+  it by passing the thread's end through.
+- **zigzag**: printed, with a slot the thread slips into from the side,
+  so you needn't find its end. The slot's two halves, each half the eye's
+  thickness, run out at an angle to each other (90° by default, `zz_ang`),
+  so a thread pulled straight through the eye can't find its way back out.
+  To thread it, lay the thread in one half of the slot and turn it into
+  the other. On the ring the slot opens upward: the thread bears on the
+  ring's lower side, where it bends toward the machine, so it pulls away
+  from the slot. On the lower eye it opens away from the mast.
 - **grommet**: a #00 brass grommet, 3/16" bore, set with its washer as in
   canvas. Its rolled edges give the thread a smooth path. The eye is
   thinned to 1.5 mm where the grommet goes through (a #00 takes up to
   1.6 mm), with a counterbore on the top side, as printed, for the washer
-  and the setting tool. The flange goes on the flat underside.
-- **ceramic**: a ceramic eyelet of the kind textile machinery uses, made
-  for exactly this. They come in many sizes, so the socket is set by the
-  eyelet's dimensions (see "Eye liners" in the settings). The defaults fit
-  an Eldon Specialties B-051-AW: 4.8 mm (3/16") bore, 9.5 mm shank,
+  and the setting tool. The flange goes on the flat face, the one that
+  was on the bed.
+- **eyelet**: a round ceramic eyelet of the kind textile machinery uses,
+  made for exactly this. They come in many sizes, so the socket is set by
+  the eyelet's dimensions (see "Eye styles" in the settings). The defaults
+  fit an Eldon Specialties B-051-AW: 4.8 mm (3/16") bore, 9.5 mm shank,
   12.7 mm flange. The flange sits in a counterbore on the top side as
   printed. Press it in, or glue it.
+- **guide**: a ceramic slip-in guide, the "lock-type wire guide" of
+  spinning machinery: a ceramic block with an aperture the thread slips
+  into through a hooked slot, and a mounting hole. It screws to the arm
+  with an M4 screw and nut, through its mounting hole, and sits in a
+  shallow pocket that keeps it from turning. On the ring it stands on top
+  of the arm's end, its mounting face down, so its slot opens upward and
+  its aperture runs across the arm, like the ring's. On the lower eye it
+  stands against a block at the arm's end, its aperture upright. The
+  defaults are for the smaller "No. 5-1" guide sold on AliExpress:
+  16.3 mm wide, 12.3 mm tall, 8.4 mm deep, a 5 mm mounting hole and a
+  4.3 mm aperture. The listing doesn't give where the aperture and the
+  hole sit, so the defaults are estimates from its pictures: measure yours
+  and set `gd_hole_x`, `gd_ap_x` and `gd_ap_z` before you print.
 
-The ring and the lower eye's tab grow to keep at least 2 mm of plastic
-round a liner.
+The grommet and the eyelet wear far better than plastic, and so does the
+guide. The ring and the lower eye's tab grow to keep at least 2 mm of
+plastic round a grommet or eyelet.
 
 ### The peg cap
 
@@ -265,12 +290,14 @@ rocking.
    underneath, until it lines up with its bolt hole. Push one into the
    slot at the outer tube's top (or, for the rod, into the guide from the
    collar's foot), and one into the lower eye's collar, from its foot.
-3. **Liners**, if you're using them. *Grommets:* put the grommet through
-   the eye from its flat face (the face that was on the bed), the washer
-   over it in the counterbore, and set it with a #00 setting tool, backing
-   the flat face on the tool's anvil. Tap gently: it's plastic, not canvas. *Ceramic:*
-   press the eyelet in from the counterbore side, flange down into it,
-   with a drop of glue if it's loose.
+3. **Eyes**, if you're using bought parts. *Grommets:* put the grommet
+   through the eye from its flat face (the face that was on the bed), the
+   washer over it in the counterbore, and set it with a #00 setting tool,
+   backing the flat face on the tool's anvil. Tap gently: it's plastic,
+   not canvas. *Eyelets:* press the eyelet in from the counterbore side,
+   flange down into it, with a drop of glue if it's loose. *Guides:* push
+   an M4 nut into its slot, set the guide in its pocket, slot outward
+   (upward on the ring), and screw it down through its mounting hole.
 4. **Ballast.** Turn the base over. Pour the ballast in through the filling
    hole, using a funnel. Fill to just below the threads, and screw in the
    cap with a coin.
@@ -329,7 +356,7 @@ Rendering prints a short report:
 - the bolts the knobs need;
 - the lower eye's height, and the tallest spool or cone it clears;
 - the peg cap's rods: how many, how long to cut them, and their height;
-- the eye liners to buy, if any;
+- the grommets, eyelets or guides to buy, if any, and the guides' screws;
 - warnings: a flare flatter than 45°, or a base or tube too big for a
   256 mm bed.
 
@@ -427,7 +454,7 @@ Rendering prints a short report:
 | `eye_d` | 10 | Inside diameter of the ring, at its narrowest |
 | `ring_w` | 4 | Width of the ring round it |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
-| `eye_liner` | none | Line the eyes: *none*, *grommet* (#00 brass) or *ceramic* |
+| `ring_style` | closed | The ring's style: *closed*, *zigzag*, *grommet*, *eyelet* or *guide* |
 
 ### Lower eye
 
@@ -436,18 +463,26 @@ Rendering prints a short report:
 | `lower_eye` | true | A second, horizontal eye on a collar on the mast |
 | `low_eye_h` | 229 | Its height above the base's top (9", clear of an 8" cone) |
 | `low_eye_d` | 5 | Its inside diameter, unlined |
+| `low_style` | closed | Its style: the same choices as the ring's |
 | `low_tab_t`, `low_arm_w` | 6, 12 | Its arm's thickness and width |
 | `low_col_h`, `low_col_clear` | 22, 0.4 | Its collar's height, and clearance on the mast |
 
-### Eye liners
+### Eye styles
 
 | Setting | Default | Meaning |
 |---|---|---|
+| `zz_w` | 1.2 | Zigzag: width of the slot |
+| `zz_ang` | 90 | Zigzag: angle between the slot's two halves |
 | `grommet_hole` | 5.8 | Hole for a #00 grommet's barrel |
 | `grommet_web` | 1.5 | The plastic it's set through (a #00 takes up to 1.6 mm) |
 | `grommet_cb_d` | 13 | Counterbore for the washer and the setting tool |
 | `cer_shank_d`, `cer_flange_d`, `cer_flange_t` | 9.5, 12.7, 1.5 | A ceramic eyelet's shank and flange (default: Eldon B-051-AW) |
 | `cer_fit` | 0.1 | Diametral clearance for its shank (0 or less to press it in) |
+| `gd_w`, `gd_h`, `gd_d` | 16.3, 12.3, 8.4 | A ceramic guide: width across the aperture's face, height from the mounting-hole face, depth along the aperture |
+| `gd_hole_d`, `gd_hole_x` | 5, 4 | Its mounting hole: diameter, and center from the guide's nearer end |
+| `gd_ap_d`, `gd_ap_x`, `gd_ap_z` | 4.3, 9.5, 6.5 | Its aperture: diameter, and center from that end and from the mounting-hole face |
+| `gd_pocket` | 1.5 | How deep it sits in its pocket |
+| `gd_screw_d`, `gd_nut_af`, `gd_nut_t` | 4.4, 7.2, 3.4 | Its M4 screw's clearance hole, and the nut's slot |
 
 ### Peg cap
 
@@ -497,11 +532,21 @@ Rendering prints a short report:
   cone. If a tall cone won't clear it, raise `low_eye_h`.
 - **A grommet or eyelet is loose.** Set the grommet a little harder, or
   glue it. For a ceramic eyelet, lower `cer_fit` and reprint, or glue it.
+- **A ceramic guide doesn't fit its pocket, or its aperture isn't over the
+  post.** Measure it and set `gd_w`, `gd_d`, `gd_hole_x`, `gd_ap_x` and
+  `gd_ap_z`.
+- **The thread jumps out of a zigzag.** Raise `zz_ang`, or narrow `zz_w`.
 - **A peg is loose in the cap.** Lower `peg_fit`, or glue it.
 - **The stand tips.** Add more ballast, or a denser one, or make the base
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.1** (partly tested): five styles for each eye, set separately
+  (`ring_style`, `low_style`): the printed closed eye, a printed zigzag
+  that the thread slips into, a brass grommet, a round ceramic eyelet, or
+  a screw-on ceramic slip-in guide. `eye_liner` is replaced; its
+  *ceramic* is now *eyelet*.
 
 - **2.0** (partly tested: the mast is new): the printed mast is now two
   printed tubes, one sliding and turning inside the other, in place of the

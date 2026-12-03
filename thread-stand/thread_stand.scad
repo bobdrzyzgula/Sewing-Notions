@@ -166,8 +166,8 @@ eye_d = 10; // [4 : 0.5 : 20]
 ring_w = 4; // [2.5 : 0.25 : 8]
 // Gusset under the arm, where it meets the mast
 gusset = 15; // [0 : 1 : 30]
-// Line the eyes (the ring and the lower eye) with a bought part: none, a #00 brass grommet, or a ceramic eyelet
-eye_liner = "none"; // [none, grommet, ceramic]
+// The ring (upper eye): printed closed; printed zigzag (the thread slips in from above); a #00 brass grommet; a round ceramic eyelet; or a screw-on ceramic slip-in guide
+ring_style = "closed"; // [closed, zigzag, grommet, eyelet, guide]
 
 /* [Lower eye] */
 // A second, horizontal eye on a collar on the mast, between the spool and the ring
@@ -176,6 +176,8 @@ lower_eye = true;
 low_eye_h = 229; // [60 : 1 : 400]
 // Its inside diameter, unlined (narrower than the ring, to keep the thread from twisting)
 low_eye_d = 5; // [3 : 0.25 : 10]
+// Its style: the same choices as the ring's
+low_style = "closed"; // [closed, zigzag, grommet, eyelet, guide]
 // Thickness of its arm and of the tab round the eye
 low_tab_t = 6; // [3 : 0.5 : 12]
 // Width of its arm
@@ -204,7 +206,11 @@ peg_len = 75; // [30 : 1 : 150]
 peg_cap_d = 30; // [20 : 1 : 50]
 peg_cap_len = 75; // [40 : 1 : 100]
 
-/* [Eye liners] */
+/* [Eye styles] */
+// Zigzag: width of the slot the thread slips in by
+zz_w = 1.2; // [0.6 : 0.1 : 2.5]
+// Zigzag: the angle between the slot's two halves, each half the eye's thickness
+zz_ang = 90; // [40 : 5 : 150]
 // Grommet (#00, 3/16" ID): hole for its barrel
 grommet_hole = 5.8; // [4.5 : 0.1 : 7.5]
 // The plastic it's set through (a #00 takes up to 1.6 mm)
@@ -219,6 +225,25 @@ cer_flange_d = 12.7; // [4 : 0.1 : 20]
 cer_flange_t = 1.5; // [0.5 : 0.1 : 5]
 // Diametral clearance for the shank (0 or less for a press fit; or glue it)
 cer_fit = 0.1; // [-0.2 : 0.05 : 0.5]
+// Ceramic slip-in guide (default: the 16.3 mm "No. 5-1" lock-type wire guide; measure yours): width of the face the aperture goes through
+gd_w = 16.3; // [8 : 0.1 : 30]
+// Its height, from the face with the mounting hole to the opposite face
+gd_h = 12.3; // [6 : 0.1 : 30]
+// Its depth, along the aperture
+gd_d = 8.4; // [4 : 0.1 : 20]
+// The mounting hole: diameter, and its center from the guide's nearer end
+gd_hole_d = 5; // [2 : 0.1 : 10]
+gd_hole_x = 4; // [2 : 0.1 : 15]
+// The aperture: its diameter, and its center from that same end, and from the mounting-hole face
+gd_ap_d = 4.3; // [2 : 0.1 : 10]
+gd_ap_x = 9.5; // [3 : 0.1 : 25]
+gd_ap_z = 6.5; // [3 : 0.1 : 25]
+// How deep the guide sits in its pocket
+gd_pocket = 1.5; // [0.5 : 0.25 : 4]
+// Its screw (M4): clearance hole, and the nut's slot across the flats and thickness
+gd_screw_d = 4.4; // [2.5 : 0.1 : 6.5]
+gd_nut_af = 7.2; // [5 : 0.1 : 11]
+gd_nut_t = 3.4; // [2 : 0.1 : 6]
 
 /* [Hardware] */
 // Bolt (M5): clearance hole diameter
@@ -274,9 +299,14 @@ il_w    = nut_af + 5;                                       // its width
 g_clear = arm_h + gusset + 2;
 bore_len = inner_len - g_clear;                             // the outer tube's bore, from its top
 // a liner's outside: what the plastic round it has to clear
-liner_od = eye_liner == "grommet" ? grommet_cb_d : eye_liner == "ceramic" ? max(cer_shank_d + cer_fit, cer_flange_d + 0.3) : 0;
-ring_or = max(eye_d / 2 + ring_w, liner_od / 2 + 2);
-low_r   = max(low_eye_d / 2 + 3, liner_od / 2 + 2);         // the lower eye's tab, round the eye
+function liner_od(st) = st == "grommet" ? grommet_cb_d : st == "eyelet" ? max(cer_shank_d + cer_fit, cer_flange_d + 0.3) : 0;
+ring_or = max(eye_d / 2 + ring_w, liner_od(ring_style) / 2 + 2);
+low_r   = max(low_eye_d / 2 + 3, liner_od(low_style) / 2 + 2);  // the lower eye's tab, round the eye
+gd_pad  = gd_d + 4;                                         // the guide's pad: across the guide
+gd_blk  = gd_nut_t + 4;                                     // the lower eye's end block: thickness behind the guide
+// the guide's screw: through the guide and the pad or block, and its nut, 1 mm out
+gd_screw = gd_h - gd_pocket + max(arm_h, gd_blk) + 1;
+gd_stock = [for (l = [10 : 2 : 40]) if (l >= gd_screw && (l <= 20 || l % 5 == 0)) l][0];
 // the lower eye's collar: its bore, and the wall that holds its nut
 lc_r    = mh + low_col_clear / 2;
 lc_x    = lc_r + nut_gap + nut_t + 3;
@@ -340,11 +370,13 @@ assert(!printed || min_overlap > il_z + 10, "min_overlap must cover the inner tu
 assert(!printed || bore_len <= tube_len - 5, "the inner tube is too long for the outer: lower inner_len or raise tube_len");
 assert(!printed || !lower_eye || lc_z + low_col_h <= outer_top - il_len - 2, "the lower eye's collar reaches the inner tube's lock: lower low_eye_h, or lengthen tube_len");
 assert(!printed || !lower_eye || lc_z >= base_h + 2, "low_eye_h is too low for its collar");
-assert(eye_liner != "grommet" || low_tab_t >= grommet_web, "low_tab_t must be at least grommet_web");
+assert(low_style != "grommet" || low_tab_t >= grommet_web, "low_tab_t must be at least grommet_web");
+assert(gd_ap_x > gd_hole_x + gd_hole_d / 2 + gd_ap_d / 2 || gd_ap_z > gd_ap_d / 2, "the guide's aperture and mounting hole overlap: check gd_ap_x and gd_hole_x");
+assert(gd_ap_z - gd_pocket > gd_ap_d / 2 + 0.5, "the guide's aperture would be in its pocket: raise gd_ap_z or lower gd_pocket");
 assert(peg_cap_d / 2 - peg_socket > post_top_d / 2 + pc_cl + 1.2, "peg_socket is too deep for peg_cap_d");
 assert(peg_cap_len > peg_d + pc_top + 10, "peg_cap_len is too short for its pegs");
 assert(pc_z < post_h - post_tip_len - 10, "the peg cap must reach at least 10 mm down the post's flare: raise peg_cap_len");
-assert(eye_liner != "grommet" || grommet_cb_d > grommet_hole + 3, "grommet_cb_d must clear the grommet");
+assert(grommet_cb_d > grommet_hole + 3, "grommet_cb_d must clear the grommet");
 assert(!lower_eye || eye_lo - arm_h / 2 - ring_or > base_h + low_eye_h + low_tab_t / 2 + 5, "the ring at its lowest comes down to the lower eye");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
 assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
@@ -373,10 +405,13 @@ echo(str("Hardware: ", lower_eye ? 3 : 2, " knobs, each on an M5 x ", lock_stock
          ceil(bolt_len_base + 1.5), " mm), with an M5 hex nut"));
 echo(str("Peg cap: ", pegs, " pegs of ", peg_d, " mm steel rod (3/16\" at the default), each cut ",
          peg_len + peg_socket, " mm long; they stand ", round(base_h + pc_z + pc_pz), " mm above the table"));
-if (eye_liner == "grommet")
-    echo(str("Eye liners: two #00 brass grommets with washers (3/16\" ID), set through ", grommet_web, " mm"));
-if (eye_liner == "ceramic")
-    echo(str("Eye liners: two ceramic eyelets, ", cer_shank_d, " mm shank, ", cer_flange_d, " mm flange"));
+for (e = [["Ring", ring_style], ["Lower eye", low_style]]) if (e[0] == "Ring" || lower_eye) {
+    st = e[1];
+    if (st == "grommet") echo(str(e[0], ": a #00 brass grommet with its washer (3/16\" ID), set through ", grommet_web, " mm"));
+    if (st == "eyelet") echo(str(e[0], ": a ceramic eyelet, ", cer_shank_d, " mm shank, ", cer_flange_d, " mm flange"));
+    if (st == "guide") echo(str(e[0], ": a ceramic slip-in guide, ", gd_w, " x ", gd_h, " x ", gd_d, " mm, on an M4 x ", gd_stock,
+                                " screw (at least ", ceil(gd_screw), " mm) and nut"));
+}
 if (flare_slope((post_bot_d - post_top_d) / 2, post_h - post_tip_len, post_flare) > 1)
     echo("WARNING: the post's flare is flatter than 45 degrees at its foot");
 if (R + mast_x + lock_out > 250) echo("WARNING: the base may not fit a 256 mm bed");
@@ -598,32 +633,58 @@ module eye_hole(t, d = eye_d) {
 
 // The arm, ring and gusset in X-Z, the mast's inner face at x = xf, the
 // arm's top at z = zt; extruded across Y from y0 to y0 + arm_t
-module arm_ring(L, xf, zt, y0, g = gusset) {
+// `up` is +1 or -1: which way along Y is up as the part prints
+module arm_ring(L, xf, zt, y0, g = gusset, up = -1) {
     zr = zt - arm_h / 2;
+    gq = ring_style == "guide";
+    // with a guide, its pad: the guide's hole end toward the mast, its aperture over the post
+    xe = -L + gd_ap_x;                          // the guide's hole end
+    xs = xe - gd_hole_x;                        // its screw
+    yg = y0 + gd_pad / 2;                       // its center, across
     difference() {
-        translate([0, y0 + arm_t, 0]) rotate([90, 0, 0]) linear_extrude(arm_t)
-            union() {
-                translate([-L, zt - arm_h]) square([L + xf + 1, arm_h]);
-                translate([-L, zr]) circle(r = ring_or);
-                if (g > 0)
-                    polygon([[xf + 1, zt - arm_h + eps], [xf - g, zt - arm_h + eps], [xf + 1, zt - arm_h - g - 1]]);
-            }
-        translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) eye_bore(arm_t, eye_d);
+        union() {
+            translate([0, y0 + arm_t, 0]) rotate([90, 0, 0]) linear_extrude(arm_t)
+                union() {
+                    translate([gq ? xe - gd_w - 2 : -L, zt - arm_h]) square([L + xf + 1 + (gq ? gd_w + 2 - gd_ap_x : 0), arm_h]);
+                    if (!gq) translate([-L, zr]) circle(r = ring_or);
+                    if (g > 0)
+                        polygon([[xf + 1, zt - arm_h + eps], [xf - g, zt - arm_h + eps], [xf + 1, zt - arm_h - g - 1]]);
+                }
+            if (gq) translate([xe - gd_w - 2, y0, zt - arm_h]) cube([gd_w + 4, gd_pad, arm_h]);
+        }
+        // (rotated, the plate's +z is -Y: a liner's counterbore must face up as it prints)
+        if (!gq) translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) mirror([0, 0, up > 0 ? 1 : 0]) eye_bore(arm_t, eye_d, ring_style, 90);
+        else {
+            // the pocket, the screw (pointed up, -Y, as the arm prints) and the nut's slot underneath
+            translate([xe - gd_w - 0.2, yg - gd_d / 2 - 0.2, zt - gd_pocket]) cube([gd_w + 0.4, gd_d + 0.4, gd_pocket + eps]);
+            translate([xs, yg, zt - arm_h - eps]) linear_extrude(arm_h + 2 * eps) rotate(90) teardrop2d(gd_screw_d / 2);
+            translate([xs, yg, zt - arm_h - eps]) linear_extrude(gd_nut_t + eps) rotate(30) circle(d = gd_nut_af / cos(30), $fn = 6);
+        }
     }
 }
 
-// An eye's bore through a plate from z = -t/2 to t/2, lined or not. The
-// liner goes in from +z (its counterbore), which is up as the plate prints:
-// a grommet's flange against the -z face, its washer in the counterbore; a
-// ceramic eyelet's flange in the counterbore, its shank through the plate.
-module eye_bore(t, d) {
-    if (eye_liner == "grommet") {
+// An eye's bore through a plate from z = -t/2 to t/2, in one of the styles:
+// closed (the printed eye_hole), zigzag (a slot, its two halves through the
+// thickness at an angle, so the thread slips in but can't slip out when
+// pulled straight; the slot opens toward angle `dir` in the plate), grommet
+// or eyelet. A liner goes in from +z (its counterbore), which is up as the
+// plate prints: a grommet's flange against the -z face, its washer in the
+// counterbore; a ceramic eyelet's flange in the counterbore, its shank
+// through the plate.
+module eye_bore(t, d, st, dir = 0) {
+    if (st == "grommet") {
         translate([0, 0, -t / 2 - eps]) cylinder(d = grommet_hole, h = t + 2 * eps);
         translate([0, 0, -t / 2 + grommet_web]) cylinder(d = grommet_cb_d, h = t - grommet_web + eps);
-    } else if (eye_liner == "ceramic") {
+    } else if (st == "eyelet") {
         translate([0, 0, -t / 2 - eps]) cylinder(d = cer_shank_d + cer_fit, h = t + 2 * eps);
         translate([0, 0, t / 2 - cer_flange_t]) cylinder(d = cer_flange_d + 0.3, h = cer_flange_t + eps);
-    } else eye_hole(t, d);
+    } else {
+        eye_hole(t, d);
+        if (st == "zigzag")
+            for (k = [0, 1]) translate([0, 0, k == 0 ? -t / 2 - eps : 0])
+                rotate(dir + (k == 0 ? -1 : 1) * zz_ang / 2)
+                    translate([0, -zz_w / 2, 0]) cube([d + 30, zz_w, t / 2 + eps]);
+    }
 }
 
 // ------------------------------------------------------------------ printed mast
@@ -673,7 +734,7 @@ module tube_inner() {
     difference() {
         union() {
             rotate(90) linear_extrude(inner_len) tube2d(in_r);
-            arm_ring(mast_x, -in_r, inner_len, -in_r + tube_flat);
+            arm_ring(mast_x, -in_r, inner_len, -in_r + tube_flat, up = 1);
         }
         // a chamfer at its foot
         translate([0, 0, -eps]) difference() { cylinder(r = in_r + 1, h = 1.2); cylinder(r1 = in_r - 1.2, r2 = in_r, h = 1.2); }
@@ -693,6 +754,13 @@ module lower_eye_part() {
     ey = -mast_y;
     t  = low_tab_t;
     zt = low_col_h;                             // the arm's top
+    gq = low_style == "guide";
+    ua = atan2(ey, ex);                         // the arm's direction, out to the eye
+    // with a guide: it stands against an end block, its aperture over the
+    // post, upright; its mounting face at -gd_ap_z (along the arm) from the
+    // aperture; it's held low enough that the block stays under the arm's top
+    gzc = zt - 2 - gd_d / 2;                    // the guide's middle, in height
+    bz0 = gzc - gd_d / 2 - 2;                   // the block's foot
     difference() {
         union() {
             // collar, thickened on +X for the lock's nut
@@ -700,11 +768,14 @@ module lower_eye_part() {
                 circle(r = lc_r + 3);
                 translate([0, -(nut_af + 5) / 2]) square([lc_x, nut_af + 5]);
             }
-            // arm and tab
+            // arm and tab (or, with a guide, the arm out to its end block)
             translate([0, 0, zt - t]) linear_extrude(t) hull() {
-                translate([ex, ey]) circle(r = low_r);
+                if (gq) translate([ex, ey]) rotate(ua) translate([-gd_ap_z + gd_pocket - gd_blk, -low_arm_w / 2]) square([eps, low_arm_w]);
+                else translate([ex, ey]) circle(r = low_r);
                 circle(r = low_arm_w / 2);
             }
+            if (gq) translate([ex, ey, 0]) rotate(ua)
+                translate([-gd_ap_z + gd_pocket - gd_blk, -(gd_w - gd_ap_x) - 2, bz0]) cube([gd_blk, gd_w + 4, zt - bz0]);
             // gusset under the arm, down the collar
             g = min(gusset, low_col_h - t);
             hull() {
@@ -717,8 +788,16 @@ module lower_eye_part() {
         translate([0, 0, -eps]) cylinder(r = lc_r, h = low_col_h + 2 * eps);
         for (z = [0, low_col_h]) translate([0, 0, z]) mirror([0, 0, z > 0 ? 1 : 0])
             translate([0, 0, -eps]) cylinder(r1 = lc_r + 0.8, r2 = lc_r, h = 0.8);
-        // the eye: its liner goes in from below, which is up as it prints
-        translate([ex, ey, zt - t / 2]) mirror([0, 0, 1]) eye_bore(t, low_eye_d);
+        // the eye: its liner goes in from below, which is up as it prints;
+        // a zigzag opens away from the mast
+        if (!gq) translate([ex, ey, zt - t / 2]) mirror([0, 0, 1]) eye_bore(t, low_eye_d, low_style, ua);
+        // the guide's pocket, its screw along the arm, and the nut's slot (open at the foot)
+        else translate([ex, ey, 0]) rotate(ua) {
+            translate([-gd_ap_z - eps, -(gd_w - gd_ap_x) - 0.2, gzc - gd_d / 2 - 0.2]) cube([gd_pocket + eps, gd_w + 0.4, gd_d + 0.4]);
+            translate([-gd_ap_z + gd_pocket - gd_blk - 1, gd_ap_x - gd_hole_x, gzc]) rotate([0, 90, 0]) linear_extrude(gd_blk + 2) teardrop2d(gd_screw_d / 2);
+            translate([-gd_ap_z + gd_pocket - gd_blk + 1.5, gd_ap_x - gd_hole_x - gd_nut_af / 2, bz0 - eps])
+                cube([gd_nut_t, gd_nut_af, gzc - bz0 + gd_nut_af / 2 / cos(30) + eps]);
+        }
         // the lock: bolt along +X (pointed both ways), its nut's slot open at the foot
         translate([0, 0, (low_col_h - t) / 2]) {
             rotate([0, 90, 0]) linear_extrude(lc_x + 1) teardrop2d(bolt_d / 2);
