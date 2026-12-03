@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 1.5 (partly tested: see the README)
+Version 2.0 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -31,22 +31,20 @@ from an ordinary stack-wound spool to a 16 oz cone.
 - The **mast** stands in a socket at the base's edge and carries an arm
   with the **ring** at its end, over the post. There are two kinds, chosen
   with `mast`:
-  - **printed** (the default): a **lower pole** and an **upper pole** that
-    slide along each other on a dovetail. The arm and ring are a separate
-    **swivel arm** that turns on top of the upper pole (or, with `swivel`
-    off, part of the upper pole).
+  - **printed** (the default): an **outer tube** standing in the base, and
+    an **inner tube** that slides and turns inside it, with the arm and
+    ring at its top.
   - **rod**: a bought steel rod. The arm and ring are on a **guide**, a
     collar that slides on the rod, and a **rod cap** covers the rod's cut
     end.
-- The **lower eye** hangs on a drop under the arm, a horizontal eye
-  between the spool and the ring.
+- The **lower eye**, a horizontal eye between the spool and the ring, is on
+  a collar on the mast, at a fixed height, and swings aside.
 - The **peg cap** goes over the post in place of a spool, with steel pegs
   for spools and bobbins that must turn as they unwind.
-- **Knobs** on M5 bolts lock the mast in the base, and the upper pole or
-  the guide at its height. Another holds the swivel arm down, and another
-  the lower eye.
+- Three **knobs** on M5 bolts lock the mast in the base, the inner tube or
+  the guide, and the lower eye's collar.
 
-At the default settings the base is 140 mm across and 40 mm tall, 163 mm
+At the default settings the base is 140 mm across and 40 mm tall, 173 mm
 long including the printed mast's boss (149 with the rod's). Spools up to
 110 mm across stand clear of the mast.
 
@@ -110,53 +108,39 @@ and presses on the mast.
 
 ![The printed parts](../images/render_parts.png)
 
-The two poles are 250 mm long, 20 mm along the arm and 14 mm across it, and
-stand side by side. The lower pole stands in the base. A dovetail tongue
-runs up its face from the base's top to its own top. The upper pole has a
-matching groove, closed at its top end. It slides along the tongue, down
-until it rests on the base, and up until the two overlap by only 60 mm. A
-line round the lower pole marks that limit: keep the upper pole's foot
-below it.
+Two printed tubes, one sliding inside the other. The **outer tube**, 30 mm
+across and 300 mm long, stands in the base. The **inner tube**, solid,
+22 mm across and 245 mm long, slides inside it, and carries the arm and
+ring at its top. Because both are round, the inner tube turns as well as
+slides: loosen the knob at the outer tube's top, and you can set the
+ring's height and aim it toward the machine in one go. Leave the knob just
+snug and the tube holds its weight but still turns and slides by hand.
 
-A knob near the upper pole's foot drives an M5 bolt through a trapped nut
-onto the face of the tongue. That pulls the dovetail's flanks tight and
-locks the pole. The bolt is always within the overlap.
+The knob drives an M5 bolt, through a nut trapped in a boss at the outer
+tube's top, onto the inner tube. The outer tube's bore stops partway down,
+where the inner tube comes to rest with its arm's gusset just clear of the
+outer tube's top. At the other end, a line round the inner tube, 60 mm
+from its foot (`min_overlap`), marks how far it may come out: keep the
+line inside the outer tube.
 
-The ring's center can then be set anywhere from about 300 mm (upper pole
-resting on the base) to 460 mm (at the limit line) above the table, with
-the swivel arm; 16 mm lower with the fixed arm. With
-shorter poles (`pole_len`) the whole range moves down.
+The ring's center sets anywhere from about 330 mm (inner tube resting) to
+490 mm (at the line) above the table.
 
-The poles print lying on their sides, the lower with its tongue up and the
-upper with its groove up. Lying down, a pole is strong along its length,
-which is the way a tumble loads it, and (with the fixed arm) the ring lies
-flat on the bed.
+**How they print.** Both tubes print lying down. A tube printed upright is
+weak across its layers, which is just how a tumble loads it, and couldn't
+be longer than the printer is tall. Lying down, each has a flat 1 mm deep
+along its underside (`tube_flat`), so it sits on the bed; that's well
+inside the round, so the inner tube still turns. The outer tube's bore is
+a teardrop pointed up, its point cut off, so its ceiling needs no support;
+the inner tube rides on the round part. The inner tube's arm lies flush
+with its flat, so the ring lies flat on the bed and comes out round. That
+puts the ring 6 mm off the inner tube's axis, across the arm, so the mast
+stands 6 mm off the post's line the other way, which brings the ring over
+the post.
 
-### The swivel arm
-
-With `swivel` on (the default, for the printed mast), the arm and ring are
-a separate part with a hub that sits on the upper pole's top. A short
-round spigot on the pole's top fits a seat under the hub, and is the
-pivot. An M5 bolt comes down through a knob, a compression spring, the hub
-and the pole's top into a nylon-insert lock nut trapped in the pole. The
-spring holds the hub down on the pole, so the arm stays where it's put and
-turns, all the way round, when pushed. Turning the knob sets how stiffly it
-turns. The lock nut's grip on the bolt is much greater than the spring's
-drag, so swinging the arm doesn't wind the knob in or out.
-
-The arm turns about the mast, not about the ring. Turned from straight
-over the post, the ring moves off the post's center: at 30° it's about
-37 mm off. A little of that does no harm, but keep the ring near the post
-for sewing, and use the swivel to aim the ring toward the machine by a few
-degrees, or to swing the arm aside, or along the base for storage.
-
-The swivel arm prints lying on its side, like the fixed arm, so its ring
-lies flat on the bed and comes out round. Its holes are pointed upward, as
-printed, so they need no support. Its ring is 2 mm off the post's center
-line, so that the poles and base are the same as for the fixed arm.
-
-The rod mast has no swivel: its guide already turns on the round rod when
-its knob is loosened.
+The outer tube, 300 mm long, fits across the diagonal of a 256 mm bed. The
+inner tube, with its arm, is an L about 250 mm by 96 mm, which fits
+straight. The console report warns if either is set too long.
 
 ### The steel-rod mast
 
@@ -166,23 +150,28 @@ A rod can be cut to whatever height suits your machine. The guide is a
 block that slides on the rod, with the arm and ring at its top, and a knob
 that locks it through a trapped nut. It prints lying on its side, its bore
 a teardrop pointed upward so the bore prints without support. The rod rides
-on the round part of the teardrop.
+on the round part of the teardrop. Loosen its knob and it turns on the rod
+too.
 
-On a 400 mm rod the ring's center sets from about 65 to 395 mm above the
-table.
+On a 400 mm rod the ring's center sets from about 300 to 395 mm above the
+table, above the lower eye's collar (without the lower eye, from 65 mm).
 
 ### The ring
 
 The ring is a closed circle, 10 mm across inside, standing upright at the
-end of the arm and centered over the post. Its axis runs across the arm.
-The thread comes up from the spool, turns through the ring, and leaves
-across the arm toward the machine. Pulled from below and from the side, it
-rides at the bottom of the ring, which keeps it centered.
+end of the arm, over the post. Its axis runs across the arm. The thread
+comes up from the spool, turns through the ring, and leaves across the arm
+toward the machine. Pulled from below and from the side, it rides at the
+bottom of the ring, which keeps it centered.
 
 The ring's bore has a short straight throat; then on each face, an arc
 that turns into a 45° flare. So it prints without supports, and the thread
-never runs over a sharp edge. Because the guide parts print lying down, the
-ring lies flat on the bed and comes out round.
+never runs over a sharp edge. Because the ring's parts print lying down,
+it lies flat on the bed and comes out round.
+
+The arm turns about the mast, not about the ring, so turning it to aim the
+ring moves the ring off the post's center: at 30° it's about 40 mm off. A
+little of that does no harm; keep the ring near the post for sewing.
 
 A printed ring will wear, slowly, with heavy use. Polyester thread pulled
 fast over plastic can cut a groove in time. If it does, reprint it, or
@@ -191,24 +180,18 @@ line it (see "Lined eyes" below).
 ### The lower eye
 
 A second eye, horizontal and narrower (5 mm), sits between the spool and
-the ring, 45 mm below the ring's center (`drop`). The thread comes up off
-the spool, through the lower eye, and up to the ring. The lower eye keeps
-the thread from twisting and ballooning on its way to the ring, which
-matters most for fine work such as topstitching.
+the ring, at a fixed height: 229 mm (9") above the base's top by default
+(`low_eye_h`), just clear of an 8" cone standing on the base. The thread
+comes up off the spool, through the lower eye, and up to the ring. The
+lower eye keeps the thread from twisting and ballooning on its way to the
+ring, which matters most for fine work such as topstitching.
 
-It's a separate part: a drop that hangs from the arm just inboard of the
-ring, with a flat tab at its foot carrying the eye right under the ring.
-The arm sits in a channel across the drop's top, which keeps it from
-turning, and an M5 bolt with a knob comes down through the arm into a nut
-in the drop. The same part fits the swivel arm, the fixed arm and the
-rod's guide. It prints standing on its tab, so the eye comes out round.
-
-A cone has to come off over the post, so anything above it has to move.
-The lower eye moves with the arm: swing the swivel arm aside (or turn the
-rod's guide on the rod) and lift the cone off. With the ring at its
-lowest, the lower eye clears a cone up to 210 mm (8¼") tall standing on
-the base; the console report gives the figure for your settings. With the
-fixed arm, raise the upper pole instead.
+It's on its own collar, on the outer tube (or the rod), with an arm across
+its top out to the eye over the post. A knob locks it through a trapped
+nut. Leave the knob just snug and the collar swings by hand: swing it
+aside to lift a cone off over the post, and back. It sits below the inner
+tube's lock, so the two never meet. It prints upside down, the arm on the
+bed, so the eye and the collar's bore come out round.
 
 ### Lined eyes
 
@@ -257,37 +240,35 @@ tumble.
 
 | Part | Orientation | Notes |
 |---|---|---|
-| Base | Upside down, as exported | No supports. 5 or 6 walls, and 25 to 40% gyroid or cubic infill, for strength in a fall. A base dropped onto concrete, warm from the printer, broke at the mast boss's outer corner, over the nut's slot, which runs the full height; version 1.5 doubles the wall there (`boss_wall`, 6 mm). The printed-mast base and the rod base differ only in their socket. |
+| Base | Upside down, as exported | No supports. 5 or 6 walls, and 25 to 40% gyroid or cubic infill, for strength in a fall. A base dropped onto concrete, warm from the printer, broke at the mast boss's outer corner, over the nut's slot, which runs the full height; version 1.5 doubled the wall there (`boss_wall`, 6 mm). The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
 | Post | Upright, thread down, as exported | No supports. A 45° collar under the foot carries most of its overhang beyond the thread; the base has a shallow groove under the rest, so a little droop there doesn't hold the post up. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
-| Lower pole | On its side, tongue up, as exported | No supports. 250 mm long: lay it along the bed's long axis, or diagonally. 4 walls. |
-| Upper pole | On its side, groove up, as exported | No supports. 4 walls. With the fixed arm, the ring and arm lie flat on the bed. |
-| Swivel arm | On its side, ring flat on the bed, as exported | No supports. 4 walls. |
+| Outer tube | Lying down, its lock's boss up, as exported | No supports. 300 mm long: lay it across the bed's diagonal. 4 walls. |
+| Inner tube | Lying down, the ring flat on the bed, as exported | No supports. About 250 by 96 mm: lay it straight. 4 walls. |
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
-| Lower eye | Standing on its tab, as exported | No supports. The eye comes out round. |
+| Lower eye | Upside down, its arm on the bed, as exported | No supports. The eye and the collar's bore come out round. |
 | Peg cap | Upright, as exported | No supports. The pegs' sockets are teardrops, pointed up. |
-| Knob (one for each lock, the swivel and the lower eye) | Pocket up, as exported | No supports. |
+| Knob (×3) | Pocket up, as exported | No supports. |
 | Rod cap (rod) | Open end down, as exported | No supports. |
 
-Check that the poles slide before printing the base: print a short pair
-(set `pole_len` to 80), and adjust `dove_clear` until the upper slides
-freely and locks firmly. At 0.25 the first test pair slid loosely but
-locked firmly; try 0.15 to 0.2 for a closer fit.
+Check that the tubes slide before printing them full length: print a
+short pair (set `tube_len` and `inner_len` to about 100; the console warns
+if the lower eye then won't fit, which doesn't matter for the test) and
+adjust `tube_clear` until the inner tube slides and turns freely without
+rocking.
 
 ## 4. Assembly
 
 1. **Knobs.** Press an M5 hex bolt's head into each knob's hexagonal
    pocket. A vise helps. If one is loose, a drop of superglue will fix it.
 2. **Nuts.** Push an M5 nut into the slot in the base's boss, from
-   underneath, until it lines up with its bolt hole. Push the other into
-   the slot in the upper pole (from the side) or the guide (from the
-   collar's foot). For the swivel arm, push the lock nut, nylon side
-   down, into the slot just under the upper pole's top. For the lower eye,
-   push a nut into the slot near the drop's top.
-3. **Liners**, if you're using them. *Grommets:* put the grommet up
-   through the eye from the flat side, the washer over it in the
-   counterbore, and set it with a #00 setting tool, backing the flat side
-   on the tool's anvil. Tap gently: it's plastic, not canvas. *Ceramic:*
+   underneath, until it lines up with its bolt hole. Push one into the
+   slot at the outer tube's top (or, for the rod, into the guide from the
+   collar's foot), and one into the lower eye's collar, from its foot.
+3. **Liners**, if you're using them. *Grommets:* put the grommet through
+   the eye from its flat face (the face that was on the bed), the washer
+   over it in the counterbore, and set it with a #00 setting tool, backing
+   the flat face on the tool's anvil. Tap gently: it's plastic, not canvas. *Ceramic:*
    press the eyelet in from the counterbore side, flange down into it,
    with a drop of glue if it's loose.
 4. **Ballast.** Turn the base over. Pour the ballast in through the filling
@@ -297,24 +278,17 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
    recesses.
 6. **Post.** Screw the post into the base, hand-tight.
 7. **Mast.**
-   - **Printed:** push the lower pole into the base's socket, its tongue
-     facing the empty part of the boss beside the socket (where the upper
-     pole will stand), and tighten the base's knob. Slide the upper pole
-     down over the tongue from the top. Thread its knob in. With the fixed
-     arm, the ring goes over the post.
-   - **Swivel arm:** set the hub on the upper pole's top, over the spigot.
-     Put the spring over the third knob's bolt, pass the bolt down through
-     the hub, and screw it into the lock nut until the spring is
-     compressed to about 10 mm (it will turn stiffly once the bolt meets
-     the nylon). Swing the ring over the post. If the arm turns too
-     freely, or too stiffly, turn the knob in or out.
+   - **Printed:** slide the lower eye's collar onto the outer tube from its
+     foot, arm up. Push the outer tube into the base's socket, its lock's
+     boss facing away from the post, and tighten the base's knob. Slide
+     the inner tube into the outer one, thread in the outer tube's knob,
+     and turn the inner tube so the ring is over the post.
    - **Rod:** cut the rod to length. File the cut end smooth, and round its
      edge. Push it into the base's socket and tighten the base's knob.
-     Slide the guide on, ring over the post, thread its knob in, and press
-     the rod cap onto the top.
-8. **Lower eye.** Set the drop's top channel up under the arm, near the
-   ring, the eye's tab toward the ring. Pass its knob's bolt down through
-   the arm into the drop's nut, and tighten.
+     Slide the lower eye's collar on, arm up, then the guide, ring over
+     the post. Thread in their knobs, and press the rod cap onto the top.
+8. **Lower eye.** Set its collar at its height, the eye over the post,
+   and thread in its knob, just snug.
 9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel rod, at
    85 mm each (the console report gives the length for your settings).
    Round and smooth their ends. Press each into a socket, tapping it home.
@@ -329,21 +303,20 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
   the spool's height above it, more for a tall cone. Thread unwinding off
   the top balloons out in a loop as it goes. If the ring is too low, the
   loop catches on the spool's rim and the thread snatches. On the printed
-  mast, keep the upper pole's foot below the line on the lower pole.
+  mast, keep the line round the inner tube inside the outer tube.
 - **Threading.** Bring the thread up from the spool, through the lower
   eye from below, then through the ring, and on to the machine's first
   thread guide.
-- **Changing a cone.** Swing the arm aside, with the lower eye, and lift
-  the cone off over the post. On the rod mast, loosen the guide's knob and
-  turn it on the rod.
+- **Changing a cone.** Swing the lower eye aside, and lift the cone off
+  over the post. If the ring is low, raise it or swing it aside too.
 - **Spools and bobbins that must turn.** Take any spool off the post, drop
   the peg cap over the post, and turn it so no peg points at the mast. Put
   a spool, or a few bobbins, on each peg, and lead each thread up through
   the lower eye.
 - **Position.** The thread leaves the ring across the arm. So stand the
   stand with the arm running across the line to the machine, the ring
-  facing the machine's first thread guide. With the swivel arm, a small
-  turn of the arm fine-tunes that; keep the ring near the post.
+  facing the machine's first thread guide. Turning the inner tube (or the
+  guide) a little fine-tunes that; keep the ring near the post.
 
 ## 6. The console report
 
@@ -353,13 +326,12 @@ Rendering prints a short report:
 - the ballast volume, and its mass in dry sand and in steel shot;
 - the post's core range;
 - the range of heights for the ring's center, for the mast chosen;
-- the bolts the knobs need, and for the swivel arm its bolt, lock nut and
-  spring;
+- the bolts the knobs need;
 - the lower eye's height, and the tallest spool or cone it clears;
 - the peg cap's rods: how many, how long to cut them, and their height;
 - the eye liners to buy, if any;
-- warnings: a flare flatter than 45°, or a base too
-  big for a 256 mm bed.
+- warnings: a flare flatter than 45°, or a base or tube too big for a
+  256 mm bed.
 
 ## 7. Settings reference
 
@@ -368,9 +340,9 @@ Rendering prints a short report:
 | Setting | Default | Meaning |
 |---|---|---|
 | `part` | assembly | *assembly* and *cutaway* are previews; *all* lays out every part for the mast chosen; the rest are single parts for printing. |
-| `show_guide_z` | 150 | In the assembly views, how high the upper pole's foot, or the guide, sits above the table (kept within its range) |
+| `show_ring_z` | 400 | In the assembly views, the ring's height above the table (kept within its range) |
 | `show_spool` | true | Show a ghost spool in the assembly views |
-| `show_swivel` | 0 | The swivel arm's angle in the assembly views (0: the ring over the post) |
+| `show_ring_a`, `show_low_a` | 0, 0 | The ring's and the lower eye's angles in the assembly views (0: over the post) |
 | `show_pegs` | false | Show the peg cap, with spools and bobbins, instead of a spool on the post |
 
 ### Spools
@@ -425,29 +397,19 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `mast` | printed | *printed*: two poles on a dovetail; *rod*: a bought steel rod |
+| `mast` | printed | *printed*: two tubes, one sliding and turning inside the other; *rod*: a bought steel rod |
 | `mast_socket` | 30 | Depth of the mast's socket in the base |
 
 ### Printed mast
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `pole_len` | 250 | Length of each pole |
-| `pole_min_overlap` | 60 | Least overlap of the poles; the lower pole is marked there |
-| `pole_d`, `pole_t` | 20, 14 | Pole size along the arm and across it |
-| `dove_w`, `dove_dt`, `dove_ang` | 8, 4, 60 | Dovetail: root width, depth, and flank angle from the pole's face |
-| `dove_clear` | 0.25 | Dovetail clearance at each flank |
-| `pole_clear` | 0.3 | Clearance of the lower pole in the base's socket |
-
-### Swivel arm
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `swivel` | true | Printed mast: the arm and ring are a separate part that swivels on the upper pole's top. Off: they are part of the upper pole, as in version 1.1. |
-| `hub_h` | 16 | Height of the swivel's hub |
-| `spring_d` | 8 | The spring's outside diameter (its inside must clear an M5 bolt) |
-| `spring_work` | 10 | The spring's length as set, between the knob and the hub |
-| `lock_nut_t` | 5.4 | The nylon-insert lock nut's thickness, with clearance |
+| `tube_len`, `tube_od` | 300, 30 | The outer tube: length and diameter |
+| `inner_len`, `inner_d` | 245, 22 | The inner tube (solid): length and diameter |
+| `tube_clear` | 0.3 | Clearance round the inner tube, each side |
+| `min_overlap` | 60 | Least overlap of the tubes; the inner tube is marked there |
+| `tube_flat` | 1 | Depth of the flat along each tube's underside, as it prints |
+| `socket_clear` | 0.3 | Clearance of the outer tube in the base's socket |
 
 ### Steel rod
 
@@ -471,11 +433,11 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `lower_eye` | true | A second, horizontal eye on a drop under the arm |
-| `drop` | 45 | From the ring's center down to the lower eye's |
-| `low_eye_d` | 5 | The lower eye's inside diameter, unlined |
-| `low_tab_t` | 5 | Thickness of the tab that carries it |
-| `drop_w` | 12 | The drop's thickness along the arm (it holds an M5 nut) |
+| `lower_eye` | true | A second, horizontal eye on a collar on the mast |
+| `low_eye_h` | 229 | Its height above the base's top (9", clear of an 8" cone) |
+| `low_eye_d` | 5 | Its inside diameter, unlined |
+| `low_tab_t`, `low_arm_w` | 6, 12 | Its arm's thickness and width |
+| `low_col_h`, `low_col_clear` | 22, 0.4 | Its collar's height, and clearance on the mast |
 
 ### Eye liners
 
@@ -518,27 +480,21 @@ Rendering prints a short report:
   threads turn the same way. A base printed from version 1.2 or earlier
   has left-hand threads (see the version history): print the cap and
   post with `cap_hand` and `post_hand` set to `left`, or reprint the base.
-- **The upper pole binds, or rattles.** Adjust `dove_clear`. A long print
-  can bow slightly. If the poles bind only in places, print them with more
-  walls, or lay them diagonally to keep them away from the bed's edges.
-- **The upper pole slips under load.** Tighten its knob. The bolt bears on
-  the tongue's face; if it has dented it, move the pole a little so it
-  bears on fresh plastic.
+- **The inner tube binds, or rocks.** Adjust `tube_clear`. A long print
+  can bow slightly; if it binds only in places, print with more walls.
+- **The inner tube slips under load.** Tighten its knob. If the bolt has
+  dented the tube, turn it a little so the bolt bears on fresh plastic.
 - **The guide won't slide on the rod, or wobbles.** Adjust
   `rod_clear_collar`. Rod sold as 1/4" is often a little under size.
 - **The mast is loose in the base.** Tighten the base's knob. If it's still
-  loose, lower `pole_clear` or `rod_clear_base`.
+  loose, lower `socket_clear` or `rod_clear_base`.
 - **A spool turns on the post.** Its core is a loose fit at every height,
   which can happen with a parallel-sided core near 20 mm. Wrap a turn of
   masking tape round the post where the spool sits.
-- **The thread snatches.** Raise the ring. With the swivel arm, check that
-  the ring is over the post.
-- **The swivel arm flops, or won't turn.** Turn its knob in, or out. If the
-  knob turns with the arm, the lock nut's nylon isn't gripping: use a new
-  lock nut.
-- **The lower eye is in the way of a cone.** Swing the arm aside to change
-  it. If a tall cone won't clear it with the ring at its lowest, raise the
-  ring, or shorten `drop`.
+- **The thread snatches.** Raise the ring, and check that the ring and the
+  lower eye are over the post.
+- **The lower eye is in the way of a cone.** Swing it aside to change the
+  cone. If a tall cone won't clear it, raise `low_eye_h`.
 - **A grommet or eyelet is loose.** Set the grommet a little harder, or
   glue it. For a ceramic eyelet, lower `cer_fit` and reprint, or glue it.
 - **A peg is loose in the cap.** Lower `peg_fit`, or glue it.
@@ -546,6 +502,17 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.0** (partly tested: the mast is new): the printed mast is now two
+  printed tubes, one sliding and turning inside the other, in place of the
+  dovetail poles and the swivel arm. Loosening one knob lets the ring be
+  raised and aimed at once. Both tubes print lying down, strong along
+  their length, with a shallow flat underneath. The lower eye moves to a
+  collar of its own on the outer tube (or the rod), at a fixed height,
+  229 mm (9") above the base by default, clear of an 8" cone, which swings
+  aside for a cone change; the drop under the arm is gone. Every lock
+  nut's slot now allows for the nut standing on a point (it was 0.65 mm
+  short).
 
 - **1.5** (partly tested): a lower eye, horizontal and narrower, on a drop
   under the arm, which swings aside with the arm; optional brass grommet or
