@@ -31,11 +31,13 @@ include <BOSL2/threading.scad>
 
 /* [Output] */
 // What to render: one part, all parts laid out, or the assembled stand
-part = "assembly"; // [assembly, cutaway, all, base, cap, post, pole_lower, pole_upper, swivel_arm, guide, knob, rod_cap]
+part = "assembly"; // [assembly, cutaway, all, base, cap, post, pole_lower, pole_upper, swivel_arm, lower_eye, peg_cap, guide, knob, rod_cap]
 // Height of the upper pole's foot (printed mast) or the guide's collar (rod) in the assembly views
 show_guide_z = 150; // [36 : 5 : 420]
 // Show a ghost spool in the assembly views
 show_spool = true;
+// Show the peg cap on the post in the assembly views, with spools on its pegs, instead of a spool on the post
+show_pegs = false;
 // Swivel arm's angle in the assembly views (0 = the ring over the post)
 show_swivel = 0; // [-180 : 5 : 180]
 
@@ -176,12 +178,64 @@ eye_d = 10; // [4 : 0.5 : 20]
 ring_w = 4; // [2.5 : 0.25 : 8]
 // Gusset under the arm, where it meets the mast
 gusset = 15; // [0 : 1 : 30]
+// Line the eyes (the ring and the lower eye) with a bought part: none, a #00 brass grommet, or a ceramic eyelet
+eye_liner = "none"; // [none, grommet, ceramic]
+
+/* [Lower eye] */
+// A second, horizontal eye on a drop under the arm, between the spool and the ring
+lower_eye = true;
+// From the ring's center down to the lower eye's
+drop = 45; // [25 : 1 : 120]
+// The lower eye's inside diameter, unlined (narrower than the ring, to keep the thread from twisting)
+low_eye_d = 5; // [3 : 0.25 : 10]
+// Thickness of the tab that carries it
+low_tab_t = 5; // [3 : 0.5 : 10]
+// The drop's thickness along the arm (it holds an M5 nut)
+drop_w = 12; // [11 : 0.5 : 18]
+
+/* [Peg cap] */
+// Pegs for spools and bobbins that must turn as they unwind (stack-wound spools, bobbins), on a cap over the post
+pegs = 3; // [1 : 1 : 6]
+// The angle the pegs spread over (turn the cap so none points at the mast)
+peg_spread = 180; // [0 : 5 : 300]
+// Their tilt up from level, so spools stay on
+peg_tilt = 10; // [0 : 1 : 30]
+// Peg diameter: 3/16" (4.76 mm) steel rod, like a machine's spool pin
+peg_d = 4.76; // [3 : 0.01 : 8]
+// Diametral fit of the rod in its socket (less than 0 to press it in)
+peg_fit = -0.05; // [-0.3 : 0.05 : 0.5]
+// How deep the rods go into the cap
+peg_socket = 10; // [6 : 0.5 : 16]
+// How far the rods stand out (cut them to this)
+peg_len = 75; // [30 : 1 : 150]
+// The cap: outside diameter, and how far down the post it reaches
+peg_cap_d = 30; // [20 : 1 : 50]
+peg_cap_len = 75; // [40 : 1 : 100]
+
+/* [Eye liners] */
+// Grommet (#00, 3/16" ID): hole for its barrel
+grommet_hole = 5.8; // [4.5 : 0.1 : 7.5]
+// The plastic it's set through (a #00 takes up to 1.6 mm)
+grommet_web = 1.5; // [0.8 : 0.1 : 1.6]
+// Counterbore on the washer side, for the washer and the setting tool
+grommet_cb_d = 13; // [10 : 0.5 : 18]
+// Ceramic eyelet: shank diameter (default: Eldon B-051-AW, 4.8 mm bore)
+cer_shank_d = 9.5; // [3 : 0.1 : 16]
+// Its flange's diameter
+cer_flange_d = 12.7; // [4 : 0.1 : 20]
+// Its flange's thickness (overall length less shank length)
+cer_flange_t = 1.5; // [0.5 : 0.1 : 5]
+// Diametral clearance for the shank (0 or less for a press fit; or glue it)
+cer_fit = 0.1; // [-0.2 : 0.05 : 0.5]
 
 /* [Hardware] */
 // Bolt (M5): clearance hole diameter
 bolt_d = 5.4; // [3 : 0.1 : 8]
 // Nut across the flats (M5 = 8), plus clearance
 nut_af = 8.3; // [5 : 0.1 : 13]
+// Plastic between the base's lock nut and the outside of the mast's boss
+// (the nut's slot runs the base's full height behind it)
+boss_wall = 6; // [3 : 0.5 : 12]
 // Nut thickness, plus clearance
 nut_t = 4.4; // [2 : 0.1 : 8]
 // Bolt head across the flats (M5 hex = 8), plus clearance
@@ -203,7 +257,7 @@ rod_r   = rod_d / 2;
 mh      = printed ? pole_d / 2 : rod_r;                      // the mast's half-size along X
 mast_x  = max_spool_d / 2 + spool_rod_clear + mh;           // mast axis from the post's
 nut_gap = 1.2;                                              // from the mast's face to the nut
-lock_out = mh + nut_gap + nut_t + 3.5;                      // mast axis to the boss's outer face
+lock_out = mh + nut_gap + nut_t + boss_wall;                // mast axis to the boss's outer face
 // Printed mast, across (Y): the ring centered on the post, flush with the
 // upper pole's outer face; the lower pole beside it
 sw      = printed && swivel;
@@ -227,8 +281,15 @@ cy0     = -(rod_r + rod_clear_collar / 2 + nut_gap + nut_t + 2.5);   // knob fac
 cy1     = rod_r + rod_clear_collar / 2 + 3;                 // bed face, with the arm
 y_rod   = -(cy1 - arm_t / 2);
 mast_y  = printed ? (yu0 + yl0) / 2 : y_rod;                // the socket's center
-boss_r  = rod_r + rod_clear_base / 2 + nut_gap + nut_t + 3.5;
-ring_or = eye_d / 2 + ring_w;
+boss_r  = rod_r + rod_clear_base / 2 + nut_gap + nut_t + boss_wall;
+// a liner's outside: what the plastic round it has to clear
+liner_od = eye_liner == "grommet" ? grommet_cb_d : eye_liner == "ceramic" ? max(cer_shank_d + cer_fit, cer_flange_d + 0.3) : 0;
+ring_or = max(eye_d / 2 + ring_w, liner_od / 2 + 2);
+low_r   = max(low_eye_d / 2 + 3, liner_od / 2 + 2);             // the lower eye's tab, round the eye
+drop_x  = ring_or + 2 + drop_w / 2;                         // the drop, inboard of the ring
+drop_y  = max(arm_t + 3.4, nut_af + 3.2);                  // the drop's thickness across
+drop_ch = 3;                                                // the channel in its top that the arm sits in
+drop_nz = 6;                                                // its nut, this far below its top
 R       = base_d / 2;
 r_in    = R - base_wall;
 cap_r   = cap_d / 2;
@@ -252,6 +313,16 @@ function post_r(z) =
     post_top_d / 2 + (post_bot_d - post_top_d) / 2 * pow(1 - t, post_flare);
 // steepest slope (dr/dz) of a flare, to check against 45°
 function flare_slope(dr, len, p) = dr * p / len;
+// The peg cap's bore is the post's profile with 0.3 mm clearance, taken from
+// high enough up the post that the cap comes to rest with its foot at pc_z
+// (it slides down until its foot meets the flare)
+pc_top  = 4;                                                // its roof over the post's tip
+pc_z    = post_h + pc_top - peg_cap_len;                    // its foot, on the post
+pc_cl   = 0.3;
+pc_z0   = let(lf = post_h - post_tip_len,
+              q = (post_r(pc_z) - pc_cl - post_top_d / 2) / ((post_bot_d - post_top_d) / 2))
+          q <= 0 ? lf : lf * (1 - pow(q, 1 / post_flare));
+pc_pz   = peg_cap_len - pc_top - peg_d - 3;                 // the pegs' height on the cap
 
 // ballast volume (cm^3), roughly: cylinder and funnel, less the column, boss and ribs
 v_cyl   = PI * r_in * r_in * max(0, z_cham - cone_top);
@@ -269,10 +340,14 @@ eye_hi  = printed ? upper_hi + pole_len + eye_up - arm_h / 2 : base_h - mast_soc
 // swivel bolt: through the knob, the spring, the hub and the pole's top, through the lock nut and 1.5 mm out
 sw_bolt = knob_h - head_t + spring_work - spr_pk + hub_h + sw_wall + lock_nut_t + 1.5;
 sw_stock = [for (l = [20 : 5 : 80]) if (l >= sw_bolt) l][0];   // next stock length
+// drop bolt: through its knob and the arm, into the drop's nut and 1.5 mm out
+dr_bolt = knob_h - head_t + arm_h + drop_nz + nut_t + 1.5;
+dr_stock = [for (l = [20 : 5 : 80]) if (l >= dr_bolt) l][0];
 // bolt length: through the knob below its head, then to the mast (each lock)
 bolt_path = max(lock_out - mh,
                 printed ? pole_t - dove_dt + 0.3 : -cy0 - rod_r - rod_clear_collar / 2);
 bolt_len_base = bolt_path + knob_h - head_t;
+lock_stock = [for (l = [16 : 2 : 30]) if (l >= bolt_len_base + 1.5 && (l <= 20 || l % 5 == 0)) l][0];   // stock: 16, 18, 20, 25, 30
 
 // ------------------------------------------------------------------ checks
 assert(mast_x + lock_out > R - 1, "the mast's boss must reach the base's edge; raise max_spool_d or lower base_d");
@@ -283,6 +358,14 @@ assert(!sw || head_h <= mast_socket, "the swivel's solid pole top is longer than
 assert(!sw || hub_h >= arm_h + 1, "hub_h must exceed arm_h");
 assert(!sw || spring_d + 1 <= 2 * hh - 3, "the spring is too wide for the hub");
 assert(!sw || pole_t >= nut_af + 4, "pole_t is too thin for the swivel's lock nut");
+assert(eye_liner != "grommet" || low_tab_t >= grommet_web, "low_tab_t must be at least grommet_web");
+assert(peg_cap_d / 2 - peg_socket > post_top_d / 2 + pc_cl + 1.2, "peg_socket is too deep for peg_cap_d");
+assert(peg_cap_len > peg_d + pc_top + 10, "peg_cap_len is too short for its pegs");
+assert(pc_z < post_h - post_tip_len - 10, "the peg cap must reach at least 10 mm down the post's flare: raise peg_cap_len");
+assert(eye_liner != "grommet" || grommet_cb_d > grommet_hole + 3, "grommet_cb_d must clear the grommet");
+assert(!lower_eye || drop - arm_h / 2 > low_tab_t / 2 + drop_nz + nut_af, "drop is too short for its nut");
+assert(!lower_eye || drop > ring_or + low_tab_t / 2 + 2, "drop must take the lower eye below the ring");
+assert(!lower_eye || drop_w >= nut_af / cos(30) + 2.4, "drop_w is too narrow for the drop's nut");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
 assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
 assert(mast_socket <= base_h - 4, "mast_socket leaves under 4 mm under the mast");
@@ -303,7 +386,20 @@ if (printed)
 else
     echo(str("Ring: its center about ", round(eye_lo), " to ", round(eye_hi), " mm above the table, on a ",
              rod_d, " mm rod ", rod_len, " mm long"));
-echo(str("Hardware: two M5 hex bolts, ", ceil(bolt_len_base) + 2, " mm long or a little longer (M5 x 20 suits the defaults), two M5 hex nuts"));
+echo(str("Hardware: two M5 x ", lock_stock, " hex bolts (at least ", ceil(bolt_len_base + 1.5), " mm), two M5 hex nuts"));
+if (lower_eye)
+    echo(str("Lower eye: ", drop, " mm under the ring, so about ", round(eye_lo - drop), " to ", round(eye_hi - drop),
+             " mm above the table; it clears a spool or cone up to ",
+             floor((printed ? eye_lo : eye_hi) - drop - low_tab_t / 2 - 3 - base_h),
+             " mm tall standing on the base, with the ", printed ? "ring at its lowest" : "guide at its highest"));
+if (lower_eye)
+    echo(str("Lower eye: one M5 x ", dr_stock, " hex bolt (at least ", ceil(dr_bolt), " mm) and an M5 hex nut, and a knob"));
+echo(str("Peg cap: ", pegs, " pegs of ", peg_d, " mm steel rod (3/16\" at the default), each cut ",
+         peg_len + peg_socket, " mm long; they stand ", round(base_h + pc_z + pc_pz), " mm above the table"));
+if (eye_liner == "grommet")
+    echo(str("Eye liners: two #00 brass grommets with washers (3/16\" ID), set through ", grommet_web, " mm"));
+if (eye_liner == "ceramic")
+    echo(str("Eye liners: two ceramic eyelets, ", cer_shank_d, " mm shank, ", cer_flange_d, " mm flange"));
 if (sw)
     echo(str("Swivel: one M5 x ", sw_stock, " hex bolt (at least ", ceil(sw_bolt),
              " mm), an M5 nylon-insert lock nut, and a compression spring about ",
@@ -318,7 +414,7 @@ echo("====================");
 // the upper pole, which rests on it at its lowest.
 module boss2d(inset = 0) {
     if (printed)
-        offset(r = 4 - inset) offset(delta = -4)
+        offset(r = 6 - inset) offset(delta = -6)
             translate([mast_x - mh - 5, yl0 - 5]) square([mh + 5 + lock_out, yu1 + 3 - yl0 + 5]);
     else translate([mast_x, y_rod]) circle(r = boss_r - inset);
 }
@@ -524,8 +620,8 @@ module post() {
 // The ring's bore, its axis along Z: a straight throat, then on each face an
 // arc turning into a 45° flare, so it prints either way up and the thread
 // never runs over a sharp edge
-module eye_hole(t) {
-    r0 = eye_d / 2;
+module eye_hole(t, d = eye_d) {
+    r0 = d / 2;
     rf = 2;                       // radius of the arc
     za = rf * sin(45);
     ra = r0 + rf * (1 - cos(45));
@@ -551,9 +647,58 @@ module arm_ring(L, xf, zt, y0, g = gusset) {
                 if (g > 0)
                     polygon([[xf + 1, zt - arm_h + eps], [xf - g, zt - arm_h + eps], [xf + 1, zt - arm_h - g - 1]]);
             }
-        translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) eye_hole(arm_t);
+        translate([-L, y0 + arm_t / 2, zr]) rotate([90, 0, 0]) eye_bore(arm_t, eye_d);
+        // the lower eye's bolt (pointed up, -Y, as the arm prints)
+        if (lower_eye)
+            translate([-L + drop_x, y0 + arm_t / 2, zt - arm_h - eps]) linear_extrude(arm_h + 2 * eps) tear_y(bolt_d / 2);
     }
 }
+
+// An eye's bore through a plate from z = -t/2 to t/2, lined or not. The
+// liner goes in from +z (its counterbore), which is up as the plate prints:
+// a grommet's flange against the -z face, its washer in the counterbore; a
+// ceramic eyelet's flange in the counterbore, its shank through the plate.
+module eye_bore(t, d) {
+    if (eye_liner == "grommet") {
+        translate([0, 0, -t / 2 - eps]) cylinder(d = grommet_hole, h = t + 2 * eps);
+        translate([0, 0, -t / 2 + grommet_web]) cylinder(d = grommet_cb_d, h = t - grommet_web + eps);
+    } else if (eye_liner == "ceramic") {
+        translate([0, 0, -t / 2 - eps]) cylinder(d = cer_shank_d + cer_fit, h = t + 2 * eps);
+        translate([0, 0, t / 2 - cer_flange_t]) cylinder(d = cer_flange_d + 0.3, h = cer_flange_t + eps);
+    } else eye_hole(t, d);
+}
+
+// The lower eye: a drop that hangs from the arm, near the ring, and a tab at
+// its foot carrying a horizontal eye right under the ring's. The eye's
+// center is the origin. The arm sits in a channel across the drop's top,
+// which keeps it from turning, held by an M5 bolt down through the arm into
+// a nut in the drop. It prints standing on the tab, so the eye comes out
+// round.
+module drop_eye() {
+    ht = drop - arm_h / 2;                      // eye center to the arm's underside
+    t  = low_tab_t;
+    x0 = drop_x - drop_w / 2;
+    difference() {
+        union() {
+            // tab
+            translate([0, 0, -t / 2]) linear_extrude(t)
+                hull() { circle(r = low_r); translate([x0, -drop_y / 2]) square([drop_w, drop_y]); }
+            // drop, with a fillet at its foot on the eye's side
+            translate([x0, -drop_y / 2, -t / 2]) cube([drop_w, drop_y, ht + drop_ch + t / 2]);
+            translate([x0, drop_y / 2, t / 2 - eps]) rotate([90, 0, 0])
+                linear_extrude(drop_y) polygon([[0, 0], [-4, 0], [0, 4]]);
+        }
+        eye_bore(t, low_eye_d);
+        // the channel for the arm
+        translate([x0 - eps, -(arm_t + 0.4) / 2, ht]) cube([drop_w + 2 * eps, arm_t + 0.4, drop_ch + eps]);
+        // bolt, and its nut's slot (open to +X, away from the eye)
+        translate([drop_x, 0, ht - drop_nz - 8]) cylinder(d = bolt_d, h = drop_nz + 8 + eps, $fn = 32);
+        translate([drop_x - nut_af / 2 / cos(30), -nut_af / 2, ht - drop_nz - nut_t]) cube([drop_w, nut_af, nut_t]);
+    }
+}
+module drop_print() translate([0, 0, low_tab_t / 2]) drop_eye();
+// Where the drop goes on an arm made by arm_ring(L, .., zt, y0)
+module arm_drop(L, zt, y0) translate([-L, y0 + arm_t / 2, zt - arm_h / 2 - drop]) drop_eye();
 
 // The dovetail's section in X-Y: root width w at y = 0, widening to depth h
 module dovetail2d(w, h) {
@@ -675,6 +820,50 @@ module guide() {
     }
 }
 
+// ------------------------------------------------------------------ peg cap
+// A cap over the post's upper part, for spools that must turn as they
+// unwind: stack-wound spools, and bobbins. Steel pegs stand out from it,
+// tilted up so spools stay on. Its origin is the post's foot, as it sits;
+// it prints upright.
+module peg_cap() {
+    n  = 48;
+    zs = [for (i = [0 : n]) i * (peg_cap_len - pc_top) / n];
+    difference() {
+        translate([0, 0, pc_z]) {
+            cylinder(d = peg_cap_d, h = peg_cap_len - 1.5);
+            translate([0, 0, peg_cap_len - 1.5]) cylinder(d1 = peg_cap_d, d2 = peg_cap_d - 3, h = 1.5);
+        }
+        // the bore: the post's profile, from pc_z0 up, plus clearance
+        translate([0, 0, pc_z]) rotate_extrude($fn = 64)
+            polygon(concat([[0, -eps]], [for (z = zs) [post_r(z + pc_z0) + pc_cl, z]],
+                           [[post_top_d / 2 + pc_cl, peg_cap_len - pc_top + 1], [0, peg_cap_len - pc_top + 1]]));
+        // eased foot
+        translate([0, 0, pc_z - eps]) cylinder(d1 = 2 * (post_r(pc_z0) + pc_cl) + 2, d2 = 2 * (post_r(pc_z0) + pc_cl), h = 1);
+        // the pegs' sockets, pointed up as printed
+        for (i = [0 : pegs - 1])
+            rotate(pegs > 1 ? -peg_spread / 2 + i * peg_spread / (pegs - 1) : 0)
+                translate([peg_cap_d / 2 - peg_socket, 0, pc_z + pc_pz]) rotate([0, 90 - peg_tilt, 0])
+                    linear_extrude(peg_socket + 5) rotate(-90) tear_y((peg_d + peg_fit) / 2, 0.6);
+    }
+}
+module peg_cap_print() translate([0, 0, -pc_z]) peg_cap();
+// ghost spools on the pegs: a stack-wound spool, and two bobbins
+module peg_spools() {
+    for (i = [0 : pegs - 1])
+        rotate(pegs > 1 ? -peg_spread / 2 + i * peg_spread / (pegs - 1) : 0)
+            translate([0, 0, base_h]) translate([peg_cap_d / 2 - peg_socket, 0, pc_z + pc_pz]) rotate([0, 90 - peg_tilt, 0])
+                color("OrangeRed", 0.45)
+                    if (i % 2 == 0) translate([0, 0, peg_socket + 4]) cylinder(d = 36, h = 50);
+                    else for (k = [0, 1]) translate([0, 0, peg_socket + 4 + k * 12]) cylinder(d = 21, h = 10);
+}
+// The pegs themselves, for the assembly views
+module peg_rods() {
+    for (i = [0 : pegs - 1])
+        rotate(pegs > 1 ? -peg_spread / 2 + i * peg_spread / (pegs - 1) : 0)
+            translate([peg_cap_d / 2 - peg_socket, 0, pc_z + pc_pz]) rotate([0, 90 - peg_tilt, 0])
+                cylinder(d = peg_d, h = peg_socket + peg_len, $fn = 24);
+}
+
 // ------------------------------------------------------------------ small parts
 // Knob for an M5 hex bolt: the head presses into the hex pocket
 module knob() {
@@ -721,9 +910,19 @@ module mast_parts() {
         zu = min(max(show_guide_z, upper_lo), upper_hi);
         color("SteelBlue") translate([mast_x, 0, base_h - mast_socket]) pole_lower();
         color("LightSteelBlue") translate([mast_x, 0, zu]) pole_upper();
+        if (!sw && lower_eye) translate([mast_x, 0, zu]) {
+            color("SteelBlue") arm_drop(mast_x, pole_len, yu1 - arm_t);
+            color("DimGray") translate([-mast_x + drop_x, yu1 - arm_t / 2, pole_len]) knob();
+        }
         if (sw) {
             zt = zu + pole_len;
-            color("SteelBlue") translate([mast_x, yc_sw, zt]) rotate(show_swivel) swivel_arm();
+            color("SteelBlue") translate([mast_x, yc_sw, zt]) rotate(show_swivel) {
+                swivel_arm();
+                if (lower_eye) {
+                    color("SteelBlue") arm_drop(mast_x, hub_h, hh - arm_t);
+                    color("DimGray") translate([-mast_x + drop_x, hh - arm_t / 2, hub_h]) knob();
+                }
+            }
             color("DimGray") translate([mast_x, yc_sw, zt + hub_h - spr_pk + spring_work]) knob();
             color("Silver") translate([mast_x, yc_sw, zt + hub_h - spr_pk])
                 difference() { cylinder(d = spring_d, h = spring_work); translate([0, 0, -1]) cylinder(d = spring_d - 1.6, h = spring_work + 2); }
@@ -733,6 +932,10 @@ module mast_parts() {
         color("Silver") translate([mast_x, y_rod, base_h - mast_socket]) cylinder(d = rod_d, h = rod_len);
         color("LightSteelBlue") translate([mast_x, y_rod, base_h - mast_socket + rod_len - 10]) rod_cap();
         color("SteelBlue") translate([mast_x, y_rod, zc]) guide();
+        if (lower_eye) translate([mast_x, y_rod, zc]) {
+            color("SteelBlue") arm_drop(mast_x, collar_h, cy1 - arm_t);
+            color("DimGray") translate([-mast_x + drop_x, cy1 - arm_t / 2, collar_h]) knob();
+        }
     }
 }
 
@@ -745,9 +948,11 @@ module assembly(cut = false) {
         color("SlateGray") base();
         color("DimGray") cap();
         color("LightSteelBlue") translate([0, 0, base_h]) post();
+        if (show_pegs) translate([0, 0, base_h]) rotate(180) { color("SteelBlue") peg_cap(); color("Silver") peg_rods(); }   // pegs away from the mast
         mast_parts();
     }
-    if (show_spool && !cut) ghost_spool();
+    if (show_spool && !cut && !show_pegs) ghost_spool();
+    if (show_pegs && !cut) rotate(180) peg_spools();
 }
 
 module layout() {
@@ -768,7 +973,13 @@ module layout() {
             translate([xk - 30, -R - 30, 0]) swivel_print();
             translate([xk, -3 * knob_d / 2 - 12, 0]) knob();
         }
-    } else {
+    }
+    if (lower_eye) {
+        translate([xk, 3 * knob_d / 2 + 12 + (printed ? 0 : knob_d + 8), 0]) knob();
+        translate([xk + knob_d + 4, -knob_d - 10, 0]) rotate(90) drop_print();
+    }
+    translate([xk + knob_d + 4 + peg_cap_d / 2, knob_d / 2 + 4 + peg_cap_d / 2, 0]) peg_cap_print();
+    if (!printed) {
         translate([-R - 20, 0, 0]) guide_print();
         translate([xk, 3 * knob_d / 2 + 12, 0]) rod_cap();
     }
@@ -785,5 +996,7 @@ else if (part == "pole_lower") pole_lower_print();
 else if (part == "pole_upper") pole_upper_print();
 else if (part == "guide") guide_print();
 else if (part == "swivel_arm") swivel_print();
+else if (part == "lower_eye") drop_print();
+else if (part == "peg_cap") peg_cap_print();
 else if (part == "knob") knob();
 else if (part == "rod_cap") rod_cap();

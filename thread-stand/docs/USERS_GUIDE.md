@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 1.4 (partly tested: see the README)
+Version 1.5 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -38,11 +38,16 @@ from an ordinary stack-wound spool to a 16 oz cone.
   - **rod**: a bought steel rod. The arm and ring are on a **guide**, a
     collar that slides on the rod, and a **rod cap** covers the rod's cut
     end.
-- Two **knobs**, on M5 bolts, lock the mast in the base, and the upper
-  pole or the guide at its height. A third holds the swivel arm down.
+- The **lower eye** hangs on a drop under the arm, a horizontal eye
+  between the spool and the ring.
+- The **peg cap** goes over the post in place of a spool, with steel pegs
+  for spools and bobbins that must turn as they unwind.
+- **Knobs** on M5 bolts lock the mast in the base, and the upper pole or
+  the guide at its height. Another holds the swivel arm down, and another
+  the lower eye.
 
-At the default settings the base is 140 mm across and 40 mm tall, 160 mm
-long including the printed mast's boss (147 with the rod's). Spools up to
+At the default settings the base is 140 mm across and 40 mm tall, 163 mm
+long including the printed mast's boss (149 with the rod's). Spools up to
 110 mm across stand clear of the mast.
 
 ## 2. How it works
@@ -180,8 +185,70 @@ never runs over a sharp edge. Because the guide parts print lying down, the
 ring lies flat on the bed and comes out round.
 
 A printed ring will wear, slowly, with heavy use. Polyester thread pulled
-fast over plastic can cut a groove in time. If it does, reprint the upper
-pole or the guide.
+fast over plastic can cut a groove in time. If it does, reprint it, or
+line it (see "Lined eyes" below).
+
+### The lower eye
+
+A second eye, horizontal and narrower (5 mm), sits between the spool and
+the ring, 45 mm below the ring's center (`drop`). The thread comes up off
+the spool, through the lower eye, and up to the ring. The lower eye keeps
+the thread from twisting and ballooning on its way to the ring, which
+matters most for fine work such as topstitching.
+
+It's a separate part: a drop that hangs from the arm just inboard of the
+ring, with a flat tab at its foot carrying the eye right under the ring.
+The arm sits in a channel across the drop's top, which keeps it from
+turning, and an M5 bolt with a knob comes down through the arm into a nut
+in the drop. The same part fits the swivel arm, the fixed arm and the
+rod's guide. It prints standing on its tab, so the eye comes out round.
+
+A cone has to come off over the post, so anything above it has to move.
+The lower eye moves with the arm: swing the swivel arm aside (or turn the
+rod's guide on the rod) and lift the cone off. With the ring at its
+lowest, the lower eye clears a cone up to 210 mm (8¼") tall standing on
+the base; the console report gives the figure for your settings. With the
+fixed arm, raise the upper pole instead.
+
+### Lined eyes
+
+`eye_liner` lines both eyes, the ring and the lower eye, with a bought
+part, which wears far better than plastic:
+
+- **grommet**: a #00 brass grommet, 3/16" bore, set with its washer as in
+  canvas. Its rolled edges give the thread a smooth path. The eye is
+  thinned to 1.5 mm where the grommet goes through (a #00 takes up to
+  1.6 mm), with a counterbore on the top side, as printed, for the washer
+  and the setting tool. The flange goes on the flat underside.
+- **ceramic**: a ceramic eyelet of the kind textile machinery uses, made
+  for exactly this. They come in many sizes, so the socket is set by the
+  eyelet's dimensions (see "Eye liners" in the settings). The defaults fit
+  an Eldon Specialties B-051-AW: 4.8 mm (3/16") bore, 9.5 mm shank,
+  12.7 mm flange. The flange sits in a counterbore on the top side as
+  printed. Press it in, or glue it.
+
+The ring and the lower eye's tab grow to keep at least 2 mm of plastic
+round a liner.
+
+### The peg cap
+
+Thread pulled off the top of a spool lets the spool sit still, which suits
+cross-wound spools and cones. A stack-wound spool, or a bobbin, should
+turn as it unwinds instead, as it does on a machine's spool pin: pulled
+off the end, its thread twists, and can catch on the spool's notch.
+
+The peg cap holds them. It drops over the post's upper part in place of a
+spool and rests on the post's flare. Steel pegs stand out from it, 3/16"
+(4.76 mm) like most machines' spool pins, tilted 10° up so spools stay
+on. Each takes a spool, or a few bobbins (whose holes are a little over
+6 mm), each free to turn. With several pegs you can feed several threads
+at once, as for a multi-thread foot. The pegs spread over half a circle;
+turn the cap so none points at the mast. The thread goes up from each
+spool to the lower eye.
+
+The pegs are cut from 3/16" steel rod and pressed into teardrop sockets;
+printed pegs that thin would be weak, and the steel is smooth. Round and
+smooth their cut ends.
 
 ## 3. Printing
 
@@ -190,14 +257,16 @@ tumble.
 
 | Part | Orientation | Notes |
 |---|---|---|
-| Base | Upside down, as exported | No supports. 4 walls and 25% or more infill, for strength in a fall. The nut slot opens underneath. The printed-mast base and the rod base differ only in their socket. |
+| Base | Upside down, as exported | No supports. 5 or 6 walls, and 25 to 40% gyroid or cubic infill, for strength in a fall. A base dropped onto concrete, warm from the printer, broke at the mast boss's outer corner, over the nut's slot, which runs the full height; version 1.5 doubles the wall there (`boss_wall`, 6 mm). The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
 | Post | Upright, thread down, as exported | No supports. A 45° collar under the foot carries most of its overhang beyond the thread; the base has a shallow groove under the rest, so a little droop there doesn't hold the post up. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
 | Lower pole | On its side, tongue up, as exported | No supports. 250 mm long: lay it along the bed's long axis, or diagonally. 4 walls. |
 | Upper pole | On its side, groove up, as exported | No supports. 4 walls. With the fixed arm, the ring and arm lie flat on the bed. |
 | Swivel arm | On its side, ring flat on the bed, as exported | No supports. 4 walls. |
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
-| Knob (×2, or ×3 with the swivel arm) | Pocket up, as exported | No supports. |
+| Lower eye | Standing on its tab, as exported | No supports. The eye comes out round. |
+| Peg cap | Upright, as exported | No supports. The pegs' sockets are teardrops, pointed up. |
+| Knob (one for each lock, the swivel and the lower eye) | Pocket up, as exported | No supports. |
 | Rod cap (rod) | Open end down, as exported | No supports. |
 
 Check that the poles slide before printing the base: print a short pair
@@ -213,14 +282,21 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
    underneath, until it lines up with its bolt hole. Push the other into
    the slot in the upper pole (from the side) or the guide (from the
    collar's foot). For the swivel arm, push the lock nut, nylon side
-   down, into the slot just under the upper pole's top.
-3. **Ballast.** Turn the base over. Pour the ballast in through the filling
+   down, into the slot just under the upper pole's top. For the lower eye,
+   push a nut into the slot near the drop's top.
+3. **Liners**, if you're using them. *Grommets:* put the grommet up
+   through the eye from the flat side, the washer over it in the
+   counterbore, and set it with a #00 setting tool, backing the flat side
+   on the tool's anvil. Tap gently: it's plastic, not canvas. *Ceramic:*
+   press the eyelet in from the counterbore side, flange down into it,
+   with a drop of glue if it's loose.
+4. **Ballast.** Turn the base over. Pour the ballast in through the filling
    hole, using a funnel. Fill to just below the threads, and screw in the
    cap with a coin.
-4. **Feet.** If you're using them, stick felt or rubber feet in the four
+5. **Feet.** If you're using them, stick felt or rubber feet in the four
    recesses.
-5. **Post.** Screw the post into the base, hand-tight.
-6. **Mast.**
+6. **Post.** Screw the post into the base, hand-tight.
+7. **Mast.**
    - **Printed:** push the lower pole into the base's socket, its tongue
      facing the empty part of the boss beside the socket (where the upper
      pole will stand), and tighten the base's knob. Slide the upper pole
@@ -236,7 +312,13 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
      edge. Push it into the base's socket and tighten the base's knob.
      Slide the guide on, ring over the post, thread its knob in, and press
      the rod cap onto the top.
-7. **Height.** Set the ring's height and tighten the knob.
+8. **Lower eye.** Set the drop's top channel up under the arm, near the
+   ring, the eye's tab toward the ring. Pass its knob's bolt down through
+   the arm into the drop's nut, and tighten.
+9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel rod, at
+   85 mm each (the console report gives the length for your settings).
+   Round and smooth their ends. Press each into a socket, tapping it home.
+10. **Height.** Set the ring's height and tighten the knob.
 
 ## 5. Using it
 
@@ -248,8 +330,16 @@ locked firmly; try 0.15 to 0.2 for a closer fit.
   the top balloons out in a loop as it goes. If the ring is too low, the
   loop catches on the spool's rim and the thread snatches. On the printed
   mast, keep the upper pole's foot below the line on the lower pole.
-- **Threading.** Bring the thread up from the spool and pass its end
-  through the ring, then on to the machine's first thread guide.
+- **Threading.** Bring the thread up from the spool, through the lower
+  eye from below, then through the ring, and on to the machine's first
+  thread guide.
+- **Changing a cone.** Swing the arm aside, with the lower eye, and lift
+  the cone off over the post. On the rod mast, loosen the guide's knob and
+  turn it on the rod.
+- **Spools and bobbins that must turn.** Take any spool off the post, drop
+  the peg cap over the post, and turn it so no peg points at the mast. Put
+  a spool, or a few bobbins, on each peg, and lead each thread up through
+  the lower eye.
 - **Position.** The thread leaves the ring across the arm. So stand the
   stand with the arm running across the line to the machine, the ring
   facing the machine's first thread guide. With the swivel arm, a small
@@ -263,8 +353,11 @@ Rendering prints a short report:
 - the ballast volume, and its mass in dry sand and in steel shot;
 - the post's core range;
 - the range of heights for the ring's center, for the mast chosen;
-- the bolt length the knobs need, and for the swivel arm its bolt, lock
-  nut and spring;
+- the bolts the knobs need, and for the swivel arm its bolt, lock nut and
+  spring;
+- the lower eye's height, and the tallest spool or cone it clears;
+- the peg cap's rods: how many, how long to cut them, and their height;
+- the eye liners to buy, if any;
 - warnings: a flare flatter than 45°, or a base too
   big for a 256 mm bed.
 
@@ -278,6 +371,7 @@ Rendering prints a short report:
 | `show_guide_z` | 150 | In the assembly views, how high the upper pole's foot, or the guide, sits above the table (kept within its range) |
 | `show_spool` | true | Show a ghost spool in the assembly views |
 | `show_swivel` | 0 | The swivel arm's angle in the assembly views (0: the ring over the post) |
+| `show_pegs` | false | Show the peg cap, with spools and bobbins, instead of a spool on the post |
 
 ### Spools
 
@@ -371,6 +465,39 @@ Rendering prints a short report:
 | `eye_d` | 10 | Inside diameter of the ring, at its narrowest |
 | `ring_w` | 4 | Width of the ring round it |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
+| `eye_liner` | none | Line the eyes: *none*, *grommet* (#00 brass) or *ceramic* |
+
+### Lower eye
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `lower_eye` | true | A second, horizontal eye on a drop under the arm |
+| `drop` | 45 | From the ring's center down to the lower eye's |
+| `low_eye_d` | 5 | The lower eye's inside diameter, unlined |
+| `low_tab_t` | 5 | Thickness of the tab that carries it |
+| `drop_w` | 12 | The drop's thickness along the arm (it holds an M5 nut) |
+
+### Eye liners
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `grommet_hole` | 5.8 | Hole for a #00 grommet's barrel |
+| `grommet_web` | 1.5 | The plastic it's set through (a #00 takes up to 1.6 mm) |
+| `grommet_cb_d` | 13 | Counterbore for the washer and the setting tool |
+| `cer_shank_d`, `cer_flange_d`, `cer_flange_t` | 9.5, 12.7, 1.5 | A ceramic eyelet's shank and flange (default: Eldon B-051-AW) |
+| `cer_fit` | 0.1 | Diametral clearance for its shank (0 or less to press it in) |
+
+### Peg cap
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `pegs` | 3 | How many pegs |
+| `peg_spread` | 180 | The angle they spread over |
+| `peg_tilt` | 10 | Their tilt up from level |
+| `peg_d` | 4.76 | Peg diameter: 3/16" steel rod |
+| `peg_fit` | -0.05 | Diametral fit of a rod in its socket (less than 0 presses it in) |
+| `peg_socket`, `peg_len` | 10, 75 | How deep the rods go in, and how far they stand out |
+| `peg_cap_d`, `peg_cap_len` | 30, 75 | The cap's diameter, and how far down the post it reaches |
 
 ### Hardware
 
@@ -378,6 +505,7 @@ Rendering prints a short report:
 |---|---|---|
 | `bolt_d` | 5.4 | Bolt clearance hole |
 | `nut_af`, `nut_t` | 8.3, 4.4 | Nut slot: across the flats, and thickness, with clearance |
+| `boss_wall` | 6 | Plastic between the base's nut and the outside of the mast's boss |
 | `head_af`, `head_t` | 8.2, 3.5 | Bolt head pocket in the knob |
 | `knob_d`, `knob_h` | 26, 10 | The knob |
 
@@ -408,10 +536,26 @@ Rendering prints a short report:
 - **The swivel arm flops, or won't turn.** Turn its knob in, or out. If the
   knob turns with the arm, the lock nut's nylon isn't gripping: use a new
   lock nut.
+- **The lower eye is in the way of a cone.** Swing the arm aside to change
+  it. If a tall cone won't clear it with the ring at its lowest, raise the
+  ring, or shorten `drop`.
+- **A grommet or eyelet is loose.** Set the grommet a little harder, or
+  glue it. For a ceramic eyelet, lower `cer_fit` and reprint, or glue it.
+- **A peg is loose in the cap.** Lower `peg_fit`, or glue it.
 - **The stand tips.** Add more ballast, or a denser one, or make the base
   larger (`base_d`).
 
 ## 9. Version history
+
+- **1.5** (partly tested): a lower eye, horizontal and narrower, on a drop
+  under the arm, which swings aside with the arm; optional brass grommet or
+  ceramic eyelet liners for both eyes (`eye_liner`); a peg cap over the
+  post with 3/16" steel pegs for stack-wound spools and bobbins, which
+  turn as they unwind. The ideas for all three came from a commercial
+  stand a sewist friend uses. The mast boss's outer wall, over the base's
+  nut slot, is 6 mm (was 3.5; `boss_wall`), after a dropped base broke
+  there, and the boss's corners are rounder. The console report names the
+  stock length of each bolt.
 
 - **1.4** (partly tested): the adapter is gone: in use, large cones rocked
   on it, and stood steadily on the base's flat top without it. The cap's
