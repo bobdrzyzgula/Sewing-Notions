@@ -896,7 +896,8 @@ module knob() {
         }
         translate([0, 0, knob_h - head_t]) cylinder(d = head_af / cos(30), h = head_t + eps, $fn = 6);
         translate([0, 0, -eps]) cylinder(d = bolt_d, h = knob_h);
-        translate([0, 0, -eps]) cylinder(d1 = knob_d - 3, d2 = knob_d - 6, h = 1.5);
+        // a small chamfer at the bolt hole's mouth; the face stays flat on the bed
+        translate([0, 0, -eps]) cylinder(d1 = bolt_d + 1.2, d2 = bolt_d, h = 0.6);
     }
 }
 

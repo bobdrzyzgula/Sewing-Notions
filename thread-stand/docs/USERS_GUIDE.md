@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.2 (partly tested: see the README)
+Version 2.3 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -275,7 +275,7 @@ tumble.
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
 | Lower eye | Upside down, its arm on the bed, as exported | No supports. The eye and the collar's bore come out round. |
 | Peg cap | Upright, as exported | No supports. The pegs' sockets are teardrops, pointed up. |
-| Knob (×3) | Pocket up, as exported | No supports. |
+| Knob (×3) | Pocket up, flat face on the bed, as exported | No supports. Print solid (100% infill): it's small, and stronger so. Small parts like the knobs and the post's tip need time to cool between layers: set a minimum layer time of 8 to 10 s, or print several at once. |
 | Rod cap (rod) | Open end down, as exported | No supports. |
 
 Check that the tubes slide before printing them full length: print a
@@ -544,6 +544,10 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.3**: the knob's face is flat on the bed. A chamfer meant for its
+  bottom edge had cut a shallow cone out of the whole face, so only the
+  ribs touched the bed, and knobs let go of it as they printed.
 
 - **2.2**: the printed slip-in eye (*slip*, was *zigzag*) is now one slot
   right through the eye, slanted 45°, as on the ceramic guides. The 2.1
