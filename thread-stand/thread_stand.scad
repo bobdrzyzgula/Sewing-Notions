@@ -202,9 +202,12 @@ peg_fit = -0.05; // [-0.3 : 0.05 : 0.5]
 peg_socket = 10; // [6 : 0.5 : 16]
 // How far the rods stand out (cut them to this)
 peg_len = 75; // [30 : 1 : 150]
-// The cap: outside diameter, and how far down the post it reaches
+// The cap's outside diameter. It covers the whole post and stands on the base
 peg_cap_d = 30; // [20 : 1 : 50]
-peg_cap_len = 75; // [40 : 1 : 100]
+// It grips the post's straight tip, near its root, so it won't turn:
+// that band's length, and its diametral clearance there (less to grip harder)
+peg_cap_grip_len = 20; // [5 : 1 : 40]
+peg_cap_grip = 0.2; // [-0.2 : 0.05 : 0.6]
 
 /* [Eye styles] */
 // Slip: width of the slot the thread slips in by
@@ -339,15 +342,16 @@ function post_r(z) =
     post_top_d / 2 + (post_bot_d - post_top_d) / 2 * pow(1 - t, post_flare);
 // steepest slope (dr/dz) of a flare, to check against 45°
 function flare_slope(dr, len, p) = dr * p / len;
-// The peg cap's bore is the post's profile with 0.3 mm clearance, taken from
-// high enough up the post that the cap comes to rest with its foot at pc_z
-// (it slides down until its foot meets the flare)
+// The peg cap covers the whole post and stands on the base, which carries
+// it. Its bore is the post's profile with 0.3 mm clearance, except a band
+// on the post's straight tip, at its root, that grips it. The tip is
+// straight, so the grip doesn't change where the cap comes to rest.
 pc_top  = 4;                                                // its roof over the post's tip
-pc_z    = post_h + pc_top - peg_cap_len;                    // its foot, on the post
+peg_cap_len = post_h + pc_top;
+pc_z    = 0;                                                // its foot, on the base
 pc_cl   = 0.3;
-pc_z0   = let(lf = post_h - post_tip_len,
-              q = (post_r(pc_z) - pc_cl - post_top_d / 2) / ((post_bot_d - post_top_d) / 2))
-          q <= 0 ? lf : lf * (1 - pow(q, 1 / post_flare));
+pc_g0   = post_h - post_tip_len + 2;                        // the grip band, from here up
+pc_g1   = min(pc_g0 + peg_cap_grip_len, post_h - post_top_d);
 pc_pz   = peg_cap_len - pc_top - peg_d - 3;                 // the pegs' height on the cap
 
 // ballast volume (cm^3), roughly: cylinder and funnel, less the column, boss and ribs
@@ -382,8 +386,7 @@ for (e = [["ring", arm_t, ring_style], ["lower eye", low_tab_t, low_style]])
     if (e[2] == "slip" && e[1] * tan(slip_tilt) < 2 * slip_w)
         echo(str("WARNING: the ", e[0], "'s slip slot is too shallow a slant for its thickness to hold the thread: raise slip_tilt or narrow slip_w"));
 assert(peg_cap_d / 2 - peg_socket > post_top_d / 2 + pc_cl + 1.2, "peg_socket is too deep for peg_cap_d");
-assert(peg_cap_len > peg_d + pc_top + 10, "peg_cap_len is too short for its pegs");
-assert(pc_z < post_h - post_tip_len - 10, "the peg cap must reach at least 10 mm down the post's flare: raise peg_cap_len");
+assert(peg_cap_d / 2 > post_bot_d / 2 + pc_cl + 2, "peg_cap_d is too small over the post's foot");
 assert(grommet_cb_d > grommet_hole + 3, "grommet_cb_d must clear the grommet");
 assert(!lower_eye || eye_lo - arm_h / 2 - ring_or > base_h + low_eye_h + low_tab_t / 2 + 5, "the ring at its lowest comes down to the lower eye");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
@@ -750,6 +753,10 @@ module tube_inner() {
         union() {
             rotate(90) linear_extrude(inner_len) tube2d(in_r);
             arm_ring(mast_x, -in_r, inner_len, -in_r + tube_flat, up = 1);
+            // fill between the arm and the tube's flat, so the arm's whole
+            // side, gusset and all, lies on the bed
+            let (y0 = -in_r + tube_flat, zb = inner_len - arm_h - gusset - 1)
+                translate([-in_r - 1, y0, zb]) cube([in_r + 1, arm_t, inner_len - zb]);
         }
         // a chamfer at its foot
         translate([0, 0, -eps]) difference() { cylinder(r = in_r + 1, h = 1.2); cylinder(r1 = in_r - 1.2, r2 = in_r, h = 1.2); }
@@ -854,24 +861,28 @@ module guide() {
 }
 
 // ------------------------------------------------------------------ peg cap
-// A cap over the post's upper part, for spools that must turn as they
-// unwind: stack-wound spools, and bobbins. Steel pegs stand out from it,
-// tilted up so spools stay on. Its origin is the post's foot, as it sits;
-// it prints upright.
+// A cap over the post, for spools that must turn as they unwind:
+// stack-wound spools, and bobbins. Steel pegs stand out from it, tilted up
+// so spools stay on. It stands on the base and grips the post's tip. Its
+// origin is the post's foot, as it sits; it prints upright.
 module peg_cap() {
     n  = 48;
-    zs = [for (i = [0 : n]) i * (peg_cap_len - pc_top) / n];
+    lf = post_h - post_tip_len;
+    zs = [for (i = [0 : n]) i * lf / n];
+    rt = post_top_d / 2;
     difference() {
         translate([0, 0, pc_z]) {
             cylinder(d = peg_cap_d, h = peg_cap_len - 1.5);
             translate([0, 0, peg_cap_len - 1.5]) cylinder(d1 = peg_cap_d, d2 = peg_cap_d - 3, h = 1.5);
         }
-        // the bore: the post's profile, from pc_z0 up, plus clearance
-        translate([0, 0, pc_z]) rotate_extrude($fn = 64)
-            polygon(concat([[0, -eps]], [for (z = zs) [post_r(z + pc_z0) + pc_cl, z]],
-                           [[post_top_d / 2 + pc_cl, peg_cap_len - pc_top + 1], [0, peg_cap_len - pc_top + 1]]));
+        // the bore: the post's profile plus clearance, and the grip band on its tip
+        rotate_extrude($fn = 96)
+            polygon(concat([[0, -eps], [post_r(0) + pc_cl, -eps]], [for (z = zs) [post_r(z) + pc_cl, z]],
+                           [[rt + pc_cl, pc_g0 - 0.5], [rt + peg_cap_grip / 2, pc_g0],
+                            [rt + peg_cap_grip / 2, pc_g1], [rt + pc_cl, pc_g1 + 0.5],
+                            [rt + pc_cl, post_h + 1], [0, post_h + 1]]));
         // eased foot
-        translate([0, 0, pc_z - eps]) cylinder(d1 = 2 * (post_r(pc_z0) + pc_cl) + 2, d2 = 2 * (post_r(pc_z0) + pc_cl), h = 1);
+        translate([0, 0, -eps]) cylinder(d1 = 2 * (post_r(0) + pc_cl) + 2, d2 = 2 * (post_r(0) + pc_cl), h = 1);
         // the pegs' sockets, pointed up as printed
         for (i = [0 : pegs - 1])
             rotate(pegs > 1 ? -peg_spread / 2 + i * peg_spread / (pegs - 1) : 0)

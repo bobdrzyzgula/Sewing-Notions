@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.4 (partly tested: see the README)
+Version 2.5 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -133,7 +133,9 @@ along its underside (`tube_flat`), so it sits on the bed; that's well
 inside the round, so the inner tube still turns. The outer tube's bore is
 a teardrop pointed up, its point cut off, so its ceiling needs no support;
 the inner tube rides on the round part. The inner tube's arm lies flush
-with its flat, so the ring lies flat on the bed and comes out round. That
+with its flat, so the ring lies flat on the bed and comes out round, and
+a web fills between the arm and the flat, so the arm's whole side, gusset
+and all, lies on the bed with it. That
 puts the ring 6 mm off the inner tube's axis, across the arm, so the mast
 stands 6 mm off the post's line the other way, which brings the ring over
 the post.
@@ -247,8 +249,12 @@ cross-wound spools and cones. A stack-wound spool, or a bobbin, should
 turn as it unwinds instead, as it does on a machine's spool pin: pulled
 off the end, its thread twists, and can catch on the spool's notch.
 
-The peg cap holds them. It drops over the post's upper part in place of a
-spool and rests on the post's flare. Steel pegs stand out from it, 3/16"
+The peg cap holds them. It drops over the whole post in place of a spool
+and stands on the base, which carries its weight. Its bore follows the
+post with clearance, except for a band 20 mm long at the root of the
+post's straight tip, which grips the tip snugly so the cap doesn't turn
+(`peg_cap_grip`: less clearance grips harder). The tip is straight, so the
+grip doesn't change where the cap comes to rest. Steel pegs stand out from it, 3/16"
 (4.76 mm) like most machines' spool pins, tilted 10° up so spools stay
 on. Each takes a spool, or a few bobbins (whose holes are a little over
 6 mm), each free to turn. With several pegs you can feed several threads
@@ -256,7 +262,7 @@ at once, as for a multi-thread foot. The pegs spread over half a circle;
 turn the cap so none points at the mast. The thread goes up from each
 spool to the lower eye.
 
-The pegs are cut from 3/16" steel rod and pressed into teardrop sockets;
+The pegs are cut from 3/16" steel or brass rod and pressed into teardrop sockets;
 printed pegs that thin would be weak, and the steel is smooth. Round and
 smooth their cut ends.
 
@@ -318,7 +324,7 @@ rocking.
      the post. Thread in their knobs, and press the rod cap onto the top.
 8. **Lower eye.** Set its collar at its height, the eye over the post,
    and thread in its knob, just snug.
-9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel rod, at
+9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel or brass rod, at
    85 mm each (the console report gives the length for your settings).
    Round and smooth their ends. Press each into a socket, tapping it home.
 10. **Height.** Set the ring's height and tighten the knob.
@@ -496,7 +502,8 @@ Rendering prints a short report:
 | `peg_d` | 4.76 | Peg diameter: 3/16" steel rod |
 | `peg_fit` | -0.05 | Diametral fit of a rod in its socket (less than 0 presses it in) |
 | `peg_socket`, `peg_len` | 10, 75 | How deep the rods go in, and how far they stand out |
-| `peg_cap_d`, `peg_cap_len` | 30, 75 | The cap's diameter, and how far down the post it reaches |
+| `peg_cap_d` | 30 | The cap's diameter; it covers the whole post and stands on the base |
+| `peg_cap_grip_len`, `peg_cap_grip` | 20, 0.2 | The band that grips the post's tip, near its root: its length, and its diametral clearance there (less grips harder; below 0 is a press fit) |
 
 ### Hardware
 
@@ -545,6 +552,13 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.5**: the peg cap covers the whole post and stands on the base,
+  which carries it, instead of hanging on the post's flare; a band at the
+  root of the post's straight tip grips it so it won't turn
+  (`peg_cap_grip_len`, `peg_cap_grip`; `peg_cap_len` is gone). The inner
+  tube's arm is filled in to the tube's flat, so its whole side lies on
+  the bed.
 
 - **2.4**: the outer tube's nut slot is 0.4 mm wider and thicker
   (`tube_nut_slack`), with a lead-in at its mouth, and the boss grows to

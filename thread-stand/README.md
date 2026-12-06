@@ -7,9 +7,12 @@
 > version 1.3. A base dropped about 30" onto concrete, still warm from the
 > printer, lost a piece of the mast boss's outer wall over the nut's slot;
 > version 1.5 doubled that wall. The telescoping mast and the lower eye's
-> collar (2.0), the eye styles (2.1) and the peg cap have been checked in
-> OpenSCAD but not yet printed. Expect the thread, tube and rod clearances
-> to need tuning for your printer.
+> collar (2.0), the lower eye and a 20 mm closed ring, and the peg cap
+> with brass pegs, have since been printed and assembled, and work; the
+> outer tube's nut slot printed tight (more room in 2.4). The peg cap now
+> stands on the base (2.5), which hasn't been printed yet, nor have the
+> grommet, eyelet, guide and slip eye styles. Expect the thread, tube and
+> rod clearances to need tuning for your printer.
 
 A weighted stand for anything from an ordinary spool to a 16 oz cone, with
 a guide that leads the thread up and off the top. Thread pulled off the top
@@ -70,7 +73,7 @@ a 5 mm tip, and wedges wherever its core fits.
   default settings are in [`stl/`](stl/); the rod's base, guide, lower eye
   and cap are the files named `thread_stand_rod_…`.
 - Three M5 × 20 hex bolts and three M5 hex nuts.
-- For the peg cap: 3/16" steel rod, about 85 mm for each peg.
+- For the peg cap: 3/16" steel or brass rod, about 85 mm for each peg.
 - For eyes of bought parts, if you choose them: #00 brass grommets with
   their washers and a #00 setting tool; ceramic eyelets; or ceramic
   slip-in guides, each with an M4 screw and nut.
