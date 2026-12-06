@@ -255,6 +255,11 @@ nut_af = 8.3; // [5 : 0.1 : 13]
 boss_wall = 6; // [3 : 0.5 : 12]
 // Nut thickness, plus clearance
 nut_t = 4.4; // [2 : 0.1 : 8]
+// Extra room in the outer tube's nut slot, on its width and thickness.
+// That slot prints lying on its side, so its roof is a bridge, and a
+// sagging bridge eats the thickness clearance; the base's and the lower
+// eye's slots stand upright and don't need it.
+tube_nut_slack = 0.4; // [0 : 0.1 : 1.5]
 // Bolt head across the flats (M5 hex = 8), plus clearance
 head_af = 8.2; // [5 : 0.1 : 13]
 // Bolt head height
@@ -293,8 +298,8 @@ boss_r  = mh + (printed ? socket_clear : rod_clear_base) / 2 + nut_gap + nut_t +
 // the inner tube's lock, at the outer tube's top: a boss on its +X side
 il_z    = 12;                                               // the bolt, below the outer tube's top
 il_len  = 2 * il_z;                                         // the boss's length
-il_x    = bore_r + nut_gap + nut_t + 3;                     // the boss's outer face, from the axis
-il_w    = nut_af + 5;                                       // its width
+il_x    = bore_r + nut_gap + nut_t + tube_nut_slack + 3;      // the boss's outer face, from the axis
+il_w    = nut_af + tube_nut_slack + 5;                        // its width
 // the inner tube stops with its arm's gusset clear of the outer tube's top
 g_clear = arm_h + gusset + 2;
 bore_len = inner_len - g_clear;                             // the outer tube's bore, from its top
@@ -721,7 +726,14 @@ module tube_outer() {
         // the lock: bolt along +X, its nut's slot open at the top
         translate([0, 0, tube_len - il_z]) {
             rotate([0, 90, 0]) cylinder(d = bolt_d, h = il_x + 1, $fn = 32);
-            translate([bore_r + nut_gap, -nut_af / 2, -nut_af / 2 / cos(30)]) cube([nut_t, nut_af, il_z + nut_af / 2 / cos(30) + eps]);
+            let (af = nut_af + tube_nut_slack, nt = nut_t + tube_nut_slack, pt = af / 2 / cos(30)) {
+                translate([bore_r + nut_gap, -af / 2, -pt]) cube([nt, af, il_z + pt + eps]);
+                // a lead-in at the slot's mouth
+                translate([bore_r + nut_gap + nt / 2, 0, il_z - 1]) hull() {
+                    cube([nt, af, eps], center = true);
+                    translate([0, 0, 1 + eps]) cube([nt + 1.6, af + 1.6, eps], center = true);
+                }
+            }
         }
     }
 }

@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.3 (partly tested: see the README)
+Version 2.4 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -270,7 +270,7 @@ tumble.
 | Base | Upside down, as exported | No supports. 5 or 6 walls, and 25 to 40% gyroid or cubic infill, for strength in a fall. A base dropped onto concrete, warm from the printer, broke at the mast boss's outer corner, over the nut's slot, which runs the full height; version 1.5 doubled the wall there (`boss_wall`, 6 mm). The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
 | Post | Upright, thread down, as exported | No supports. A 45° collar under the foot carries most of its overhang beyond the thread; the base has a shallow groove under the rest, so a little droop there doesn't hold the post up. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
-| Outer tube | Lying down, its lock's boss up, as exported | No supports. 300 mm long: lay it across the bed's diagonal. 4 walls. |
+| Outer tube | Lying down, its lock's boss up, as exported | No supports. 300 mm long: lay it across the bed's diagonal. 4 walls. Its nut slot lies on its side, with a bridged roof, so it gets extra room (`tube_nut_slack`); if a nut still won't go in, raise that rather than filing the nut. |
 | Inner tube | Lying down, the ring flat on the bed, as exported | No supports. About 250 by 96 mm: lay it straight. 4 walls. |
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
 | Lower eye | Upside down, its arm on the bed, as exported | No supports. The eye and the collar's bore come out round. |
@@ -504,6 +504,7 @@ Rendering prints a short report:
 |---|---|---|
 | `bolt_d` | 5.4 | Bolt clearance hole |
 | `nut_af`, `nut_t` | 8.3, 4.4 | Nut slot: across the flats, and thickness, with clearance |
+| `tube_nut_slack` | 0.4 | Extra width and thickness for the outer tube's nut slot only, which prints on its side under a bridge |
 | `boss_wall` | 6 | Plastic between the base's nut and the outside of the mast's boss |
 | `head_af`, `head_t` | 8.2, 3.5 | Bolt head pocket in the knob |
 | `knob_d`, `knob_h` | 26, 10 | The knob |
@@ -544,6 +545,12 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.4**: the outer tube's nut slot is 0.4 mm wider and thicker
+  (`tube_nut_slack`), with a lead-in at its mouth, and the boss grows to
+  match. That slot prints lying on its side, under a bridged roof, and
+  printed too tight for an M5 nut that fit the base's and the lower eye's
+  upright slots.
 
 - **2.3**: the knob's face is flat on the bed. A chamfer meant for its
   bottom edge had cut a shallow cone out of the whole face, so only the
