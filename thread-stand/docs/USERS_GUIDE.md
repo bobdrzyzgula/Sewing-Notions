@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.5 (partly tested: see the README)
+Version 2.6 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -552,6 +552,13 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.6**: the post socket's mouth in the base no longer has a flat step.
+  The base prints top-down, and the floor of the relief groove round the
+  socket was a flat overhang 1.3 mm wide, which pulled the socket's first
+  wall loops in across the hole. The countersink now starts at the
+  groove's full width, so the hole narrows at 45° all the way to the
+  thread. It removes about 1.3 mm of the socket's 12 mm of thread.
 
 - **2.5**: the peg cap covers the whole post and stands on the base,
   which carries it, instead of hanging on the post's flare; a band at the

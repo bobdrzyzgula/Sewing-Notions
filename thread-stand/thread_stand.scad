@@ -326,9 +326,9 @@ cap_dep = 0.3 * cap_pitch;                                  // thread depth (45�
 pt_dep  = 0.3 * post_thread_pitch;
 // The post's foot overhangs its thread as it prints. A 45째 collar under the
 // foot, from the thread out to pc_r, carries part of that, and sits in a
-// 45째 countersink at the socket's mouth (pc_r + 0.3 across its top); a
-// groove round the countersink, to pr_r, takes any droop from the rest,
-// and the foot seats outside it.
+// 45째 countersink at the socket's mouth; a groove round it, to pr_r,
+// takes any droop from the rest, and the foot seats outside it. The
+// countersink starts at the groove's full width, below it.
 pc_r    = post_thread_d / 2 + 1.2;
 pr_r    = min(post_bot_d / 2 - 0.8, pc_r + 1.2);
 col_r   = post_thread_d / 2 + 4;                            // column round the post socket
@@ -497,11 +497,17 @@ module base() {
                 thread_angle = 90, thread_depth = pt_dep, starts = 1, internal = true, bevel1 = false, bevel2 = false,
                 left_handed = post_hand == "left",
                 $slop = thread_slop, anchor = BOTTOM);
-        // its mouth: a 45째 countersink for the post's collar, and the relief groove
-        translate([0, 0, base_h - (pc_r + 0.3 - (post_thread_d / 2 - pt_dep))])
-            cylinder(r1 = post_thread_d / 2 - pt_dep, r2 = pc_r + 0.3 + eps, h = pc_r + 0.3 - (post_thread_d / 2 - pt_dep) + eps);
-        if (post_seat_relief > 0)
-            translate([0, 0, base_h - post_seat_relief]) cylinder(r = pr_r, h = post_seat_relief + eps);
+        // its mouth: the relief groove, and below it a 45째 countersink for the
+        // post's collar. The countersink starts at the groove's full width, so
+        // the groove has no flat floor: the base prints top-down, and a flat
+        // floor there was an overhang that pulled the socket's walls in.
+        let (rm = post_thread_d / 2 - pt_dep,
+             ct = post_seat_relief > 0 ? pr_r : pc_r + 0.3,
+             zt = base_h - post_seat_relief) {
+            translate([0, 0, zt - (ct - rm)]) cylinder(r1 = rm, r2 = ct + eps, h = ct - rm + eps);
+            if (post_seat_relief > 0)
+                translate([0, 0, zt - eps]) cylinder(r = pr_r, h = post_seat_relief + 2 * eps);
+        }
         // the mast's socket, with an eased mouth
         translate([mast_x, mast_y, base_h - mast_socket]) {
             sd = 2 * mh + (printed ? socket_clear : rod_clear_base);
