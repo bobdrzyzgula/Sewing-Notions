@@ -164,6 +164,10 @@ arm_h = 10; // [6 : 0.5 : 20]
 eye_d = 10; // [4 : 0.5 : 20]
 // Width of the ring round it
 ring_w = 4; // [2.5 : 0.25 : 8]
+// How far the ring's center reaches past the post's axis, away from the
+// mast, so the thread comes off the spool at a steeper angle (-1: the
+// ring's outer edge over the base's edge; 0: the ring over the post)
+ring_reach = -1; // [-1 : 1 : 150]
 // Gusset under the arm, where it meets the mast
 gusset = 15; // [0 : 1 : 30]
 // The ring (upper eye): printed closed; printed with a slanted slot the thread slips in by (from above); a #00 brass grommet; a round ceramic eyelet; or a screw-on ceramic slip-in guide
@@ -320,6 +324,8 @@ lc_r    = mh + low_col_clear / 2;
 lc_x    = lc_r + nut_gap + nut_t + 3;
 lc_z    = base_h + low_eye_h + low_tab_t / 2 - low_col_h;   // its foot, above the table
 R       = base_d / 2;
+ring_x  = ring_reach < 0 ? max(0, R - ring_or) : ring_reach;   // the ring's center, past the post's axis
+arm_L   = mast_x + ring_x;                                  // mast axis to the ring's center
 r_in    = R - base_wall;
 cap_r   = cap_d / 2;
 cap_dep = 0.3 * cap_pitch;                                  // thread depth (45° flanks)
@@ -401,6 +407,7 @@ echo(str("Base: ", base_d, " mm across (", round((R + mast_x + lock_out) * 10) /
          base_h, " mm tall; spools up to ", max_spool_d, " mm across stand clear of the mast"));
 echo(str("Ballast: about ", round(v_ball), " cm^3, about ", round(v_ball * 1.6 / 10) / 100, " kg of dry sand, ",
          round(v_ball * 4.6 / 10) / 100, " kg of steel shot or BBs"));
+echo(str("Ring arm: the ring's center ", round(ring_x * 10) / 10, " mm past the post's axis; arm ", round(arm_L * 10) / 10, " mm from the mast's axis"));
 echo(str("Post: ", post_h, " mm, ", post_bot_d, " mm at the foot to ", post_top_d, " mm; cores ",
          post_top_d, "-", post_bot_d, " mm"));
 if (printed)
@@ -428,6 +435,7 @@ if (flare_slope((post_bot_d - post_top_d) / 2, post_h - post_tip_len, post_flare
 if (R + mast_x + lock_out > 250) echo("WARNING: the base may not fit a 256 mm bed");
 if (printed && (tube_len + tube_od) / sqrt(2) > 250) echo("WARNING: the outer tube may not fit across a 256 mm bed's diagonal");
 if (printed && inner_len > 250) echo("WARNING: the inner tube, with its arm, may not fit a 256 mm bed");
+if (arm_L + ring_or + (printed ? in_r : cb) > 250) echo("WARNING: the ring's arm may be too long for a 256 mm bed: lower ring_reach");
 echo("====================");
 
 // ------------------------------------------------------------------ base
@@ -758,7 +766,7 @@ module tube_inner() {
     difference() {
         union() {
             rotate(90) linear_extrude(inner_len) tube2d(in_r);
-            arm_ring(mast_x, -in_r, inner_len, -in_r + tube_flat, up = 1);
+            arm_ring(arm_L, -in_r, inner_len, -in_r + tube_flat, up = 1);
             // fill between the arm and the tube's flat, so the arm's whole
             // side, gusset and all, lies on the bed
             let (y0 = -in_r + tube_flat, zb = inner_len - arm_h - gusset - 1)
@@ -853,7 +861,7 @@ module guide() {
     difference() {
         union() {
             translate([-cb, cy0, 0]) cube([2 * cb, cy1 - cy0, collar_h]);
-            arm_ring(mast_x, -cb, collar_h, cy1 - arm_t);
+            arm_ring(arm_L, -cb, collar_h, cy1 - arm_t);
         }
         translate([0, 0, -eps]) linear_extrude(collar_h + 2 * eps)
             hull() { circle(d = rod_d + rod_clear_collar); translate([0, -(rod_d + rod_clear_collar) / 2 * sqrt(2)]) square(0.01, center = true); }
@@ -1000,7 +1008,7 @@ module layout() {
     if (printed) {
         // in front of the base, lying along X
         translate([-R - 20, -R - 100, 0]) rotate(-90) tube_outer_print();
-        translate([-R - 20, -R - 150, 0]) rotate(-90) tube_inner_print();
+        translate([-R - 20, -R - 140 - arm_L - ring_or, 0]) rotate(-90) tube_inner_print();
     } else {
         translate([-R - 20, 0, 0]) guide_print();
         translate([xk, 2 * (knob_d + 6), 0]) rod_cap();

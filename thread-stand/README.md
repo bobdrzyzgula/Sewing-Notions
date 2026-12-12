@@ -31,7 +31,8 @@ a 5 mm tip, and wedges wherever its core fits.
   a threaded cap underneath with about 250 cm³ of ballast: about 0.4 kg of
   dry sand, or 1.2 kg of steel shot or BBs.
 - **A ring the thread runs through.** It's a closed ring, standing upright
-  at the end of an arm, over the post. The ring is rounded where
+  at the end of an arm that reaches out past the post, by default to the
+  base's edge (`ring_reach`). The ring is rounded where
   the thread runs over it, and printed lying flat, so it comes out round.
 - **A lower eye.** A second, narrower, horizontal eye between the spool and
   the ring keeps the thread from twisting as it comes off. It's on a collar

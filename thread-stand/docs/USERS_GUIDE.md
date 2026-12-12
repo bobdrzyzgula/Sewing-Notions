@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.6 (partly tested: see the README)
+Version 2.7 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -29,7 +29,8 @@ from an ordinary stack-wound spool to a 16 oz cone.
   **cap** underneath.
 - The **post** screws into the base. A spool drops onto it and wedges.
 - The **mast** stands in a socket at the base's edge and carries an arm
-  with the **ring** at its end, over the post. There are two kinds, chosen
+  with the **ring** at its end, reaching out past the post. There are two
+  kinds, chosen
   with `mast`:
   - **printed** (the default): an **outer tube** standing in the base, and
     an **inner tube** that slides and turns inside it, with the arm and
@@ -161,7 +162,10 @@ table, above the lower eye's collar (without the lower eye, from 65 mm).
 ### The ring
 
 The ring is a closed circle, 10 mm across inside, standing upright at the
-end of the arm, over the post. Its axis runs across the arm. The thread
+end of the arm. The arm reaches out past the post, away from the mast: by
+default, the ring's outer edge is over the base's edge. `ring_reach` sets
+how far the ring's center is past the post's axis (0 puts it right over
+the post). Its axis runs across the arm. The thread
 comes up from the spool, turns through the ring, and leaves across the arm
 toward the machine. Pulled from below and from the side, it rides at the
 bottom of the ring, which keeps it centered.
@@ -317,7 +321,7 @@ rocking.
      foot, arm up. Push the outer tube into the base's socket, its lock's
      boss facing away from the post, and tighten the base's knob. Slide
      the inner tube into the outer one, thread in the outer tube's knob,
-     and turn the inner tube so the ring is over the post.
+     and turn the inner tube so its arm points straight out over the post.
    - **Rod:** cut the rod to length. File the cut end smooth, and round its
      edge. Push it into the base's socket and tighten the base's knob.
      Slide the lower eye's collar on, arm up, then the guide, ring over
@@ -377,7 +381,7 @@ Rendering prints a short report:
 | `part` | assembly | *assembly* and *cutaway* are previews; *all* lays out every part for the mast chosen; the rest are single parts for printing. |
 | `show_ring_z` | 400 | In the assembly views, the ring's height above the table (kept within its range) |
 | `show_spool` | true | Show a ghost spool in the assembly views |
-| `show_ring_a`, `show_low_a` | 0, 0 | The ring's and the lower eye's angles in the assembly views (0: over the post) |
+| `show_ring_a`, `show_low_a` | 0, 0 | The ring's and the lower eye's angles in the assembly views (0: the arm points out over the post) |
 | `show_pegs` | false | Show the peg cap, with spools and bobbins, instead of a spool on the post |
 
 ### Spools
@@ -461,6 +465,7 @@ Rendering prints a short report:
 | `arm_t`, `arm_h` | 8, 10 | The arm's thickness across (also the ring's) and its depth |
 | `eye_d` | 10 | Inside diameter of the ring, at its narrowest |
 | `ring_w` | 4 | Width of the ring round it |
+| `ring_reach` | -1 | How far the ring's center is past the post's axis, away from the mast, in mm. -1 puts its outer edge over the base's edge; 0 puts it over the post. A long arm warns if it may not fit the bed |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
 | `ring_style` | closed | The ring's style: *closed*, *slip*, *grommet*, *eyelet* or *guide* |
 
@@ -536,8 +541,8 @@ Rendering prints a short report:
 - **A spool turns on the post.** Its core is a loose fit at every height,
   which can happen with a parallel-sided core near 20 mm. Wrap a turn of
   masking tape round the post where the spool sits.
-- **The thread snatches.** Raise the ring, and check that the ring and the
-  lower eye are over the post.
+- **The thread snatches.** Raise the ring, and check that the arm points
+  straight out over the post and the lower eye is over the post.
 - **The lower eye is in the way of a cone.** Swing it aside to change the
   cone. If a tall cone won't clear it, raise `low_eye_h`.
 - **A grommet or eyelet is loose.** Set the grommet a little harder, or
@@ -552,6 +557,11 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.7**: the ring's arm reaches past the post, by default until the
+  ring's outer edge is over the base's edge (`ring_reach`; 0 gives the
+  old ring over the post). Both the inner tube's arm and the rod guide's
+  follow it.
 
 - **2.6**: the post socket's mouth in the base no longer has a flat step.
   The base prints top-down, and the floor of the relief groove round the
