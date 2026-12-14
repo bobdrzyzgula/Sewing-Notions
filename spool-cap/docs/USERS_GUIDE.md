@@ -1,6 +1,6 @@
 # Spool Cap — User's Guide
 
-Version 1.2
+Version 1.3
 
 The Spool Cap was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -32,8 +32,9 @@ This one has two parts in one print:
   and both its edges are chamfered so they don't catch the thread.
 - **The collar**, a sleeve on the flange's outer face, filleted into it.
   It lengthens the bore, so the cap sits square on the pin and grips it
-  over more length, and gives your fingers something to hold. By default
-  it's split into sprung fingers that grip the pin.
+  over more length. By default it's split into sprung fingers that grip
+  the pin, and a **cowl**, a plain ring standing up from the flange,
+  surrounds it, so you hold the cowl rather than the fingers.
 
 The bore runs right through both, with a lead-in at each end. So the cap
 slides along the pin to wherever the spool ends, whatever the spool's
@@ -59,6 +60,14 @@ The cap holds its place on the pin by friction alone. `grip` chooses how:
   and `root_w` (1.5 mm) thicker than the collar, which tapers into the
   collar at 45°; and each slot ends in a rounded bottom, not a sharp
   corner for a crack to start from. The fingers flex above the band.
+
+  What breaks them in practice, though, isn't pushing the cap on: it's
+  pinching the fingers to pull the cap off, which bends them across their
+  layer lines. So a cowl surrounds them (`cowl`): a ring 2 mm thick
+  (`cowl_wall`) standing up from the flange as high as the fingers, with
+  1.5 mm of clearance round them. It joins the root band, so the fingers
+  are free above it. Pull the cap off by the cowl, which, being a whole
+  ring, doesn't mind being squeezed.
 - **ribs**. The bore is 0.4 mm larger than the pin, with
   small rounded ribs along it (four by default), which reach `grip_fit`
   inside the pin's surface. The ribs press on the pin and give a little;
@@ -113,7 +122,8 @@ hard to push on. Steps of 0.05 mm make a difference.
 Load the spool or bobbins on the pin, then slide the cap on, flange
 first, until the flange meets the end of the spool. Leave the spool free
 to turn: the cap only needs to stop it from walking off, not press on it.
-To change the spool, pull the cap off by its collar.
+To change the spool, pull the cap off by its cowl (or, on a ribbed cap,
+its collar). Don't pinch a slotted collar's fingers.
 
 On the Thread Stand's peg cap, pegs cut 70 mm long (60 mm out of the
 cap) hold any stack-wound spool and the default cap with room to spare.
@@ -136,6 +146,9 @@ All dimensions are in millimeters.
 | `slot_w` | 1 | The width of each slot |
 | `root_h` | 3 | Slotted collar: the height of the thicker band round its root, where the slots stop |
 | `root_w` | 1.5 | Slotted collar: how much thicker that band is than the collar |
+| `cowl` | true | Slotted collar: a ring round it, to hold instead of the fingers |
+| `cowl_wall` | 2 | The cowl's wall |
+| `cowl_gap` | 1 | The cowl's least clearance round the fingers (it stands against the root band, so `root_w` sets the clearance when it's larger) |
 
 ## 7. Troubleshooting
 
@@ -143,8 +156,8 @@ All dimensions are in millimeters.
   `grip_fit` by 0.05 to 0.1 mm.
 - **It's hard to push on, or splits.** Lower `grip_fit`. With ribs, also
   check the bore's lead-in isn't closed up by a blob or string.
-- **A finger breaks.** Print the collar solid, thicken `collar_wall`, or
-  raise `root_h` or `root_w`.
+- **A finger breaks.** Hold the cap by its cowl, not the fingers. Print
+  the collar solid, thicken `collar_wall`, or raise `root_h` or `root_w`.
 - **It won't sit square on the pin.** Lengthen the collar, if the pin
   allows.
 - **The thread catches between the cap and the spool.** Make the flange
@@ -152,6 +165,10 @@ All dimensions are in millimeters.
 
 ## 8. Version history
 
+- **1.3**: a cowl round the slotted collar (`cowl`, `cowl_wall`,
+  `cowl_gap`). The fingers broke when pinched to pull the cap off, across
+  their layer lines, not when the cap was pushed on; the cowl gives you
+  something else to hold.
 - **1.2**: the slotted collar has a thicker band round its root, which
   the slots stop at (`root_h`, `root_w`), and the slots have rounded
   ends, because a 3 mm finger still snapped off at its root when bent.

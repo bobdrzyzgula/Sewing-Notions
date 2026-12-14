@@ -57,6 +57,15 @@ slot_w = 1; // [0.6 : 0.1 : 2]
 // collar at 45° above that)
 root_h = 3; // [0 : 0.5 : 8]
 root_w = 1.5; // [0 : 0.5 : 4]
+// Slotted collar: a cowl, a plain ring round it, standing up from the
+// flange to the collar's tip, so you hold the cowl, not the fingers,
+// when you pull the cap off (squeezing the fingers breaks them)
+cowl = true;
+// The cowl's wall
+cowl_wall = 2; // [1.2 : 0.2 : 4]
+// Its clearance round the fingers, at least (it stands against the root
+// band, so root_w sets the clearance when it's larger)
+cowl_gap = 1; // [0.5 : 0.25 : 3]
 
 /* [Hidden] */
 part = "cap";
@@ -73,15 +82,22 @@ ch      = 0.5;                                 // edge chamfers
 lead    = 0.5;                                 // lead-in at each end of the bore
 rh      = grip == "slots" ? root_h : 0;          // the root band, if any
 rw      = grip == "slots" ? root_w : 0;
+has_cowl = grip == "slots" && cowl && collar_len > 0;
+cw_in   = collar_d / 2 + max(rw, cowl_gap);        // the cowl, inside and out
+cw_out  = cw_in + cowl_wall;
+cw_fil  = 1;
+slot_r  = has_cowl ? cw_in - eps : collar_d;          // how far out the slots cut
 fil     = collar_len > 0 ? min(1.5, collar_len / 2, (flange_d - collar_d) / 4) : 0;
 
-assert(flange_d >= collar_d + 2 * rw + 4, str("flange_d must be at least ", collar_d + 2 * rw + 4, " mm, 4 more than the collar"));
+od_hub  = has_cowl ? 2 * cw_out : collar_d + 2 * rw;
+assert(flange_d >= od_hub + 4, str("flange_d must be at least ", od_hub + 4, " mm, 4 more than the ", has_cowl ? "cowl" : "collar"));
 assert(grip != "slots" || collar_len >= rh + 5, str("slots need a collar of at least ", rh + 5, " mm (root_h + 5): use ribs for a short collar"));
 if (grip == "slots" && collar_wall < 2.5)
     echo("WARNING: slotted fingers this thin break easily: a collar_wall of 3 is tested");
 assert(grip == "plain" || grip_fit > 0, "for ribs or slots, grip_fit must be above 0");
 
-echo(str("Spool cap: ", flange_d, " mm flange, ", collar_d, " mm collar; it takes ",
+echo(str("Spool cap: ", flange_d, " mm flange, ", collar_d, " mm collar",
+         has_cowl ? str(", ", 2 * cw_out, " mm cowl") : "", "; it takes ",
          len_tot, " mm of a ", pin_d, " mm pin"));
 
 // the bore's cross-section
@@ -115,6 +131,11 @@ module spool_cap() {
                     rw > 0 ? concat(rh > fil ? [[collar_d / 2 + rw, flange_t + rh]] : [],
                                     [[collar_d / 2, flange_t + max(rh, fil) + rw]]) : [],
                     [[collar_d / 2, len_tot - ch], [collar_d / 2 - ch, len_tot], [0, len_tot]]));
+            // the cowl round a slotted collar, filleted into the flange
+            if (has_cowl)
+                rotate_extrude() polygon([
+                    [cw_in - eps, flange_t - eps], [cw_out + cw_fil, flange_t - eps], [cw_out, flange_t + cw_fil],
+                    [cw_out, len_tot - ch], [cw_out - ch, len_tot], [cw_in + ch, len_tot], [cw_in, len_tot - ch]]);
         }
         // the bore, right through
         translate([0, 0, -eps]) linear_extrude(len_tot + 2 * eps) bore2d();
@@ -128,8 +149,8 @@ module spool_cap() {
             for (i = [0 : grip_n - 1])
                 rotate(i * 360 / grip_n) hull() {
                     translate([0, 0, flange_t + max(rh, 1) + slot_w / 2]) rotate([0, 90, 0])
-                        cylinder(d = slot_w, h = collar_d, $fn = 16);
-                    translate([0, -slot_w / 2, len_tot]) cube([collar_d, slot_w, 1]);
+                        cylinder(d = slot_w, h = slot_r, $fn = 16);
+                    translate([0, -slot_w / 2, len_tot]) cube([slot_r, slot_w, 1]);
                 }
     }
     // the beads at the fingers' tips, which do the gripping

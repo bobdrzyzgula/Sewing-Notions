@@ -5,7 +5,7 @@ bobbins, from walking off the end. A flat flange presses on the end of the
 spool; a collar on its outer face carries the bore. The bore runs right
 through, so the cap slides along the pin to wherever the spool ends and
 grips there by friction: by default, the collar is split into fingers
-that spring onto the pin.
+that spring onto the pin, inside a cowl you hold instead of the fingers.
 
 ![The spool cap](images/render_cap.png)
 
@@ -20,7 +20,7 @@ collar holds more firmly and squarer.
 | File | Purpose |
 |---|---|
 | `spool_cap.scad` | The parametric model (OpenSCAD, no libraries) |
-| `stl/spool_cap.stl` | Ready to print, at the default settings: a 3/16" (4.76 mm) pin, a 28 mm flange 2 mm thick, a 10 mm slotted collar with a 3 mm wall |
+| `stl/spool_cap.stl` | Ready to print, at the default settings: a 3/16" (4.76 mm) pin, a 28 mm flange 2 mm thick, a 10 mm slotted collar with a 3 mm wall, and the cowl |
 | `docs/USERS_GUIDE.md` | How it grips, settings, printing and use |
 | `images/` | OpenSCAD renders |
 | `LICENSE` | MIT License |
@@ -32,7 +32,7 @@ collar holds more firmly and squarer.
    as it comes, for 3/16" pins.
 2. Print it flange down, as exported. No supports.
 3. Slide it onto the pin, flange first, until the flange meets the end of
-   the spool.
+   the spool. To take it off, pull it by the cowl, not the fingers.
 
 The cap's collar is split into four fingers, each with a bead inside its
 tip that springs onto the pin. If it's loose or too tight, change
@@ -42,12 +42,13 @@ plain bore) and the rest of the settings.
 
 ## Status
 
-Version 1.2. The default cap, with a slotted collar, has been printed
+Version 1.3. The default cap, with a slotted collar, has been printed
 and works well on 3/16" brass rod. A slotted collar with a 2 mm wall
 broke at once, so the default wall is now 3 mm. A 3 mm finger could
 still be snapped off at its root, so version 1.2 adds a thicker band
-round the collar's root, where the slots stop; that hasn't been printed
-yet. The ribbed bore printed too tight at the default `grip_fit`, and a
+round the collar's root, where the slots stop. The fingers actually
+broke when pinched to pull the cap off, so version 1.3 adds a cowl round
+them to hold instead. Versions 1.2 and 1.3 haven't been printed yet. The ribbed bore printed too tight at the default `grip_fit`, and a
 good setting for it hasn't been found yet.
 
 ## Credits and license
