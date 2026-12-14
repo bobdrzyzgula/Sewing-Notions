@@ -204,8 +204,9 @@ peg_d = 4.76; // [3 : 0.01 : 8]
 peg_fit = -0.05; // [-0.3 : 0.05 : 0.5]
 // How deep the rods go into the cap
 peg_socket = 10; // [6 : 0.5 : 16]
-// How far the rods stand out (cut them to this)
-peg_len = 75; // [30 : 1 : 150]
+// How far the rods stand out of the cap; cut them to this plus peg_socket
+// (60 + 10 = 70 mm holds any stack-wound spool and a Spool Cap)
+peg_len = 60; // [30 : 1 : 150]
 // The cap's outside diameter. It covers the whole post and stands on the base
 peg_cap_d = 30; // [20 : 1 : 50]
 // It grips the post's straight tip, near its root, so it won't turn:

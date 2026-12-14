@@ -42,11 +42,13 @@ plain bore) and the rest of the settings.
 
 ## Status
 
-Version 1.1. The default cap, with a slotted collar, has been printed
+Version 1.2. The default cap, with a slotted collar, has been printed
 and works well on 3/16" brass rod. A slotted collar with a 2 mm wall
-broke at once, so the default wall is now 3 mm. The ribbed bore printed
-too tight at the default `grip_fit`, and a good setting for it hasn't
-been found yet.
+broke at once, so the default wall is now 3 mm. A 3 mm finger could
+still be snapped off at its root, so version 1.2 adds a thicker band
+round the collar's root, where the slots stop; that hasn't been printed
+yet. The ribbed bore printed too tight at the default `grip_fit`, and a
+good setting for it hasn't been found yet.
 
 ## Credits and license
 

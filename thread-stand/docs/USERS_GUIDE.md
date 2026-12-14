@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.7 (partly tested: see the README)
+Version 2.8 (partly tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -334,9 +334,11 @@ rocking.
 8. **Lower eye.** Set its collar at its height, the eye over the post,
    and thread in its knob, just snug.
 9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel or brass rod, at
-   85 mm each (the console report gives the length for your settings).
+   70 mm each, so 60 mm stands out of the cap (the console report gives
+   the length for your settings). That holds any stack-wound spool and a
+   [Spool Cap](../../spool-cap/) with room to spare.
    Round and smooth their ends. Press each into a socket, tapping it home.
-   Print a [Spool Cap](../../spool-cap/) for each peg.
+   Print a Spool Cap for each peg.
 10. **Height.** Set the ring's height and tighten the knob.
 
 ## 5. Using it
@@ -512,7 +514,7 @@ Rendering prints a short report:
 | `peg_tilt` | 10 | Their tilt up from level |
 | `peg_d` | 4.76 | Peg diameter: 3/16" steel rod |
 | `peg_fit` | -0.05 | Diametral fit of a rod in its socket (less than 0 presses it in) |
-| `peg_socket`, `peg_len` | 10, 75 | How deep the rods go in, and how far they stand out |
+| `peg_socket`, `peg_len` | 10, 60 | How deep the rods go in, and how far they stand out |
 | `peg_cap_d` | 30 | The cap's diameter; it covers the whole post and stands on the base |
 | `peg_cap_grip_len`, `peg_cap_grip` | 20, 0.2 | The band that grips the post's tip, near its root: its length, and its diametral clearance there (less grips harder; below 0 is a press fit) |
 
@@ -563,6 +565,10 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **2.8**: the pegs stand 60 mm out of the cap (`peg_len`), so they're
+  cut 70 mm long. Pegs that length, in brass, hold every stack-wound spool
+  tried and a Spool Cap with room to spare.
 
 - **2.7**: the ring's arm reaches past the post, by default until the
   ring's outer edge is over the base's edge (`ring_reach`; 0 gives the

@@ -75,7 +75,7 @@ a 5 mm tip, and wedges wherever its core fits.
   default settings are in [`stl/`](stl/); the rod's base, guide, lower eye
   and cap are the files named `thread_stand_rod_…`.
 - Three M5 × 20 hex bolts and three M5 hex nuts.
-- For the peg cap: 3/16" steel or brass rod, about 85 mm for each peg.
+- For the peg cap: 3/16" steel or brass rod, 70 mm for each peg.
 - For eyes of bought parts, if you choose them: #00 brass grommets with
   their washers and a #00 setting tool; ceramic eyelets; or ceramic
   slip-in guides, each with an M4 screw and nut.

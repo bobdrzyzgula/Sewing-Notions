@@ -1,6 +1,6 @@
 # Spool Cap — User's Guide
 
-Version 1.1
+Version 1.2
 
 The Spool Cap was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -50,10 +50,15 @@ The cap holds its place on the pin by friction alone. `grip` chooses how:
   `grip_fit` inside the pin's surface. The fingers spring outward over
   the pin, so the cap slides on and off easily and holds firmly. The
   fingers need length to flex and wall to be strong: a collar of at least
-  8 mm (the model stops with a message if it's shorter) and a wall of
-  about 3 mm. The default, a 10 mm collar with a 3 mm wall, works well
-  on 3/16" brass rod; with a 2 mm wall the fingers broke at once, and the
+  `root_h` + 5 mm (the model stops with a message if it's shorter) and a
+  wall of about 3 mm. With a 2 mm wall the fingers broke at once, and the
   model warns below 2.5 mm.
+
+  A finger bends most at its root, so that's where it breaks. The slots
+  stop at a thicker band round the collar's root, `root_h` (3 mm) high
+  and `root_w` (1.5 mm) thicker than the collar, which tapers into the
+  collar at 45°; and each slot ends in a rounded bottom, not a sharp
+  corner for a crack to start from. The fingers flex above the band.
 - **ribs**. The bore is 0.4 mm larger than the pin, with
   small rounded ribs along it (four by default), which reach `grip_fit`
   inside the pin's surface. The ribs press on the pin and give a little;
@@ -110,8 +115,8 @@ first, until the flange meets the end of the spool. Leave the spool free
 to turn: the cap only needs to stop it from walking off, not press on it.
 To change the spool, pull the cap off by its collar.
 
-On the Thread Stand's peg cap, with the default 85 mm pegs, the default
-cap leaves plenty of each peg for a stack-wound spool or a few bobbins.
+On the Thread Stand's peg cap, pegs cut 70 mm long (60 mm out of the
+cap) hold any stack-wound spool and the default cap with room to spare.
 
 ## 6. Settings reference
 
@@ -129,6 +134,8 @@ All dimensions are in millimeters.
 | `bore_clear` | 0.4 | Clearance of the bore round the pin, between the ribs, on the diameter (ribs and slots) |
 | `grip_n` | 4 | The number of ribs, or of slots |
 | `slot_w` | 1 | The width of each slot |
+| `root_h` | 3 | Slotted collar: the height of the thicker band round its root, where the slots stop |
+| `root_w` | 1.5 | Slotted collar: how much thicker that band is than the collar |
 
 ## 7. Troubleshooting
 
@@ -136,8 +143,8 @@ All dimensions are in millimeters.
   `grip_fit` by 0.05 to 0.1 mm.
 - **It's hard to push on, or splits.** Lower `grip_fit`. With ribs, also
   check the bore's lead-in isn't closed up by a blob or string.
-- **A finger breaks.** Thicken `collar_wall` to 3 mm or more, and print
-  the collar solid.
+- **A finger breaks.** Print the collar solid, thicken `collar_wall`, or
+  raise `root_h` or `root_w`.
 - **It won't sit square on the pin.** Lengthen the collar, if the pin
   allows.
 - **The thread catches between the cap and the spool.** Make the flange
@@ -145,6 +152,11 @@ All dimensions are in millimeters.
 
 ## 8. Version history
 
+- **1.2**: the slotted collar has a thicker band round its root, which
+  the slots stop at (`root_h`, `root_w`), and the slots have rounded
+  ends, because a 3 mm finger still snapped off at its root when bent.
+  The fingers are shorter and stiffer for it, so the cap may grip harder:
+  lower `grip_fit` if it does.
 - **1.1**: the default is now the slotted collar, which printed and
   works well on 3/16" brass rod: a 10 mm collar with a 3 mm wall, and a
   2 mm flange. Slotted fingers with a 2 mm wall broke, so the model warns

@@ -51,6 +51,12 @@ bore_clear = 0.4; // [0 : 0.05 : 1]
 grip_n = 4; // [3 : 1 : 8]
 // Width of each slot
 slot_w = 1; // [0.6 : 0.1 : 2]
+// Slotted collar: a thicker band round its root, which the slots stop at,
+// so the fingers don't snap off at the flange: its height above the
+// flange, and how much thicker it is than the collar (it tapers into the
+// collar at 45° above that)
+root_h = 3; // [0 : 0.5 : 8]
+root_w = 1.5; // [0 : 0.5 : 4]
 
 /* [Hidden] */
 part = "cap";
@@ -65,10 +71,12 @@ collar_d = pin_d + bore_clear + 2 * collar_wall;
 len_tot = flange_t + collar_len;               // the cap's length on the pin
 ch      = 0.5;                                 // edge chamfers
 lead    = 0.5;                                 // lead-in at each end of the bore
+rh      = grip == "slots" ? root_h : 0;          // the root band, if any
+rw      = grip == "slots" ? root_w : 0;
 fil     = collar_len > 0 ? min(1.5, collar_len / 2, (flange_d - collar_d) / 4) : 0;
 
-assert(flange_d >= collar_d + 4, str("flange_d must be at least ", collar_d + 4, " mm, 4 more than the collar"));
-assert(grip != "slots" || collar_len >= 8, "slots need a collar of at least 8 mm: use ribs for a short collar");
+assert(flange_d >= collar_d + 2 * rw + 4, str("flange_d must be at least ", collar_d + 2 * rw + 4, " mm, 4 more than the collar"));
+assert(grip != "slots" || collar_len >= rh + 5, str("slots need a collar of at least ", rh + 5, " mm (root_h + 5): use ribs for a short collar"));
 if (grip == "slots" && collar_wall < 2.5)
     echo("WARNING: slotted fingers this thin break easily: a collar_wall of 3 is tested");
 assert(grip == "plain" || grip_fit > 0, "for ribs or slots, grip_fit must be above 0");
@@ -98,22 +106,31 @@ module spool_cap() {
             rotate_extrude() polygon([
                 [0, 0], [flange_d / 2 - ch, 0], [flange_d / 2, ch],
                 [flange_d / 2, flange_t - ch], [flange_d / 2 - ch, flange_t], [0, flange_t]]);
-            // the collar, filleted into the flange, its end chamfered
+            // the collar, filleted into the flange, its end chamfered; a
+            // slotted collar has a thicker band round its root, tapering
+            // into the collar at 45°
             if (collar_len > 0)
-                rotate_extrude() polygon([
-                    [0, flange_t - eps], [collar_d / 2 + fil, flange_t - eps], [collar_d / 2, flange_t + fil],
-                    [collar_d / 2, len_tot - ch], [collar_d / 2 - ch, len_tot], [0, len_tot]]);
+                rotate_extrude() polygon(concat(
+                    [[0, flange_t - eps], [collar_d / 2 + rw + fil, flange_t - eps], [collar_d / 2 + rw, flange_t + fil]],
+                    rw > 0 ? concat(rh > fil ? [[collar_d / 2 + rw, flange_t + rh]] : [],
+                                    [[collar_d / 2, flange_t + max(rh, fil) + rw]]) : [],
+                    [[collar_d / 2, len_tot - ch], [collar_d / 2 - ch, len_tot], [0, len_tot]]));
         }
         // the bore, right through
         translate([0, 0, -eps]) linear_extrude(len_tot + 2 * eps) bore2d();
         // lead-ins at both ends
         translate([0, 0, -eps]) cylinder(r1 = r_bore + lead, r2 = r_bore - eps, h = lead + eps);
         translate([0, 0, len_tot - lead]) cylinder(r1 = r_bore - eps, r2 = r_bore + lead, h = lead + eps);
-        // slotted collar: the fingers, with a bead at their tips
+        // slotted collar: the fingers, with a bead at their tips. The
+        // slots stop at the root band, with rounded ends, so the fingers
+        // have no sharp corner at their roots to crack from
         if (grip == "slots")
             for (i = [0 : grip_n - 1])
-                rotate(i * 360 / grip_n)
-                    translate([0, -slot_w / 2, flange_t + 1]) cube([collar_d, slot_w, collar_len]);
+                rotate(i * 360 / grip_n) hull() {
+                    translate([0, 0, flange_t + max(rh, 1) + slot_w / 2]) rotate([0, 90, 0])
+                        cylinder(d = slot_w, h = collar_d, $fn = 16);
+                    translate([0, -slot_w / 2, len_tot]) cube([collar_d, slot_w, 1]);
+                }
     }
     // the beads at the fingers' tips, which do the gripping
     if (grip == "slots")
