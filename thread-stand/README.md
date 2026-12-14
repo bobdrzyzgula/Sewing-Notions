@@ -46,7 +46,8 @@ a 5 mm tip, and wedges wherever its core fits.
   turn as they unwind, not have the thread pulled off their ends. A cap
   over the post carries 3/16" steel pegs for them, like a machine's spool
   pin, tilted up so the spools stay on: one spool or a few bobbins on each,
-  for one thread or several at once.
+  for one thread or several at once. A [Spool Cap](../spool-cap/) slid on
+  each peg keeps its spool or bobbins from walking off the end.
 - **A mast that adjusts.**
   - **Printed:** two printed tubes, one sliding and turning inside the
     other, locked by a hand knob. Loosen it, and the ring can be raised

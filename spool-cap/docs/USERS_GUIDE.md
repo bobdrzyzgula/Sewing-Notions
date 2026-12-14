@@ -1,0 +1,147 @@
+# Spool Cap — User's Guide
+
+Version 1.0
+
+The Spool Cap was made at the request of Bob Drzyzgula. The design, the
+OpenSCAD model and this guide were written by Claude (Anthropic) at his
+direction.
+
+## Contents
+
+1. [What it is](#1-what-it-is)
+2. [How it grips](#2-how-it-grips)
+3. [Sizing it](#3-sizing-it)
+4. [Printing](#4-printing)
+5. [Using it](#5-using-it)
+6. [Settings reference](#6-settings-reference)
+7. [Troubleshooting](#7-troubleshooting)
+8. [Version history](#8-version-history)
+9. [Credits and license](#9-credits-and-license)
+
+## 1. What it is
+
+A spool that turns on a horizontal or tilted pin, as a stack-wound spool
+must when its thread comes off the side, tends to walk toward the end of
+the pin as it turns, and a stack of bobbins does the same. A spool cap
+stops it: a disc slid onto the pin against the end of the spool.
+
+This one has two parts in one print:
+
+- **The flange**, a flat disc that presses on the end of the spool. Its
+  spool face is the face that prints on the bed, so it's flat and smooth,
+  and both its edges are chamfered so they don't catch the thread.
+- **The collar**, a short sleeve on the flange's outer face, filleted into
+  it. It lengthens the bore, so the cap sits square on the pin and grips
+  it over more length, and gives your fingers something to hold.
+
+The bore runs right through both, with a lead-in at each end. So the cap
+slides along the pin to wherever the spool ends, whatever the spool's
+length, and grips there.
+
+![A section through the cap](../images/render_cutaway.png)
+
+## 2. How it grips
+
+The cap holds its place on the pin by friction alone. `grip` chooses how:
+
+- **ribs** (the default). The bore is 0.4 mm larger than the pin, with
+  small rounded ribs along it (four by default), which reach `grip_fit`
+  inside the pin's surface. The ribs press on the pin and give a little;
+  the rest of the bore stays clear. This grips evenly however short the
+  collar is, and is forgiving of a bore that prints a little small. It's
+  the right choice for a thin cap with a short collar.
+- **plain**. A round bore, `grip_fit` larger than the pin (or smaller, for
+  a press fit, with a negative `grip_fit`). Simple, but it depends more
+  on how exactly your printer makes holes: a few hundredths of a
+  millimeter decides between loose and stuck.
+- **slots**. The collar is split by slots (four by default) into fingers,
+  each with a bead inside its tip that reaches `grip_fit` inside the pin's
+  surface. The fingers spring outward over the pin. This needs a collar
+  of at least 8 mm, so the fingers are long enough to flex; on a shorter
+  collar they'd be too stiff, and the model stops with a message. It
+  suits a long machine spool pin, where it holds firmly and slides on and
+  off easily.
+
+![The slotted collar, on a longer cap for a 6 mm pin](../images/render_slots.png)
+
+`grip_fit` is the setting to tune. Holes and small features print a
+little differently on every printer and filament, so print one cap, try
+it, and adjust: raise `grip_fit` if it slides too freely, lower it if it's
+hard to push on. Steps of 0.05 mm make a difference.
+
+## 3. Sizing it
+
+- **`pin_d`**: the pin's diameter. Measure it with calipers. The default,
+  4.76 mm, is 3/16", the Thread Stand's pegs.
+- **`flange_d`**: wider than whatever it holds back. For a stack-wound
+  spool, wider than its core, and better still close to the spool's
+  flange, so the thread can't slip past the cap. For bobbins, about as
+  wide as the bobbins. The default 28 mm suits both on the Thread Stand.
+- **`flange_t`**: the flange's thickness. 1.6 mm is stiff enough in PETG
+  or PLA at the default size; make it thicker for a much larger flange.
+- **`collar_len`**: how far the collar stands beyond the flange. The cap
+  takes `flange_t + collar_len` of the pin, which the console reports.
+  A short collar saves pin; a long one holds more firmly and keeps the cap
+  square. 0 leaves just the flange, gripping through its own thickness.
+- **`collar_wall`**: the collar's wall round the bore.
+
+## 4. Printing
+
+- Print it flange down, collar up, as exported. No supports.
+- PETG or PLA. PETG is tougher and its ribs or fingers spring back better.
+- The bore is small, so print it slowly enough for the walls round it to
+  come out clean; a minimum layer time of 8 to 10 s, or several caps on
+  the plate at once, helps the collar's top layers.
+- Three walls are plenty; at the default size the collar is solid wall.
+
+## 5. Using it
+
+Load the spool or bobbins on the pin, then slide the cap on, flange
+first, until the flange meets the end of the spool. Leave the spool free
+to turn: the cap only needs to stop it from walking off, not press on it.
+To change the spool, pull the cap off by its collar.
+
+On the Thread Stand's peg cap, with the default 85 mm pegs, a cap leaves
+plenty of each peg for a stack-wound spool or a few bobbins.
+
+## 6. Settings reference
+
+All dimensions are in millimeters.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `pin_d` | 4.76 | The pin's diameter (4.76 = 3/16") |
+| `grip` | ribs | How it grips: `ribs`, `plain` or `slots` |
+| `grip_fit` | 0.2 | Ribs and slots: how far inside the pin's surface they reach, on the diameter. Plain: the bore's clearance on the pin, on the diameter (below 0 is a press fit) |
+| `flange_d` | 28 | The flange's diameter |
+| `flange_t` | 1.6 | The flange's thickness |
+| `collar_len` | 4 | The collar's length beyond the flange (0: no collar) |
+| `collar_wall` | 2 | The collar's wall round the bore |
+| `bore_clear` | 0.4 | Clearance of the bore round the pin, between the ribs, on the diameter (ribs and slots) |
+| `grip_n` | 4 | The number of ribs, or of slots |
+| `slot_w` | 1 | The width of each slot |
+
+## 7. Troubleshooting
+
+- **It slides along the pin, or falls off a tilted pin.** Raise
+  `grip_fit` by 0.05 to 0.1 mm.
+- **It's hard to push on, or splits.** Lower `grip_fit`. With ribs, also
+  check the bore's lead-in isn't closed up by a blob or string.
+- **It won't sit square on the pin.** Lengthen the collar, if the pin
+  allows.
+- **The thread catches between the cap and the spool.** Make the flange
+  wider, closer to the spool's own flange.
+
+## 8. Version history
+
+- **1.0**: first version.
+
+## 9. Credits and license
+
+Made at the request of Bob Drzyzgula, who set out what it should do:
+retain stack-wound spools and bobbins on the Thread Stand's pegs, with a
+thin flange and a short collar, and be configurable for the pin, the
+flange and the collar's length. The design, the OpenSCAD model and this
+guide were written by Claude (Anthropic) at his direction.
+
+Released under the [MIT License](../LICENSE).

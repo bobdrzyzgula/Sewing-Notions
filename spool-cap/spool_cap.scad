@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: MIT
+// Spool Cap — a cap that slides onto a horizontal or tilted spool pin
+// and keeps a spool, or a stack of bobbins, from walking off its end.
+// Copyright (c) 2026 Robert Drzyzgula
+// All dimensions in mm.
+//
+// A flat flange presses on the end of the spool; a collar on its outer
+// face carries the bore. The bore runs right through, so the cap slides
+// along the pin to wherever the spool ends and grips there, by friction.
+// It grips with small ribs inside the bore (the default), with a plain
+// bore sized to the pin, or with a slotted collar whose fingers spring
+// onto the pin (for a long collar).
+//
+// A thin flange and a short collar take little of the pin: on the Thread
+// Stand's peg cap, with 3/16" pegs, the default cap takes 5.6 mm. A
+// longer collar holds more firmly and squarer, where the pin is long
+// enough to spare.
+//
+// Printing: flange down, collar up, as exported. The face that meets the
+// spool is the face on the bed, so it comes out flat and smooth. No
+// supports.
+//
+// Designed, and written, by Claude (Anthropic) at Robert Drzyzgula's
+// direction. No libraries needed.
+
+/* [Pin] */
+// The pin's diameter (4.76 = 3/16", the Thread Stand's pegs)
+pin_d = 4.76; // [2 : 0.01 : 12]
+// How the cap grips the pin: ribs inside the bore (best for a short
+// collar), a plain bore, or a slotted collar whose fingers spring onto
+// the pin (needs a collar of 8 mm or more)
+grip = "ribs"; // [ribs, plain, slots]
+// How tight. For ribs and slots: how far inside the pin's surface they
+// reach, on the diameter. For a plain bore: its clearance on the pin,
+// on the diameter (below 0 is a press fit). More grips harder
+grip_fit = 0.2; // [-0.4 : 0.05 : 1]
+
+/* [Cap] */
+// Flange diameter: wider than the spool's core, or the bobbins
+flange_d = 28; // [8 : 1 : 80]
+// Flange thickness
+flange_t = 1.6; // [0.8 : 0.2 : 6]
+// The collar's length, beyond the flange (0: no collar, just the flange)
+collar_len = 4; // [0 : 0.5 : 40]
+// The collar's wall, round the bore
+collar_wall = 2; // [1.2 : 0.2 : 6]
+
+/* [Grip details] */
+// Clearance of the bore round the pin, between the ribs, on the diameter
+bore_clear = 0.4; // [0 : 0.05 : 1]
+// Number of ribs, or of slots
+grip_n = 4; // [3 : 1 : 8]
+// Width of each slot
+slot_w = 1; // [0.6 : 0.1 : 2]
+
+/* [Hidden] */
+part = "cap";
+$fn = 96;
+eps = 0.01;
+
+r_pin   = pin_d / 2;
+r_bore  = r_pin + bore_clear / 2;              // the bore, between the ribs
+r_grip  = r_pin - grip_fit / 2;                // the ribs' and fingers' inner reach
+rib_r   = 0.6;                                 // each rib's rounded crest
+collar_d = pin_d + bore_clear + 2 * collar_wall;
+len_tot = flange_t + collar_len;               // the cap's length on the pin
+ch      = 0.5;                                 // edge chamfers
+lead    = 0.5;                                 // lead-in at each end of the bore
+fil     = collar_len > 0 ? min(1.5, collar_len / 2, (flange_d - collar_d) / 4) : 0;
+
+assert(flange_d >= collar_d + 4, str("flange_d must be at least ", collar_d + 4, " mm, 4 more than the collar"));
+assert(grip != "slots" || collar_len >= 8, "slots need a collar of at least 8 mm: use ribs for a short collar");
+assert(grip == "plain" || grip_fit > 0, "for ribs or slots, grip_fit must be above 0");
+
+echo(str("Spool cap: ", flange_d, " mm flange, ", collar_d, " mm collar; it takes ",
+         len_tot, " mm of a ", pin_d, " mm pin"));
+
+// the bore's cross-section
+module bore2d() {
+    if (grip == "plain")
+        circle(r = r_pin + grip_fit / 2);
+    else if (grip == "ribs")
+        difference() {
+            circle(r = r_bore);
+            for (i = [0 : grip_n - 1])
+                rotate(i * 360 / grip_n + 180 / grip_n)
+                    translate([r_grip + rib_r, 0]) circle(r = rib_r, $fn = 24);
+        }
+    else
+        circle(r = r_bore);
+}
+
+module spool_cap() {
+    difference() {
+        union() {
+            // the flange, its edges chamfered
+            rotate_extrude() polygon([
+                [0, 0], [flange_d / 2 - ch, 0], [flange_d / 2, ch],
+                [flange_d / 2, flange_t - ch], [flange_d / 2 - ch, flange_t], [0, flange_t]]);
+            // the collar, filleted into the flange, its end chamfered
+            if (collar_len > 0)
+                rotate_extrude() polygon([
+                    [0, flange_t - eps], [collar_d / 2 + fil, flange_t - eps], [collar_d / 2, flange_t + fil],
+                    [collar_d / 2, len_tot - ch], [collar_d / 2 - ch, len_tot], [0, len_tot]]);
+        }
+        // the bore, right through
+        translate([0, 0, -eps]) linear_extrude(len_tot + 2 * eps) bore2d();
+        // lead-ins at both ends
+        translate([0, 0, -eps]) cylinder(r1 = r_bore + lead, r2 = r_bore - eps, h = lead + eps);
+        translate([0, 0, len_tot - lead]) cylinder(r1 = r_bore - eps, r2 = r_bore + lead, h = lead + eps);
+        // slotted collar: the fingers, with a bead at their tips
+        if (grip == "slots")
+            for (i = [0 : grip_n - 1])
+                rotate(i * 360 / grip_n)
+                    translate([0, -slot_w / 2, flange_t + 1]) cube([collar_d, slot_w, collar_len]);
+    }
+    // the beads at the fingers' tips, which do the gripping
+    if (grip == "slots")
+        intersection() {
+            translate([0, 0, len_tot - 3]) difference() {
+                cylinder(r = r_bore + eps, h = 2);
+                translate([0, 0, -eps]) cylinder(r1 = r_bore, r2 = r_grip, h = 1 + eps);
+                translate([0, 0, 1]) cylinder(r1 = r_grip, r2 = r_bore, h = 1 + eps);
+                cylinder(r = r_grip, h = 2);
+            }
+            // only on the fingers, not in the slots
+            difference() {
+                cylinder(r = collar_d, h = len_tot);
+                for (i = [0 : grip_n - 1])
+                    rotate(i * 360 / grip_n) translate([0, -slot_w / 2, 0]) cube([collar_d, slot_w, len_tot + 1]);
+            }
+        }
+}
+
+if (part == "cap") spool_cap();

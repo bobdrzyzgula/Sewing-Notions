@@ -270,6 +270,11 @@ The pegs are cut from 3/16" steel or brass rod and pressed into teardrop sockets
 printed pegs that thin would be weak, and the steel is smooth. Round and
 smooth their cut ends.
 
+A spool or bobbins turning on a peg tend to walk toward its end. A
+[Spool Cap](../../spool-cap/) stops them: a thin flange that slides onto
+the peg against the end of the spool and grips there. Its default STL is
+made for these 3/16" pegs, and takes 5.6 mm of the peg.
+
 ## 3. Printing
 
 PETG is recommended throughout: it's tougher than PLA if the stand takes a
@@ -331,6 +336,7 @@ rocking.
 9. **Peg cap**, if you're using it. Cut the pegs from 3/16" steel or brass rod, at
    85 mm each (the console report gives the length for your settings).
    Round and smooth their ends. Press each into a socket, tapping it home.
+   Print a [Spool Cap](../../spool-cap/) for each peg.
 10. **Height.** Set the ring's height and tighten the knob.
 
 ## 5. Using it
