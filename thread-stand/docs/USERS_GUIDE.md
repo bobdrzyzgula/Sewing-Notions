@@ -273,7 +273,7 @@ smooth their cut ends.
 A spool or bobbins turning on a peg tend to walk toward its end. A
 [Spool Cap](../../spool-cap/) stops them: a thin flange that slides onto
 the peg against the end of the spool and grips there. Its default STL is
-made for these 3/16" pegs, and takes 5.6 mm of the peg.
+made for these 3/16" pegs, and takes 12 mm of the peg.
 
 ## 3. Printing
 

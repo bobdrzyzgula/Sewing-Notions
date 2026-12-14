@@ -1,6 +1,6 @@
 # Spool Cap — User's Guide
 
-Version 1.0
+Version 1.1
 
 The Spool Cap was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -30,9 +30,10 @@ This one has two parts in one print:
 - **The flange**, a flat disc that presses on the end of the spool. Its
   spool face is the face that prints on the bed, so it's flat and smooth,
   and both its edges are chamfered so they don't catch the thread.
-- **The collar**, a short sleeve on the flange's outer face, filleted into
-  it. It lengthens the bore, so the cap sits square on the pin and grips
-  it over more length, and gives your fingers something to hold.
+- **The collar**, a sleeve on the flange's outer face, filleted into it.
+  It lengthens the bore, so the cap sits square on the pin and grips it
+  over more length, and gives your fingers something to hold. By default
+  it's split into sprung fingers that grip the pin.
 
 The bore runs right through both, with a lead-in at each end. So the cap
 slides along the pin to wherever the spool ends, whatever the spool's
@@ -44,25 +45,28 @@ length, and grips there.
 
 The cap holds its place on the pin by friction alone. `grip` chooses how:
 
-- **ribs** (the default). The bore is 0.4 mm larger than the pin, with
+- **slots** (the default). The collar is split by slots (four by
+  default) into fingers, each with a bead inside its tip that reaches
+  `grip_fit` inside the pin's surface. The fingers spring outward over
+  the pin, so the cap slides on and off easily and holds firmly. The
+  fingers need length to flex and wall to be strong: a collar of at least
+  8 mm (the model stops with a message if it's shorter) and a wall of
+  about 3 mm. The default, a 10 mm collar with a 3 mm wall, works well
+  on 3/16" brass rod; with a 2 mm wall the fingers broke at once, and the
+  model warns below 2.5 mm.
+- **ribs**. The bore is 0.4 mm larger than the pin, with
   small rounded ribs along it (four by default), which reach `grip_fit`
   inside the pin's surface. The ribs press on the pin and give a little;
-  the rest of the bore stays clear. This grips evenly however short the
-  collar is, and is forgiving of a bore that prints a little small. It's
-  the right choice for a thin cap with a short collar.
+  the rest of the bore stays clear. This grips however short the collar
+  is, so it's the choice for a thin cap with a short collar, where the
+  pin can't spare 12 mm. At the default `grip_fit` of 0.2 it printed too
+  tight on 3/16" brass; start lower, at about 0.05, and work up.
 - **plain**. A round bore, `grip_fit` larger than the pin (or smaller, for
   a press fit, with a negative `grip_fit`). Simple, but it depends more
   on how exactly your printer makes holes: a few hundredths of a
   millimeter decides between loose and stuck.
-- **slots**. The collar is split by slots (four by default) into fingers,
-  each with a bead inside its tip that reaches `grip_fit` inside the pin's
-  surface. The fingers spring outward over the pin. This needs a collar
-  of at least 8 mm, so the fingers are long enough to flex; on a shorter
-  collar they'd be too stiff, and the model stops with a message. It
-  suits a long machine spool pin, where it holds firmly and slides on and
-  off easily.
 
-![The slotted collar, on a longer cap for a 6 mm pin](../images/render_slots.png)
+![A thin cap with a short, ribbed collar](../images/render_ribs.png)
 
 `grip_fit` is the setting to tune. Holes and small features print a
 little differently on every printer and filament, so print one cap, try
@@ -77,13 +81,16 @@ hard to push on. Steps of 0.05 mm make a difference.
   spool, wider than its core, and better still close to the spool's
   flange, so the thread can't slip past the cap. For bobbins, about as
   wide as the bobbins. The default 28 mm suits both on the Thread Stand.
-- **`flange_t`**: the flange's thickness. 1.6 mm is stiff enough in PETG
-  or PLA at the default size; make it thicker for a much larger flange.
+- **`flange_t`**: the flange's thickness. 2 mm is stiff at the default
+  size; make it thicker for a much larger flange, or as thin as 1.2 to
+  1.6 mm for a ribbed cap where every millimeter of pin counts.
 - **`collar_len`**: how far the collar stands beyond the flange. The cap
   takes `flange_t + collar_len` of the pin, which the console reports.
-  A short collar saves pin; a long one holds more firmly and keeps the cap
-  square. 0 leaves just the flange, gripping through its own thickness.
-- **`collar_wall`**: the collar's wall round the bore.
+  The default takes 12 mm. A short collar saves pin (use ribs below
+  8 mm); a long one holds more firmly and keeps the cap square. 0 leaves
+  just the flange, gripping through its own thickness with ribs.
+- **`collar_wall`**: the collar's wall round the bore. Keep it at 3 mm
+  or so for slotted fingers; a ribbed collar can be thinner.
 
 ## 4. Printing
 
@@ -92,7 +99,9 @@ hard to push on. Steps of 0.05 mm make a difference.
 - The bore is small, so print it slowly enough for the walls round it to
   come out clean; a minimum layer time of 8 to 10 s, or several caps on
   the plate at once, helps the collar's top layers.
-- Three walls are plenty; at the default size the collar is solid wall.
+- Print the collar solid: sparse infill inside thin fingers weakens
+  them. Use enough walls to fill the collar's wall (about seven for 3 mm
+  at 0.45 mm line width), or 100% infill.
 
 ## 5. Using it
 
@@ -101,8 +110,8 @@ first, until the flange meets the end of the spool. Leave the spool free
 to turn: the cap only needs to stop it from walking off, not press on it.
 To change the spool, pull the cap off by its collar.
 
-On the Thread Stand's peg cap, with the default 85 mm pegs, a cap leaves
-plenty of each peg for a stack-wound spool or a few bobbins.
+On the Thread Stand's peg cap, with the default 85 mm pegs, the default
+cap leaves plenty of each peg for a stack-wound spool or a few bobbins.
 
 ## 6. Settings reference
 
@@ -111,12 +120,12 @@ All dimensions are in millimeters.
 | Setting | Default | What it does |
 |---|---|---|
 | `pin_d` | 4.76 | The pin's diameter (4.76 = 3/16") |
-| `grip` | ribs | How it grips: `ribs`, `plain` or `slots` |
+| `grip` | slots | How it grips: `slots`, `ribs` or `plain` |
 | `grip_fit` | 0.2 | Ribs and slots: how far inside the pin's surface they reach, on the diameter. Plain: the bore's clearance on the pin, on the diameter (below 0 is a press fit) |
 | `flange_d` | 28 | The flange's diameter |
-| `flange_t` | 1.6 | The flange's thickness |
-| `collar_len` | 4 | The collar's length beyond the flange (0: no collar) |
-| `collar_wall` | 2 | The collar's wall round the bore |
+| `flange_t` | 2 | The flange's thickness |
+| `collar_len` | 10 | The collar's length beyond the flange (0: no collar) |
+| `collar_wall` | 3 | The collar's wall round the bore |
 | `bore_clear` | 0.4 | Clearance of the bore round the pin, between the ribs, on the diameter (ribs and slots) |
 | `grip_n` | 4 | The number of ribs, or of slots |
 | `slot_w` | 1 | The width of each slot |
@@ -127,6 +136,8 @@ All dimensions are in millimeters.
   `grip_fit` by 0.05 to 0.1 mm.
 - **It's hard to push on, or splits.** Lower `grip_fit`. With ribs, also
   check the bore's lead-in isn't closed up by a blob or string.
+- **A finger breaks.** Thicken `collar_wall` to 3 mm or more, and print
+  the collar solid.
 - **It won't sit square on the pin.** Lengthen the collar, if the pin
   allows.
 - **The thread catches between the cap and the spool.** Make the flange
@@ -134,6 +145,10 @@ All dimensions are in millimeters.
 
 ## 8. Version history
 
+- **1.1**: the default is now the slotted collar, which printed and
+  works well on 3/16" brass rod: a 10 mm collar with a 3 mm wall, and a
+  2 mm flange. Slotted fingers with a 2 mm wall broke, so the model warns
+  below 2.5 mm. The ribbed bore printed too tight at `grip_fit` 0.2.
 - **1.0**: first version.
 
 ## 9. Credits and license

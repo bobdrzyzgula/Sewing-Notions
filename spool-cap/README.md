@@ -4,22 +4,23 @@ A cap that slides onto a spool pin and keeps a spool, or a stack of
 bobbins, from walking off the end. A flat flange presses on the end of the
 spool; a collar on its outer face carries the bore. The bore runs right
 through, so the cap slides along the pin to wherever the spool ends and
-grips there by friction.
+grips there by friction: by default, the collar is split into fingers
+that spring onto the pin.
 
 ![The spool cap](images/render_cap.png)
 
 It was made for the [Thread Stand](../thread-stand/)'s peg cap, whose
-3/16" pegs carry stack-wound spools and bobbins. There, a thin flange and
-a short collar take as little of the peg as possible: the default cap
-takes 5.6 mm. On a sewing machine with a longer spool pin, a longer collar
-holds more firmly and squarer.
+3/16" pegs carry stack-wound spools and bobbins; the default cap takes
+12 mm of the peg. Where the pin can't spare that, a shorter collar that
+grips with ribs takes less, and on a machine's long spool pin a longer
+collar holds more firmly and squarer.
 
 ## Files
 
 | File | Purpose |
 |---|---|
 | `spool_cap.scad` | The parametric model (OpenSCAD, no libraries) |
-| `stl/spool_cap.stl` | Ready to print, at the default settings: a 3/16" (4.76 mm) pin, a 28 mm flange 1.6 mm thick, a 4 mm collar, a ribbed bore |
+| `stl/spool_cap.stl` | Ready to print, at the default settings: a 3/16" (4.76 mm) pin, a 28 mm flange 2 mm thick, a 10 mm slotted collar with a 3 mm wall |
 | `docs/USERS_GUIDE.md` | How it grips, settings, printing and use |
 | `images/` | OpenSCAD renders |
 | `LICENSE` | MIT License |
@@ -33,16 +34,19 @@ holds more firmly and squarer.
 3. Slide it onto the pin, flange first, until the flange meets the end of
    the spool.
 
-The cap grips with small ribs inside the bore, which press against the
-pin. If it's loose or too tight, change `grip_fit`. The
-[User's Guide](docs/USERS_GUIDE.md) covers the three ways it can grip
-(ribs, a plain bore, or a slotted collar for long collars) and the rest of
-the settings.
+The cap's collar is split into four fingers, each with a bead inside its
+tip that springs onto the pin. If it's loose or too tight, change
+`grip_fit`. The [User's Guide](docs/USERS_GUIDE.md) covers the three ways
+it can grip (sprung fingers, ribs in the bore for a short collar, or a
+plain bore) and the rest of the settings.
 
 ## Status
 
-Version 1.0. Checked in OpenSCAD (the bore against pins of several sizes,
-in each grip style); not yet printed.
+Version 1.1. The default cap, with a slotted collar, has been printed
+and works well on 3/16" brass rod. A slotted collar with a 2 mm wall
+broke at once, so the default wall is now 3 mm. The ribbed bore printed
+too tight at the default `grip_fit`, and a good setting for it hasn't
+been found yet.
 
 ## Credits and license
 

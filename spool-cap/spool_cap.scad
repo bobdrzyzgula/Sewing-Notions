@@ -7,14 +7,13 @@
 // A flat flange presses on the end of the spool; a collar on its outer
 // face carries the bore. The bore runs right through, so the cap slides
 // along the pin to wherever the spool ends and grips there, by friction.
-// It grips with small ribs inside the bore (the default), with a plain
-// bore sized to the pin, or with a slotted collar whose fingers spring
-// onto the pin (for a long collar).
+// It grips with a slotted collar whose fingers spring onto the pin (the
+// default), with small ribs inside the bore (for a short collar), or with
+// a plain bore sized to the pin.
 //
-// A thin flange and a short collar take little of the pin: on the Thread
-// Stand's peg cap, with 3/16" pegs, the default cap takes 5.6 mm. A
-// longer collar holds more firmly and squarer, where the pin is long
-// enough to spare.
+// The default, for the Thread Stand's 3/16" pegs, takes 12 mm of the pin.
+// A shorter collar takes less, gripping with ribs; a longer one holds
+// more firmly and squarer, where the pin is long enough to spare.
 //
 // Printing: flange down, collar up, as exported. The face that meets the
 // spool is the face on the bed, so it comes out flat and smooth. No
@@ -26,10 +25,10 @@
 /* [Pin] */
 // The pin's diameter (4.76 = 3/16", the Thread Stand's pegs)
 pin_d = 4.76; // [2 : 0.01 : 12]
-// How the cap grips the pin: ribs inside the bore (best for a short
-// collar), a plain bore, or a slotted collar whose fingers spring onto
-// the pin (needs a collar of 8 mm or more)
-grip = "ribs"; // [ribs, plain, slots]
+// How the cap grips the pin: a slotted collar whose fingers spring onto
+// the pin (needs a collar of 8 mm or more), ribs inside the bore (for a
+// shorter collar), or a plain bore
+grip = "slots"; // [slots, ribs, plain]
 // How tight. For ribs and slots: how far inside the pin's surface they
 // reach, on the diameter. For a plain bore: its clearance on the pin,
 // on the diameter (below 0 is a press fit). More grips harder
@@ -39,11 +38,11 @@ grip_fit = 0.2; // [-0.4 : 0.05 : 1]
 // Flange diameter: wider than the spool's core, or the bobbins
 flange_d = 28; // [8 : 1 : 80]
 // Flange thickness
-flange_t = 1.6; // [0.8 : 0.2 : 6]
+flange_t = 2; // [0.8 : 0.2 : 6]
 // The collar's length, beyond the flange (0: no collar, just the flange)
-collar_len = 4; // [0 : 0.5 : 40]
-// The collar's wall, round the bore
-collar_wall = 2; // [1.2 : 0.2 : 6]
+collar_len = 10; // [0 : 0.5 : 40]
+// The collar's wall, round the bore (slotted fingers need 3 or so)
+collar_wall = 3; // [1.2 : 0.2 : 6]
 
 /* [Grip details] */
 // Clearance of the bore round the pin, between the ribs, on the diameter
@@ -70,6 +69,8 @@ fil     = collar_len > 0 ? min(1.5, collar_len / 2, (flange_d - collar_d) / 4) :
 
 assert(flange_d >= collar_d + 4, str("flange_d must be at least ", collar_d + 4, " mm, 4 more than the collar"));
 assert(grip != "slots" || collar_len >= 8, "slots need a collar of at least 8 mm: use ribs for a short collar");
+if (grip == "slots" && collar_wall < 2.5)
+    echo("WARNING: slotted fingers this thin break easily: a collar_wall of 3 is tested");
 assert(grip == "plain" || grip_fit > 0, "for ribs or slots, grip_fit must be above 0");
 
 echo(str("Spool cap: ", flange_d, " mm flange, ", collar_d, " mm collar; it takes ",
