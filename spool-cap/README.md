@@ -52,9 +52,10 @@ Version 1.3. The default cap, with a slotted collar inside a cowl, has
 been printed and works well on 3/16" brass rod: it goes on and comes off
 snugly, and wobbling it on the rod doesn't flex the fingers anywhere near
 enough to break them. (Earlier slotted caps without the cowl broke when
-their fingers were pinched to pull them off.) The ribbed bore printed too
-tight at the default `grip_fit`, and a good setting for it hasn't been
-found yet.
+their fingers were pinched to pull them off.) A short ribbed cap printed
+too tight at the default `grip_fit` of 0.2, and worked at 0.05. The right
+value for ribs depends on your printer and filament, so expect to tune
+it.
 
 ## Credits and license
 

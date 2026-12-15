@@ -77,8 +77,9 @@ The cap holds its place on the pin by friction alone. `grip` chooses how:
   inside the pin's surface. The ribs press on the pin and give a little;
   the rest of the bore stays clear. This grips however short the collar
   is, so it's the choice for a thin cap with a short collar, where the
-  pin can't spare 12 mm. At the default `grip_fit` of 0.2 it printed too
-  tight on 3/16" brass; start lower, at about 0.05, and work up.
+  pin can't spare 12 mm. On 3/16" brass it printed too tight at the
+  default `grip_fit` of 0.2 and worked at 0.05; start there, and tune it
+  for your printer and filament.
 - **plain**. A round bore, `grip_fit` larger than the pin (or smaller, for
   a press fit, with a negative `grip_fit`). Simple, but it depends more
   on how exactly your printer makes holes: a few hundredths of a
@@ -174,6 +175,7 @@ All dimensions are in millimeters.
   their layer lines, not when the cap was pushed on; the cowl gives you
   something else to hold. Printed: it goes on and comes off snugly on
   3/16" brass, and wobbling it on the rod doesn't come near breaking it.
+  A short ribbed cap worked at a `grip_fit` of 0.05.
 - **1.2**: the slotted collar has a thicker band round its root, which
   the slots stop at (`root_h`, `root_w`), and the slots have rounded
   ends, because a 3 mm finger still snapped off at its root when bent.
