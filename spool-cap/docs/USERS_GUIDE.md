@@ -63,7 +63,11 @@ The cap holds its place on the pin by friction alone. `grip` chooses how:
 
   What breaks them in practice, though, isn't pushing the cap on: it's
   pinching the fingers to pull the cap off, which bends them across their
-  layer lines. So a cowl surrounds them (`cowl`): a ring 2 mm thick
+  layer lines.
+
+  ![An early slotted cap, before the cowl, holding a spool](../images/photo_no_cowl.jpg)
+
+  So a cowl surrounds them (`cowl`): a ring 2 mm thick
   (`cowl_wall`) standing up from the flange as high as the fingers, with
   1.5 mm of clearance round them. It joins the root band, so the fingers
   are free above it. Pull the cap off by the cowl, which, being a whole

@@ -9,6 +9,12 @@ that spring onto the pin, inside a cowl you hold instead of the fingers.
 
 ![The spool cap](images/render_cap.png)
 
+![Printed caps: the default, with its fingers inside the cowl, and a short ribbed cap](images/photo_caps.jpg)
+
+![The default cap holding bobbins on the Thread Stand's peg cap](images/photo_bobbins.jpg)
+
+![A short ribbed cap holding a stack-wound spool](images/photo_spool.jpg)
+
 It was made for the [Thread Stand](../thread-stand/)'s peg cap, whose
 3/16" pegs carry stack-wound spools and bobbins; the default cap takes
 12 mm of the peg. Where the pin can't spare that, a shorter collar that
@@ -22,7 +28,7 @@ collar holds more firmly and squarer.
 | `spool_cap.scad` | The parametric model (OpenSCAD, no libraries) |
 | `stl/spool_cap.stl` | Ready to print, at the default settings: a 3/16" (4.76 mm) pin, a 28 mm flange 2 mm thick, a 10 mm slotted collar with a 3 mm wall, and the cowl |
 | `docs/USERS_GUIDE.md` | How it grips, settings, printing and use |
-| `images/` | OpenSCAD renders |
+| `images/` | OpenSCAD renders and photos of printed caps |
 | `LICENSE` | MIT License |
 
 ## Quick start
