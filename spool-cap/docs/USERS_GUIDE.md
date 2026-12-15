@@ -168,7 +168,8 @@ All dimensions are in millimeters.
 - **1.3**: a cowl round the slotted collar (`cowl`, `cowl_wall`,
   `cowl_gap`). The fingers broke when pinched to pull the cap off, across
   their layer lines, not when the cap was pushed on; the cowl gives you
-  something else to hold.
+  something else to hold. Printed: it goes on and comes off snugly on
+  3/16" brass, and wobbling it on the rod doesn't come near breaking it.
 - **1.2**: the slotted collar has a thicker band round its root, which
   the slots stop at (`root_h`, `root_w`), and the slots have rounded
   ends, because a 3 mm finger still snapped off at its root when bent.
