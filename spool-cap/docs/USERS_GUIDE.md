@@ -88,8 +88,11 @@ The cap holds its place on the pin by friction alone. `grip` chooses how:
 ![A thin cap with a short, ribbed collar](../images/render_ribs.png)
 
 `grip_fit` is the setting to tune. Holes and small features print a
-little differently on every printer and filament, so print one cap, try
-it, and adjust: raise `grip_fit` if it slides too freely, lower it if it's
+little differently on every printer and filament, and pins vary too: rod
+sold as 3/16" may be a few hundredths over or under, and an old rod that
+has been sanded or polished clean will be smaller still. So measure your
+own pin with calipers and set `pin_d` to what you measure, not its
+nominal size; then print one cap, try it, and adjust: raise `grip_fit` if it slides too freely, lower it if it's
 hard to push on. Steps of 0.05 mm make a difference.
 
 ## 3. Sizing it
