@@ -10,8 +10,10 @@
 > faces that wouldn't stick to the bed (2.3), a tight nut slot in the
 > outer tube (2.4), and loops pulled across the post socket's mouth
 > (2.6). The closed ring, the closed lower eye and the peg cap with brass
-> pegs are proven; a #00 grommet in the lower eye (now the default) is
-> being tried, and the eyelet, guide and slip eyes haven't been printed.
+> pegs are proven, and so is a ceramic eyelet in the lower eye, which
+> pressed in snugly at the default settings with no glue; a #00 grommet
+> (now the lower eye's default) is being tried, and the guide and slip
+> eyes haven't been printed.
 > Expect the thread, tube and rod clearances to need tuning for your
 > printer.
 

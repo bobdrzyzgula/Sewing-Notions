@@ -265,9 +265,14 @@ Each eye has five styles, set separately: `ring_style` for the ring and
 - **eyelet**: a round ceramic eyelet of the kind textile machinery uses,
   made for exactly this. They come in many sizes, so the socket is set by
   the eyelet's dimensions (see "Eye styles" in the settings). The defaults
-  fit an Eldon Specialties B-051-AW: 4.8 mm (3/16") bore, 9.5 mm shank,
-  12.7 mm flange. The flange sits in a counterbore on the top side as
-  printed. Press it in, or glue it.
+  were drawn from an Eldon Specialties B-051-AW: 4.8 mm (3/16") bore,
+  9.5 mm shank, 12.7 mm flange. They've been tested with an alumina
+  eyelet sold on AliExpress in packs of 30 as "High Wear-Resistant Alumina
+  Ceramic Eyelets Textile Weaving Machines", in the size listed as
+  9.8 × 11 × 6.7 mm: measured, a 9.70 mm shank, a 12.92 mm flange, 11.07 mm
+  long, with a 6.24 mm bore. At the default settings it pressed in snugly
+  and needed no glue. The flange sits in a counterbore on the top side as
+  printed. Press it in, or glue it if it's loose.
 - **guide**: a ceramic slip-in guide, the "lock-type wire guide" of
   spinning machinery: a ceramic block with an aperture the thread slips
   into through a hooked slot, and a mounting hole. It screws to the arm
@@ -539,7 +544,7 @@ Rendering prints a short report:
 | `grommet_hole` | 5.8 | Custom grommet: hole for its barrel |
 | `grommet_web` | 1.5 | Custom grommet: the plastic it's set through |
 | `grommet_cb_d` | 13 | Custom grommet: counterbore for the washer and the setting tool |
-| `cer_shank_d`, `cer_flange_d`, `cer_flange_t` | 9.5, 12.7, 1.5 | A ceramic eyelet's shank and flange (default: Eldon B-051-AW) |
+| `cer_shank_d`, `cer_flange_d`, `cer_flange_t` | 9.5, 12.7, 1.5 | A ceramic eyelet's shank and flange (drawn from an Eldon B-051-AW; a 9.8 × 11 × 6.7 mm AliExpress eyelet fits snugly as they are) |
 | `cer_fit` | 0.1 | Diametral clearance for its shank (0 or less to press it in) |
 | `gd_w`, `gd_h`, `gd_d` | 16.3, 12.3, 8.4 | A ceramic guide: width across the aperture's face, height from the mounting-hole face, depth along the aperture |
 | `gd_hole_d`, `gd_hole_x` | 5, 4 | Its mounting hole: diameter, and center from the guide's nearer end |
