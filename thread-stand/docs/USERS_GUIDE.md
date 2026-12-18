@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 3.0 (tested: see the README)
+Version 3.1 (tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -44,7 +44,7 @@ stand" below).
   a collar on the mast, at a fixed height, and swings aside.
 - The **peg cap** goes over the post in place of a spool, with steel pegs
   for spools and bobbins that must turn as they unwind.
-- Three **knobs** on M5 bolts lock the mast in the base, the inner tube or
+- Three **knobs** on hex bolts (M5 by default) lock the mast in the base, the inner tube or
   the guide, and the lower eye's collar.
 
 At the default settings the base is 120 mm across and 40 mm tall, 150 mm
@@ -122,7 +122,7 @@ inert: sand, steel shot or BBs. Rice and beans attract insects, and lead
 shot is a hazard to handle.
 
 The mast stands in a 30 mm socket in a boss at the base's edge. It's held
-by an M5 bolt in a hand knob, which runs through a nut trapped in the boss
+by a bolt in a hand knob, which runs through a nut trapped in the boss
 and presses on the mast.
 
 ### The printed mast
@@ -137,7 +137,7 @@ slides: loosen the knob at the outer tube's top, and you can set the
 ring's height and aim it toward the machine in one go. Leave the knob just
 snug and the tube holds its weight but still turns and slides by hand.
 
-The knob drives an M5 bolt, through a nut trapped in a boss at the outer
+The knob drives a bolt, through a nut trapped in a boss at the outer
 tube's top, onto the inner tube. The outer tube's bore stops partway down,
 where the inner tube comes to rest with its arm's gusset just clear of the
 outer tube's top. At the other end, a line round the inner tube, 60 mm
@@ -222,21 +222,11 @@ bed, so the eye and the collar's bore come out round.
 
 ### Eye styles
 
-Each eye has five styles, set separately: `ring_style` for the ring and
+Each eye has four styles, set separately: `ring_style` for the ring and
 `low_style` for the lower eye.
 
 - **closed** (the ring's default): the printed eye, a closed circle. You thread
   it by passing the thread's end through.
-- **slip**: printed, with a slot the thread slips into from the side, so
-  you needn't find its end, as on the ceramic guides. The slot goes right
-  through the eye, but slanted, 45° from the eye's axis (`slip_tilt`). Tip
-  the thread to the slant and it slides in. Pulled straight through the
-  eye, it lies across the slant, and to get out it would have to cross
-  the slot's whole sideways shift, about as much as the eye is thick,
-  through a slot 1.2 mm wide (`slip_w`): it can't. On the ring the slot
-  opens upward: the thread bears on the ring's lower side, where it bends
-  toward the machine, so it pulls away from the slot. On the lower eye it
-  opens away from the mast. A 45° slant prints without support.
 - **grommet** (the lower eye's default): a brass grommet, set with its
   washer as in canvas. Its rolled edges give the thread a smooth path.
   Choose its trade size with `grommet_size`: #00 (3/16" bore, the
@@ -335,7 +325,7 @@ tumble.
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
 | Lower eye | Upside down, its arm on the bed, as exported | No supports. The eye and the collar's bore come out round. |
 | Peg cap | Upright, as exported | No supports. The pegs' sockets are teardrops, pointed up. |
-| Knob (×3) | Pocket up, flat face on the bed, as exported | No supports. Print solid (100% infill): it's small, and stronger so. Small parts like the knobs and the post's tip need time to cool between layers: set a minimum layer time of 8 to 10 s, or print several at once. |
+| Knob (×3) | Pocket up, flat face on the bed, as exported | No supports. Print solid (100% infill): it's small, and stronger so. Small parts like the knobs and the post's tip need time to cool between layers: set a minimum layer time of 8 to 10 s, or print several at once. You can also print it turned over, pocket down, so the bed's texture is on the knob's outer face: the pocket's ceiling, round the bolt hole, then bridges, so clean it up before pressing the bolt in. |
 | Rod cap (rod) | Open end down, as exported | No supports. |
 
 Check that the tubes slide before printing them full length: print a
@@ -346,9 +336,10 @@ rocking.
 
 ## 4. Assembly
 
-1. **Knobs.** Press an M5 hex bolt's head into each knob's hexagonal
-   pocket. A vise helps. If one is loose, a drop of superglue will fix it.
-2. **Nuts.** Push an M5 nut into the slot in the base's boss, from
+1. **Knobs.** Press a hex bolt's head into each knob's hexagonal pocket.
+   A vise helps. A little gel superglue in the pocket first holds it for
+   good.
+2. **Nuts.** Push a nut into the slot in the base's boss, from
    underneath, until it lines up with its bolt hole. Push one into the
    slot at the outer tube's top (or, for the rod, into the guide from the
    collar's foot), and one into the lower eye's collar, from its foot.
@@ -521,7 +512,7 @@ Rendering prints a short report:
 | `ring_w` | 4 | Width of the ring round it |
 | `ring_reach` | -1 | How far the ring's center is past the post's axis, away from the mast, in mm. -1 puts its outer edge over the base's edge; 0 puts it over the post. A long arm warns if it may not fit the bed |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
-| `ring_style` | closed | The ring's style: *closed*, *slip*, *grommet*, *eyelet* or *guide* |
+| `ring_style` | closed | The ring's style: *closed*, *grommet*, *eyelet* or *guide* |
 
 ### Lower eye
 
@@ -538,8 +529,6 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `slip_w` | 1.2 | Slip: width of the slot |
-| `slip_tilt` | 45 | Slip: the slot's slant from the eye's axis |
 | `grommet_size` | #00 | The grommet's trade size: #00, #0, #1, #2, or custom |
 | `grommet_hole` | 5.8 | Custom grommet: hole for its barrel |
 | `grommet_web` | 1.5 | Custom grommet: the plastic it's set through |
@@ -567,13 +556,26 @@ Rendering prints a short report:
 
 ### Hardware
 
+The knobs' bolts and nuts are M5 by default. M5 hex bolts can be hard to
+find in American hardware stores, and harder still in stainless steel, so
+`hardware` also offers the inch sizes. **#10-24** is the closest in size:
+a hex-head machine screw, whose head is 5/16" across the flats (some have
+a 3/8" head, or a washer under it, and won't fit the pocket), and a
+machine-screw nut, 3/8" by 1/8". **1/4-20** is larger but the easiest to
+find, in stainless too: a hex cap screw, 7/16" head, and a finished hex
+nut, 7/16" by 7/32". The model sizes the knobs' pockets, the bolt holes
+and the nut slots to suit, and the console report gives the bolt length
+(1" at the defaults for either). For other hardware, choose *custom* and
+set the five sizes below.
+
 | Setting | Default | Meaning |
 |---|---|---|
-| `bolt_d` | 5.4 | Bolt clearance hole |
-| `nut_af`, `nut_t` | 8.3, 4.4 | Nut slot: across the flats, and thickness, with clearance |
+| `hardware` | M5 | The bolts and nuts: *M5*, *#10-24*, *1/4-20* or *custom* |
+| `bolt_d` | 5.4 | Custom: bolt clearance hole |
+| `nut_af`, `nut_t` | 8.3, 4.4 | Custom: nut slot, across the flats and thickness, with clearance |
 | `tube_nut_slack` | 0.4 | Extra width and thickness for the outer tube's nut slot only, which prints on its side under a bridge |
 | `boss_wall` | 6 | Plastic between the base's nut and the outside of the mast's boss |
-| `head_af`, `head_t` | 8.2, 3.5 | Bolt head pocket in the knob |
+| `head_af`, `head_t` | 8.2, 3.5 | Custom: bolt head pocket in the knob |
 | `knob_d`, `knob_h` | 26, 10 | The knob |
 
 ## 8. Troubleshooting
@@ -605,13 +607,17 @@ Rendering prints a short report:
 - **A ceramic guide doesn't fit its pocket, or its aperture isn't over the
   post.** Measure it and set `gd_w`, `gd_d`, `gd_hole_x`, `gd_ap_x` and
   `gd_ap_z`.
-- **The thread jumps out of a slip slot.** Raise `slip_tilt`, or narrow
-  `slip_w`. If it's hard to slip in, widen `slip_w` a little.
 - **A peg is loose in the cap.** Lower `peg_fit`, or glue it.
 - **The stand tips.** Add more ballast, or a denser one, or make the base
   larger (`base_d`).
 
 ## 9. Version history
+
+- **3.1**: the printed slip-in eye (*slip*) is gone: it would have caused
+  more trouble than it saved. The knobs' hardware is a choice
+  (`hardware`): M5, #10-24, 1/4-20 (both easy to find in stainless
+  steel), or custom. The knob can be printed turned over, for the bed's
+  texture on its face.
 
 - **3.0**: new defaults, from the stand built for Danielle, which prints
   more easily and suits most machines better than the first: a 120 mm

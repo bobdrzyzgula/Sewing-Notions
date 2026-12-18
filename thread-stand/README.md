@@ -12,8 +12,8 @@
 > (2.6). The closed ring, the closed lower eye and the peg cap with brass
 > pegs are proven, and so is a ceramic eyelet in the lower eye, which
 > pressed in snugly at the default settings with no glue; a #00 grommet
-> (now the lower eye's default) is being tried, and the guide and slip
-> eyes haven't been printed.
+> (now the lower eye's default) is being tried, and the guide hasn't
+> been printed.
 > Expect the thread, tube and rod clearances to need tuning for your
 > printer.
 
@@ -42,11 +42,9 @@ a 5 mm tip, and wedges wherever its core fits.
   the ring keeps the thread from twisting as it comes off. It's on a collar
   of its own at a fixed height, 160 mm above the base, clear of a
   half-pound cone, and swings aside when you change a cone.
-- **Five kinds of eye.** Each eye can be printed closed, or printed with a
-  slanted slot the thread slips into from the side, or made to take a
+- **Four kinds of eye.** Each eye can be printed closed, or made to take a
   brass grommet (#00 to #2, or your own size), a ceramic textile eyelet,
-  or a screw-on
-  ceramic slip-in guide. The bought ones wear far better than plastic.
+  or a screw-on ceramic slip-in guide. The bought ones wear far better than plastic.
 - **Pegs for spools that must turn.** Stack-wound spools and bobbins should
   turn as they unwind, not have the thread pulled off their ends. A cap
   over the post carries 3/16" steel pegs for them, like a machine's spool
@@ -66,7 +64,10 @@ a 5 mm tip, and wedges wherever its core fits.
   steeper. The base prints upside down; the tubes and the rod's guide print
   lying down, so they're strong along their length.
 - **Easy on big hands.** The knobs are 26 mm across, and the hardware is
-  all M5.
+  all M5, or #10-24 or 1/4-20 if those are easier to find. The knobs can
+  be printed turned over, pocket down, to put the bed's texture on their
+  faces; clean up the bridging over the pocket, and set the bolts in with
+  a little gel superglue.
 
 ![The peg cap on the post, with a spool and bobbins](images/render_pegs.png)
 
@@ -79,7 +80,8 @@ a 5 mm tip, and wedges wherever its core fits.
   if you want it, the peg cap. PETG is recommended. Ready-made STLs at the
   default settings are in [`stl/`](stl/); the rod's base, guide, lower eye
   and cap are the files named `thread_stand_rod_…`.
-- Three M5 × 20 hex bolts and three M5 hex nuts.
+- Three M5 × 20 hex bolts and three M5 hex nuts (or #10-24 or 1/4-20 × 1",
+  set by `hardware`).
 - For the peg cap: 3/16" steel or brass rod, 70 mm for each peg.
 - For eyes of bought parts, if you choose them: brass grommets with their
   washers and a setting tool of the same size (the lower eye defaults to
