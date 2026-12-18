@@ -64,7 +64,8 @@ a 5 mm tip, and wedges wherever its core fits.
   steeper. The base prints upside down; the tubes and the rod's guide print
   lying down, so they're strong along their length.
 - **Easy on big hands.** The knobs are 26 mm across, and the hardware is
-  all M5, or #10-24, #8-32 or 1/4-20 if those are easier to find. The knobs can
+  all M5, or #10-24 (including Harbor Freight's assortment), #8-32 or
+  1/4-20 if those are easier to find. The knobs can
   be printed turned over, pocket down, to put the bed's texture on their
   faces; clean up the bridging over the pocket, and set the bolts in with
   a little gel superglue.
@@ -80,8 +81,9 @@ a 5 mm tip, and wedges wherever its core fits.
   if you want it, the peg cap. PETG is recommended. Ready-made STLs at the
   default settings are in [`stl/`](stl/); the rod's base, guide, lower eye
   and cap are the files named `thread_stand_rod_…`.
-- Three M5 × 20 hex bolts and three M5 hex nuts (or #10-24, #8-32 or
-  1/4-20 × 1", set by `hardware`).
+- Three M5 × 20 hex bolts and three M5 hex nuts, or three #10-24 × 1"
+  hex bolts and nuts (Harbor Freight's SAE assortment has them); #8-32
+  and 1/4-20 are choices too, set by `hardware`.
 - For the peg cap: 3/16" steel or brass rod, 70 mm for each peg.
 - For eyes of bought parts, if you choose them: brass grommets with their
   washers and a setting tool of the same size (the lower eye defaults to

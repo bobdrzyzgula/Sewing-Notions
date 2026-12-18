@@ -556,34 +556,44 @@ Rendering prints a short report:
 
 ### Hardware
 
-The knobs' bolts and nuts are M5 by default. M5 hex bolts can be hard to
-find in American hardware stores, and harder still in stainless steel, so
-`hardware` also offers inch sizes:
+The knobs' bolts and nuts are M5 by default. The best choices are an
+**M5 × 20** or a **#10-24 × 1"** hex bolt, whichever you can find. M5 hex
+bolts can be hard to find in American hardware stores, and harder still in
+stainless steel, and hex-head #10 and #8 screws are scarce on store
+shelves too, though they come in SAE bolt assortments (as "machine
+bolts"). A #10 is better than a #8 here: its broader tip spreads the
+pressure on the plastic tube. `hardware` offers:
 
-- **#10-24**, the closest in size: a hex-head machine screw, 5/16" across
-  the head's flats, and a machine-screw nut, 3/8" by 1/8".
-- **#8-32**, a little smaller: a hex-head machine screw, 1/4" head, and a
-  nut, 11/32" by 1/8".
-- **1/4-20**, larger, but the easiest to find, in stainless too: a hex cap
+- **M5**: an ISO hex bolt, 8 mm head, and an 8 × 4 mm nut.
+- **#10-24 HF**: the #10-24 × 1" machine bolts and nuts in Harbor
+  Freight's 240-piece SAE nut and bolt assortment (item 67532), widely
+  available in the US and already in many shops. Measured: a stamped
+  head about 9.33 mm (3/8") across the flats and 2.8 mm tall, 27.7 mm
+  long overall; nuts 9.3 mm across the flats and 3.25 mm thick.
+- **#10-24**: a standard hex-head machine screw, 5/16" head, and a
+  machine-screw nut, 3/8" by 1/8".
+- **#8-32**: a hex-head machine screw, 1/4" head, and a nut, 11/32" by
+  1/8".
+- **1/4-20**: larger, but the easiest to find, in stainless too: a hex cap
   screw, 7/16" head, and a finished hex nut, 7/16" by 7/32".
 
-Hex-head #10 and #8 screws are scarce on hardware-store shelves, but
-they come in SAE bolt assortments (as "machine bolts"). Their heads vary:
-some #10s have a 3/8" head, or a washer face under the head, and won't
-fit the pocket. Measure yours, and if it's off, choose *custom* and set
-the five sizes below from it.
+Heads and nuts vary, so measure yours. Some #10s have a 3/8" head, or a
+washer face under it; Harbor Freight's M5 nuts (in its 460-piece metric
+assortment, item 67624) measure about 9.9 mm across the flats and 4.7 mm
+thick, not 8 by 4, and won't go into the M5 slots. If yours don't match a
+choice, pick *custom* and set the five sizes below from them: the head and
+nut across their flats plus 0.2 to 0.3 mm, the nut's thickness plus 0.4.
 
 The model sizes the knobs' pockets, the bolt holes and the nut slots to
-suit, and the console report gives the bolt length. At the defaults it
-asks for 1" in the inch sizes; a 3/4" #8 or #10 will reach the mast too,
-but with less than a millimeter to spare in the base's lock (lower
-`knob_h` by a millimeter to gain one). A bolt longer than it needs only
-leaves the knob standing a little off the boss; cut it down if you
-like.
+suit, and the console report gives the bolt length: 20 mm for M5, 1" for
+the inch sizes. A 3/4" bolt reaches the mast too, but with less than a
+millimeter to spare in the base's lock. A longer bolt works (Harbor
+Freight's M5 × 30 does), but leaves the knob standing off the boss; cut
+it down if you like.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `hardware` | M5 | The bolts and nuts: *M5*, *#10-24*, *#8-32*, *1/4-20* or *custom* |
+| `hardware` | M5 | The bolts and nuts: *M5*, *#10-24 HF* (Harbor Freight's), *#10-24*, *#8-32*, *1/4-20* or *custom* |
 | `bolt_d` | 5.4 | Custom: bolt clearance hole |
 | `nut_af`, `nut_t` | 8.3, 4.4 | Custom: nut slot, across the flats and thickness, with clearance |
 | `tube_nut_slack` | 0.4 | Extra width and thickness for the outer tube's nut slot only, which prints on its side under a bridge |
@@ -628,8 +638,9 @@ like.
 
 - **3.1**: the printed slip-in eye (*slip*) is gone: it would have caused
   more trouble than it saved. The knobs' hardware is a choice
-  (`hardware`): M5, #10-24, #8-32, 1/4-20 (the easiest to find in
-  stainless steel), or custom. The knob can be printed turned over, for the bed's
+  (`hardware`): M5, #10-24 as in Harbor Freight's SAE assortment or
+  with a standard head, #8-32, 1/4-20 (the easiest to find in stainless
+  steel), or custom. The knob can be printed turned over, for the bed's
   texture on its face.
 
 - **3.0**: new defaults, from the stand built for Danielle, which prints
