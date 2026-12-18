@@ -558,19 +558,32 @@ Rendering prints a short report:
 
 The knobs' bolts and nuts are M5 by default. M5 hex bolts can be hard to
 find in American hardware stores, and harder still in stainless steel, so
-`hardware` also offers the inch sizes. **#10-24** is the closest in size:
-a hex-head machine screw, whose head is 5/16" across the flats (some have
-a 3/8" head, or a washer under it, and won't fit the pocket), and a
-machine-screw nut, 3/8" by 1/8". **1/4-20** is larger but the easiest to
-find, in stainless too: a hex cap screw, 7/16" head, and a finished hex
-nut, 7/16" by 7/32". The model sizes the knobs' pockets, the bolt holes
-and the nut slots to suit, and the console report gives the bolt length
-(1" at the defaults for either). For other hardware, choose *custom* and
-set the five sizes below.
+`hardware` also offers inch sizes:
+
+- **#10-24**, the closest in size: a hex-head machine screw, 5/16" across
+  the head's flats, and a machine-screw nut, 3/8" by 1/8".
+- **#8-32**, a little smaller: a hex-head machine screw, 1/4" head, and a
+  nut, 11/32" by 1/8".
+- **1/4-20**, larger, but the easiest to find, in stainless too: a hex cap
+  screw, 7/16" head, and a finished hex nut, 7/16" by 7/32".
+
+Hex-head #10 and #8 screws are scarce on hardware-store shelves, but
+they come in SAE bolt assortments (as "machine bolts"). Their heads vary:
+some #10s have a 3/8" head, or a washer face under the head, and won't
+fit the pocket. Measure yours, and if it's off, choose *custom* and set
+the five sizes below from it.
+
+The model sizes the knobs' pockets, the bolt holes and the nut slots to
+suit, and the console report gives the bolt length. At the defaults it
+asks for 1" in the inch sizes; a 3/4" #8 or #10 will reach the mast too,
+but with less than a millimeter to spare in the base's lock (lower
+`knob_h` by a millimeter to gain one). A bolt longer than it needs only
+leaves the knob standing a little off the boss; cut it down if you
+like.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `hardware` | M5 | The bolts and nuts: *M5*, *#10-24*, *1/4-20* or *custom* |
+| `hardware` | M5 | The bolts and nuts: *M5*, *#10-24*, *#8-32*, *1/4-20* or *custom* |
 | `bolt_d` | 5.4 | Custom: bolt clearance hole |
 | `nut_af`, `nut_t` | 8.3, 4.4 | Custom: nut slot, across the flats and thickness, with clearance |
 | `tube_nut_slack` | 0.4 | Extra width and thickness for the outer tube's nut slot only, which prints on its side under a bridge |
@@ -615,8 +628,8 @@ set the five sizes below.
 
 - **3.1**: the printed slip-in eye (*slip*) is gone: it would have caused
   more trouble than it saved. The knobs' hardware is a choice
-  (`hardware`): M5, #10-24, 1/4-20 (both easy to find in stainless
-  steel), or custom. The knob can be printed turned over, for the bed's
+  (`hardware`): M5, #10-24, #8-32, 1/4-20 (the easiest to find in
+  stainless steel), or custom. The knob can be printed turned over, for the bed's
   texture on its face.
 
 - **3.0**: new defaults, from the stand built for Danielle, which prints

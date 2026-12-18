@@ -254,9 +254,9 @@ gd_nut_t = 3.4; // [2 : 0.1 : 6]
 
 /* [Hardware] */
 // The knobs' bolts and nuts: M5, or the nearest inch sizes (#10-24 is
-// closest; 1/4-20 is the easiest to find, in stainless too), or custom,
-// set by the five sizes marked "custom" below
-hardware = "M5"; // [M5, #10-24, 1/4-20, custom]
+// closest, #8-32 a little smaller; 1/4-20 is the easiest to find, in
+// stainless too), or custom, set by the five sizes marked "custom" below
+hardware = "M5"; // [M5, #10-24, #8-32, 1/4-20, custom]
 // Custom: bolt clearance hole diameter
 bolt_d = 5.4; // [3 : 0.1 : 8]
 // Custom: nut across the flats, plus clearance
@@ -285,10 +285,13 @@ knob_h = 10; // [6 : 0.5 : 20]
 // thickness, head across flats, head height, inch?]. M5: an ISO 4017 bolt
 // (8 mm head) and ISO 4032 nut (8 x 4 mm). #10-24: a hex-head machine
 // screw (5/16" head, 0.12" tall) and machine-screw nut (3/8" x 1/8").
+// #8-32: a hex-head machine screw (1/4" head, 0.093" tall) and nut
+// (11/32" x 1/8").
 // 1/4-20: a hex cap screw (7/16" head, 5/32" tall) and finished hex nut
 // (7/16" x 7/32"). Each with clearance.
 hw_table = [["M5", 5.4, 8.3, 4.4, 8.2, 3.5, false],
             ["#10-24", 5.3, 9.8, 3.6, 8.15, 3.2, true],
+            ["#8-32", 4.6, 9.0, 3.6, 6.55, 2.6, true],
             ["1/4-20", 6.8, 11.4, 6.0, 11.35, 4.2, true]];
 hw_row  = [for (r = hw_table) if (r[0] == hardware) r];
 hw      = len(hw_row) ? hw_row[0] : ["custom", bolt_d, nut_af, nut_t, head_af, head_t, false];
