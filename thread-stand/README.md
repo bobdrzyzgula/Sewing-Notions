@@ -1,22 +1,24 @@
 # Thread Stand
 
-> **Partly tested.** A base, cap, post and a short test pair of the old
-> dovetail poles have been printed in PETG, assembled and tried with
-> spools and cones; the base, cap and post fit well. The first base's
-> threads came out left-hand against the right-hand cap and post, fixed in
-> version 1.3. A base dropped about 30" onto concrete, still warm from the
-> printer, lost a piece of the mast boss's outer wall over the nut's slot;
-> version 1.5 doubled that wall. The telescoping mast and the lower eye's
-> collar (2.0), the lower eye and a 20 mm closed ring, and the peg cap
-> with brass pegs, have since been printed and assembled, and work; the
-> outer tube's nut slot printed tight (more room in 2.4). The peg cap now
-> stands on the base (2.5), which hasn't been printed yet, nor have the
-> grommet, eyelet, guide and slip eye styles. Expect the thread, tube and
-> rod clearances to need tuning for your printer.
+> **Tested.** Two complete stands, with the printed mast, have been
+> printed in PETG and are in use: the first at the larger settings given
+> in the guide under "A larger stand", and a second, built for a friend,
+> at the present defaults (version 3.0), whose tubes print lying straight
+> across the bed and whose nuts drop into their slots. Problems found and
+> fixed along the way: left-hand threads in the base (1.3), a boss wall
+> that broke when a base was dropped on concrete (1.5), recessed knob
+> faces that wouldn't stick to the bed (2.3), a tight nut slot in the
+> outer tube (2.4), and loops pulled across the post socket's mouth
+> (2.6). The closed ring, the closed lower eye and the peg cap with brass
+> pegs are proven; a #00 grommet in the lower eye (now the default) is
+> being tried, and the eyelet, guide and slip eyes haven't been printed.
+> Expect the thread, tube and rod clearances to need tuning for your
+> printer.
 
-A weighted stand for anything from an ordinary spool to a 16 oz cone, with
-a guide that leads the thread up and off the top. Thread pulled off the top
-of a spool doesn't need the spool to turn, so the spool sits still. It drops
+A weighted stand for anything from an ordinary spool to a half-pound cone
+(or, set larger, a 16 oz cone), with a guide that leads the thread up and
+off the top. Thread pulled off the top of a spool doesn't need the spool
+to turn, so the spool sits still. It drops
 onto a post that tapers in a smooth, concave curve from 20 mm at its foot to
 a 5 mm tip, and wedges wherever its core fits.
 
@@ -36,11 +38,12 @@ a 5 mm tip, and wedges wherever its core fits.
   the thread runs over it, and printed lying flat, so it comes out round.
 - **A lower eye.** A second, narrower, horizontal eye between the spool and
   the ring keeps the thread from twisting as it comes off. It's on a collar
-  of its own at a fixed height, 9" above the base, clear of an 8" cone,
-  and swings aside when you change a cone.
+  of its own at a fixed height, 160 mm above the base, clear of a
+  half-pound cone, and swings aside when you change a cone.
 - **Five kinds of eye.** Each eye can be printed closed, or printed with a
-  slanted slot the thread slips into from the side, or made to take a #00
-  brass grommet (3/16" bore), a ceramic textile eyelet, or a screw-on
+  slanted slot the thread slips into from the side, or made to take a
+  brass grommet (#00 to #2, or your own size), a ceramic textile eyelet,
+  or a screw-on
   ceramic slip-in guide. The bought ones wear far better than plastic.
 - **Pegs for spools that must turn.** Stack-wound spools and bobbins should
   turn as they unwind, not have the thread pulled off their ends. A cap
@@ -52,11 +55,11 @@ a 5 mm tip, and wedges wherever its core fits.
   - **Printed:** two printed tubes, one sliding and turning inside the
     other, locked by a hand knob. Loosen it, and the ring can be raised
     and aimed toward the machine at once. The ring's center sets anywhere
-    from about 330 to 490 mm above the table, and a line on the inner tube
+    from about 250 to 375 mm above the table, and a line on the inner tube
     marks how far it can safely extend.
   - **Steel rod:** a bought rod, cut to the height that suits your machine,
     with the arm on a collar that slides on it. On a 400 mm rod, the ring
-    sets from about 65 to 395 mm.
+    sets from about 230 to 395 mm.
 - **Printed without supports.** Every part has its ceilings at 45° or
   steeper. The base prints upside down; the tubes and the rod's guide print
   lying down, so they're strong along their length.
@@ -76,8 +79,9 @@ a 5 mm tip, and wedges wherever its core fits.
   and cap are the files named `thread_stand_rod_…`.
 - Three M5 × 20 hex bolts and three M5 hex nuts.
 - For the peg cap: 3/16" steel or brass rod, 70 mm for each peg.
-- For eyes of bought parts, if you choose them: #00 brass grommets with
-  their washers and a #00 setting tool; ceramic eyelets; or ceramic
+- For eyes of bought parts, if you choose them: brass grommets with their
+  washers and a setting tool of the same size (the lower eye defaults to
+  a #00); ceramic eyelets; or ceramic
   slip-in guides, each with an M4 screw and nut.
 - Ballast: dry sand, or steel shot or BBs.
 - For the rod mast, a steel rod 1/4" (or 6 mm) across: a 36" rod from a
@@ -99,7 +103,8 @@ a fully printed mast, with the steel rod as an option: first two poles on
 a dovetail, then a telescoping mast of two printed tubes, so that the ring
 and the lower eye each turn about their own half. The lower eye, the lined
 eyes and the pegs for turning spools came from a commercial stand a sewist
-friend uses. The design, the OpenSCAD
+friend uses, and the present, smaller defaults from the second stand he
+built, for her. The design, the OpenSCAD
 model, this README and the User's Guide were written by Claude
 (Anthropic) at his direction.
 

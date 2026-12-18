@@ -45,7 +45,7 @@ show_low_a = 0; // [-180 : 5 : 180]
 
 /* [Spools] */
 // Largest spool or cone to stand on the base (diameter at its foot)
-max_spool_d = 110; // [60 : 1 : 160]
+max_spool_d = 95; // [60 : 1 : 160]
 // Clearance between that spool and the rod
 spool_rod_clear = 6; // [2 : 0.5 : 20]
 
@@ -66,7 +66,7 @@ post_pin_d = 0; // [0 : 0.1 : 3]
 
 /* [Base] */
 // Diameter of the base
-base_d = 140; // [100 : 1 : 220]
+base_d = 120; // [100 : 1 : 220]
 // Height of the base
 base_h = 40; // [25 : 0.5 : 60]
 // Outer wall
@@ -86,7 +86,7 @@ foot_depth = 1.5; // [0.5 : 0.25 : 4]
 
 /* [Ballast cap] */
 // Thread diameter of the cap (the filling hole)
-cap_d = 90; // [40 : 1 : 150]
+cap_d = 80; // [40 : 1 : 150]
 // Cap thread length
 cap_len = 8; // [5 : 0.5 : 15]
 // Cap thread pitch
@@ -126,14 +126,14 @@ mast = "printed"; // [printed, rod]
 mast_socket = 30; // [10 : 1 : 55]
 
 /* [Printed mast] */
-// The outer tube, standing in the base: length (300 fits across a 256 mm bed's diagonal)
-tube_len = 300; // [150 : 1 : 340]
+// The outer tube, standing in the base: length (220 lies straight across a 256 mm bed; 300 fits only across its diagonal)
+tube_len = 220; // [150 : 1 : 340]
 // Its outside diameter
-tube_od = 30; // [22 : 0.5 : 45]
-// The inner tube (solid), sliding and turning inside: length (it carries the arm, so 245 is about the most a 256 mm bed takes)
-inner_len = 245; // [150 : 1 : 340]
+tube_od = 25; // [22 : 0.5 : 45]
+// The inner tube (solid), sliding and turning inside: length (it carries the arm, so about 245 is the most a 256 mm bed takes)
+inner_len = 210; // [150 : 1 : 340]
 // Its diameter
-inner_d = 22; // [14 : 0.5 : 36]
+inner_d = 17; // [14 : 0.5 : 36]
 // Clearance round it in the outer tube, each side
 tube_clear = 0.3; // [0.1 : 0.05 : 0.8]
 // Least overlap of the tubes (the inner tube is marked there)
@@ -161,7 +161,7 @@ arm_t = 8; // [4 : 0.5 : 15]
 // Arm depth, top to bottom
 arm_h = 10; // [6 : 0.5 : 20]
 // Inside diameter of the ring, at its narrowest
-eye_d = 10; // [4 : 0.5 : 20]
+eye_d = 20; // [4 : 0.5 : 30]
 // Width of the ring round it
 ring_w = 4; // [2.5 : 0.25 : 8]
 // How far the ring's center reaches past the post's axis, away from the
@@ -176,12 +176,12 @@ ring_style = "closed"; // [closed, slip, grommet, eyelet, guide]
 /* [Lower eye] */
 // A second, horizontal eye on a collar on the mast, between the spool and the ring
 lower_eye = true;
-// Its height above the base's top (9" = 229 mm clears an 8" cone)
-low_eye_h = 229; // [60 : 1 : 400]
+// Its height above the base's top (160 mm clears a half-pound cone; 229 mm, 9", clears an 8" cone)
+low_eye_h = 160; // [60 : 1 : 400]
 // Its inside diameter, unlined (narrower than the ring, to keep the thread from twisting)
 low_eye_d = 5; // [3 : 0.25 : 10]
 // Its style: the same choices as the ring's
-low_style = "closed"; // [closed, slip, grommet, eyelet, guide]
+low_style = "grommet"; // [closed, slip, grommet, eyelet, guide]
 // Thickness of its arm and of the tab round the eye
 low_tab_t = 6; // [3 : 0.5 : 12]
 // Width of its arm
@@ -219,12 +219,15 @@ peg_cap_grip = 0.2; // [-0.2 : 0.05 : 0.6]
 slip_w = 1.2; // [0.6 : 0.1 : 2.5]
 // Slip: the slot's slant from the eye's axis (a thread pulled straight through can't follow it out)
 slip_tilt = 45; // [25 : 5 : 60]
-// Grommet (#00, 3/16" ID): hole for its barrel
-grommet_hole = 5.8; // [4.5 : 0.1 : 7.5]
-// The plastic it's set through (a #00 takes up to 1.6 mm)
-grommet_web = 1.5; // [0.8 : 0.1 : 1.6]
-// Counterbore on the washer side, for the washer and the setting tool
-grommet_cb_d = 13; // [10 : 0.5 : 18]
+// Grommet: its trade size (#00 is 3/16" ID, #0 1/4", #1 9/32", #2 3/8"),
+// or custom, to set the three sizes below yourself
+grommet_size = "#00"; // [#00, #0, #1, #2, custom]
+// Custom grommet: hole for its barrel (the barrel's outside diameter, plus 0.5 or so)
+grommet_hole = 5.8; // [4 : 0.1 : 14]
+// Custom grommet: the plastic it's set through (no more than the grommet's rated material thickness)
+grommet_web = 1.5; // [0.8 : 0.1 : 4]
+// Custom grommet: counterbore on the washer side, for the washer and the setting tool (the washer's diameter, plus 2 or so)
+grommet_cb_d = 13; // [8 : 0.5 : 30]
 // Ceramic eyelet: shank diameter (default: Eldon B-051-AW, 4.8 mm bore)
 cer_shank_d = 9.5; // [3 : 0.1 : 16]
 // Its flange's diameter
@@ -312,7 +315,18 @@ il_w    = nut_af + tube_nut_slack + 5;                        // its width
 g_clear = arm_h + gusset + 2;
 bore_len = inner_len - g_clear;                             // the outer tube's bore, from its top
 // a liner's outside: what the plastic round it has to clear
-function liner_od(st) = st == "grommet" ? grommet_cb_d : st == "eyelet" ? max(cer_shank_d + cer_fit, cer_flange_d + 0.3) : 0;
+// Grommets by trade size: [hole for the barrel, plastic set through,
+// washer-side counterbore]. The hole is the size's punch (3/16", 1/4",
+// 9/32", 3/8") plus 1 mm, about 0.5 mm over the barrel; the web is about
+// three-quarters of the size's rated material thickness; the counterbore
+// is the flange's diameter (0.425", 0.545", 0.682", 0.815") plus 2.2 mm.
+grommet_table = [["#00", 5.8, 1.5, 13], ["#0", 7.4, 2.0, 16], ["#1", 8.2, 2.2, 19.5], ["#2", 10.5, 2.5, 23]];
+g_row   = [for (r = grommet_table) if (r[0] == grommet_size) r];
+g_hole  = len(g_row) ? g_row[0][1] : grommet_hole;
+g_web   = len(g_row) ? g_row[0][2] : grommet_web;
+g_cb    = len(g_row) ? g_row[0][3] : grommet_cb_d;
+g_id    = grommet_size == "#00" ? "3/16\"" : grommet_size == "#0" ? "1/4\"" : grommet_size == "#1" ? "9/32\"" : grommet_size == "#2" ? "3/8\"" : "custom";
+function liner_od(st) = st == "grommet" ? g_cb : st == "eyelet" ? max(cer_shank_d + cer_fit, cer_flange_d + 0.3) : 0;
 ring_or = max(eye_d / 2 + ring_w, liner_od(ring_style) / 2 + 2);
 low_r   = max(low_eye_d / 2 + 3, liner_od(low_style) / 2 + 2);  // the lower eye's tab, round the eye
 gd_pad  = gd_d + 4;                                         // the guide's pad: across the guide
@@ -386,7 +400,7 @@ assert(!printed || min_overlap > il_z + 10, "min_overlap must cover the inner tu
 assert(!printed || bore_len <= tube_len - 5, "the inner tube is too long for the outer: lower inner_len or raise tube_len");
 assert(!printed || !lower_eye || lc_z + low_col_h <= outer_top - il_len - 2, "the lower eye's collar reaches the inner tube's lock: lower low_eye_h, or lengthen tube_len");
 assert(!printed || !lower_eye || lc_z >= base_h + 2, "low_eye_h is too low for its collar");
-assert(low_style != "grommet" || low_tab_t >= grommet_web, "low_tab_t must be at least grommet_web");
+assert(low_style != "grommet" || low_tab_t >= g_web, "low_tab_t must be at least the grommet's web");
 assert(gd_ap_x > gd_hole_x + gd_hole_d / 2 + gd_ap_d / 2 || gd_ap_z > gd_ap_d / 2, "the guide's aperture and mounting hole overlap: check gd_ap_x and gd_hole_x");
 assert(gd_ap_z - gd_pocket > gd_ap_d / 2 + 0.5, "the guide's aperture would be in its pocket: raise gd_ap_z or lower gd_pocket");
 for (e = [["ring", arm_t, ring_style], ["lower eye", low_tab_t, low_style]])
@@ -394,7 +408,7 @@ for (e = [["ring", arm_t, ring_style], ["lower eye", low_tab_t, low_style]])
         echo(str("WARNING: the ", e[0], "'s slip slot is too shallow a slant for its thickness to hold the thread: raise slip_tilt or narrow slip_w"));
 assert(peg_cap_d / 2 - peg_socket > post_top_d / 2 + pc_cl + 1.2, "peg_socket is too deep for peg_cap_d");
 assert(peg_cap_d / 2 > post_bot_d / 2 + pc_cl + 2, "peg_cap_d is too small over the post's foot");
-assert(grommet_cb_d > grommet_hole + 3, "grommet_cb_d must clear the grommet");
+assert(g_cb > g_hole + 3, "the grommet's counterbore must clear the grommet");
 assert(!lower_eye || eye_lo - arm_h / 2 - ring_or > base_h + low_eye_h + low_tab_t / 2 + 5, "the ring at its lowest comes down to the lower eye");
 assert(cone_top <= z_cham, str("the ballast funnel doesn't fit; raise base_h to ", ceil(cone_top + base_top)));
 assert(cap_r + cap_lip + 3 < r_in, "the cap is too large for the base");
@@ -426,7 +440,8 @@ echo(str("Peg cap: ", pegs, " pegs of ", peg_d, " mm steel rod (3/16\" at the de
          peg_len + peg_socket, " mm long; they stand ", round(base_h + pc_z + pc_pz), " mm above the table"));
 for (e = [["Ring", ring_style], ["Lower eye", low_style]]) if (e[0] == "Ring" || lower_eye) {
     st = e[1];
-    if (st == "grommet") echo(str(e[0], ": a #00 brass grommet with its washer (3/16\" ID), set through ", grommet_web, " mm"));
+    if (st == "grommet") echo(str(e[0], ": a ", grommet_size == "custom" ? "custom" : str(grommet_size, " (", g_id, " ID)"),
+                                  " brass grommet with its washer, in a ", g_hole, " mm hole, set through ", g_web, " mm"));
     if (st == "eyelet") echo(str(e[0], ": a ceramic eyelet, ", cer_shank_d, " mm shank, ", cer_flange_d, " mm flange"));
     if (st == "guide") echo(str(e[0], ": a ceramic slip-in guide, ", gd_w, " x ", gd_h, " x ", gd_d, " mm, on an M4 x ", gd_stock,
                                 " screw (at least ", ceil(gd_screw), " mm) and nut"));
@@ -700,8 +715,8 @@ module arm_ring(L, xf, zt, y0, g = gusset, up = -1) {
 // through the plate.
 module eye_bore(t, d, st, dir = 0) {
     if (st == "grommet") {
-        translate([0, 0, -t / 2 - eps]) cylinder(d = grommet_hole, h = t + 2 * eps);
-        translate([0, 0, -t / 2 + grommet_web]) cylinder(d = grommet_cb_d, h = t - grommet_web + eps);
+        translate([0, 0, -t / 2 - eps]) cylinder(d = g_hole, h = t + 2 * eps);
+        translate([0, 0, -t / 2 + g_web]) cylinder(d = g_cb, h = t - g_web + eps);
     } else if (st == "eyelet") {
         translate([0, 0, -t / 2 - eps]) cylinder(d = cer_shank_d + cer_fit, h = t + 2 * eps);
         translate([0, 0, t / 2 - cer_flange_t]) cylinder(d = cer_flange_d + 0.3, h = cer_flange_t + eps);
@@ -1009,7 +1024,7 @@ module layout() {
     if (printed) {
         // in front of the base, lying along X
         translate([-R - 20, -R - 100, 0]) rotate(-90) tube_outer_print();
-        translate([-R - 20, -R - 140 - arm_L - ring_or, 0]) rotate(-90) tube_inner_print();
+        translate([-R - 40 - to_r, -R - 120 - in_r, 0]) rotate(-90) tube_inner_print();
     } else {
         translate([-R - 20, 0, 0]) guide_print();
         translate([xk, 2 * (knob_d + 6), 0]) rod_cap();

@@ -1,6 +1,6 @@
 # Thread Stand — User's Guide
 
-Version 2.8 (partly tested: see the README)
+Version 3.0 (tested: see the README)
 
 The Thread Stand was made at the request of Bob Drzyzgula. The design, the
 OpenSCAD model and this guide were written by Claude (Anthropic) at his
@@ -22,8 +22,10 @@ direction.
 ## 1. What it is
 
 A stand that holds a spool or cone of thread beside a sewing machine or
-serger, and leads the thread up through a ring above it. It takes anything
-from an ordinary stack-wound spool to a 16 oz cone.
+serger, and leads the thread up through a ring above it. At the default
+settings it takes anything from an ordinary stack-wound spool to a
+half-pound (8 oz) cone; set larger, it takes a 16 oz cone (see "A larger
+stand" below).
 
 - The **base** is hollow and filled with ballast through a threaded
   **cap** underneath.
@@ -45,9 +47,26 @@ from an ordinary stack-wound spool to a 16 oz cone.
 - Three **knobs** on M5 bolts lock the mast in the base, the inner tube or
   the guide, and the lower eye's collar.
 
-At the default settings the base is 140 mm across and 40 mm tall, 173 mm
-long including the printed mast's boss (149 with the rod's). Spools up to
-110 mm across stand clear of the mast.
+At the default settings the base is 120 mm across and 40 mm tall, 150 mm
+long including the printed mast's boss (132 with the rod's). Spools up to
+95 mm across stand clear of the mast.
+
+### A larger stand
+
+The defaults make a compact stand, which suits most machines and prints
+easily: both tubes lie straight across a 256 mm bed. The first stand was
+larger, for cones up to 16 oz. These settings make it again:
+
+| Setting | Default | Larger |
+|---|---|---|
+| `base_d` | 120 | 140 |
+| `max_spool_d` | 95 | 110 |
+| `cap_d` | 80 | 90 |
+| `tube_len`, `tube_od` | 220, 25 | 300, 30 |
+| `inner_len`, `inner_d` | 210, 17 | 245, 22 |
+| `low_eye_h` | 160 | 229 (9", clear of an 8" cone) |
+
+The 300 mm outer tube fits only across a 256 mm bed's diagonal.
 
 ## 2. How it works
 
@@ -91,13 +110,14 @@ The base is a shell with a 3 mm wall and a 4 mm top. Six ribs run from the
 post's socket to the wall, both to stiffen it and to stop the ballast from
 surging when the stand is bumped. The ballast chamber narrows at 45° toward
 the filling hole underneath, so the whole base prints upside down without
-supports. The hole takes a 90 mm cap on a two-start thread. The cap seats
+supports. The hole takes an 80 mm cap on a two-start thread. The cap seats
 flush in a counterbore, and has a coin slot. OPEN and CLOSE arrows are
 engraved on its face, the right way round for its thread (`cap_hand`);
 they read from outside, with the stand on its back.
 
-At the default size the chamber holds about 250 cm³. That's about 0.4 kg
-of dry sand, or about 1.2 kg of steel shot or BBs. Use something dry and
+At the default size the chamber holds about 180 cm³. That's about 0.3 kg
+of dry sand, or about 0.8 kg of steel shot or BBs (the console report
+gives the figures for your settings). Use something dry and
 inert: sand, steel shot or BBs. Rice and beans attract insects, and lead
 shot is a hazard to handle.
 
@@ -109,9 +129,9 @@ and presses on the mast.
 
 ![The printed parts](../images/render_parts.png)
 
-Two printed tubes, one sliding inside the other. The **outer tube**, 30 mm
-across and 300 mm long, stands in the base. The **inner tube**, solid,
-22 mm across and 245 mm long, slides inside it, and carries the arm and
+Two printed tubes, one sliding inside the other. The **outer tube**, 25 mm
+across and 220 mm long, stands in the base. The **inner tube**, solid,
+17 mm across and 210 mm long, slides inside it, and carries the arm and
 ring at its top. Because both are round, the inner tube turns as well as
 slides: loosen the knob at the outer tube's top, and you can set the
 ring's height and aim it toward the machine in one go. Leave the knob just
@@ -124,8 +144,8 @@ outer tube's top. At the other end, a line round the inner tube, 60 mm
 from its foot (`min_overlap`), marks how far it may come out: keep the
 line inside the outer tube.
 
-The ring's center sets anywhere from about 330 mm (inner tube resting) to
-490 mm (at the line) above the table.
+The ring's center sets anywhere from about 250 mm (inner tube resting) to
+375 mm (at the line) above the table.
 
 **How they print.** Both tubes print lying down. A tube printed upright is
 weak across its layers, which is just how a tumble loads it, and couldn't
@@ -137,13 +157,13 @@ the inner tube rides on the round part. The inner tube's arm lies flush
 with its flat, so the ring lies flat on the bed and comes out round, and
 a web fills between the arm and the flat, so the arm's whole side, gusset
 and all, lies on the bed with it. That
-puts the ring 6 mm off the inner tube's axis, across the arm, so the mast
-stands 6 mm off the post's line the other way, which brings the ring over
-the post.
+puts the ring off the inner tube's axis, across the arm (3.5 mm at the
+defaults), so the mast stands as far off the post's line the other way,
+which brings the ring in line with the post.
 
-The outer tube, 300 mm long, fits across the diagonal of a 256 mm bed. The
-inner tube, with its arm, is an L about 250 mm by 96 mm, which fits
-straight. The console report warns if either is set too long.
+At the defaults both lie straight across a 256 mm bed: the outer tube is
+220 mm long, and the inner tube, with its arm, is an L about 220 by
+135 mm. The console report warns if either is set too long.
 
 ### The steel-rod mast
 
@@ -156,12 +176,12 @@ a teardrop pointed upward so the bore prints without support. The rod rides
 on the round part of the teardrop. Loosen its knob and it turns on the rod
 too.
 
-On a 400 mm rod the ring's center sets from about 300 to 395 mm above the
+On a 400 mm rod the ring's center sets from about 230 to 395 mm above the
 table, above the lower eye's collar (without the lower eye, from 65 mm).
 
 ### The ring
 
-The ring is a closed circle, 10 mm across inside, standing upright at the
+The ring is a closed circle, 20 mm across inside, standing upright at the
 end of the arm. The arm reaches out past the post, away from the mast: by
 default, the ring's outer edge is over the base's edge. `ring_reach` sets
 how far the ring's center is past the post's axis (0 puts it right over
@@ -176,7 +196,7 @@ never runs over a sharp edge. Because the ring's parts print lying down,
 it lies flat on the bed and comes out round.
 
 The arm turns about the mast, not about the ring, so turning it to aim the
-ring moves the ring off the post's center: at 30° it's about 40 mm off. A
+ring moves the ring off the post's center: at 30° it's about 60 mm off. A
 little of that does no harm; keep the ring near the post for sewing.
 
 A printed ring will wear, slowly, with heavy use. Polyester thread pulled
@@ -186,8 +206,9 @@ line it (see "Eye styles" below).
 ### The lower eye
 
 A second eye, horizontal and narrower (5 mm), sits between the spool and
-the ring, at a fixed height: 229 mm (9") above the base's top by default
-(`low_eye_h`), just clear of an 8" cone standing on the base. The thread
+the ring, at a fixed height: 160 mm above the base's top by default
+(`low_eye_h`), clear of a half-pound cone standing on the base (229 mm,
+9", clears an 8" cone). The thread
 comes up off the spool, through the lower eye, and up to the ring. The
 lower eye keeps the thread from twisting and ballooning on its way to the
 ring, which matters most for fine work such as topstitching.
@@ -204,7 +225,7 @@ bed, so the eye and the collar's bore come out round.
 Each eye has five styles, set separately: `ring_style` for the ring and
 `low_style` for the lower eye.
 
-- **closed** (the default): the printed eye, a closed circle. You thread
+- **closed** (the ring's default): the printed eye, a closed circle. You thread
   it by passing the thread's end through.
 - **slip**: printed, with a slot the thread slips into from the side, so
   you needn't find its end, as on the ceramic guides. The slot goes right
@@ -216,12 +237,31 @@ Each eye has five styles, set separately: `ring_style` for the ring and
   opens upward: the thread bears on the ring's lower side, where it bends
   toward the machine, so it pulls away from the slot. On the lower eye it
   opens away from the mast. A 45° slant prints without support.
-- **grommet**: a #00 brass grommet, 3/16" bore, set with its washer as in
-  canvas. Its rolled edges give the thread a smooth path. The eye is
-  thinned to 1.5 mm where the grommet goes through (a #00 takes up to
-  1.6 mm), with a counterbore on the top side, as printed, for the washer
-  and the setting tool. The flange goes on the flat face, the one that
-  was on the bed.
+- **grommet** (the lower eye's default): a brass grommet, set with its
+  washer as in canvas. Its rolled edges give the thread a smooth path.
+  Choose its trade size with `grommet_size`: #00 (3/16" bore, the
+  default), #0 (1/4"), #1 (9/32") or #2 (3/8"). For each, the eye has a
+  hole for the grommet's barrel, is thinned where the grommet goes
+  through to about three-quarters of the thickness that size is rated
+  to grip, and has a counterbore on the top side, as printed, for the
+  washer and the setting tool:
+
+  | Size | Bore | Hole | Thinned to | Counterbore |
+  |---|---|---|---|---|
+  | #00 | 3/16" | 5.8 | 1.5 | 13 |
+  | #0 | 1/4" | 7.4 | 2.0 | 16 |
+  | #1 | 9/32" | 8.2 | 2.2 | 19.5 |
+  | #2 | 3/8" | 10.5 | 2.5 | 23 |
+
+  The hole is the size's standard punch plus 1 mm, about 0.5 mm over the
+  barrel; the counterbore is the flange's diameter plus 2.2 mm. Grommets
+  sold by a nominal size rather than a trade number vary: a "1/4"" grommet
+  from Walmart measured 7 mm bore, 7.6 mm barrel and 14 mm flange, close
+  to a #1. For those, set `grommet_size` to *custom* and set the hole
+  (`grommet_hole`, the barrel plus 0.5 mm or so), the thickness
+  (`grommet_web`) and the counterbore (`grommet_cb_d`, the washer plus
+  2 mm or so) from your own grommet. The flange goes on the flat face,
+  the one that was on the bed.
 - **eyelet**: a round ceramic eyelet of the kind textile machinery uses,
   made for exactly this. They come in many sizes, so the socket is set by
   the eyelet's dimensions (see "Eye styles" in the settings). The defaults
@@ -285,8 +325,8 @@ tumble.
 | Base | Upside down, as exported | No supports. 5 or 6 walls, and 25 to 40% gyroid or cubic infill, for strength in a fall. A base dropped onto concrete, warm from the printer, broke at the mast boss's outer corner, over the nut's slot, which runs the full height; version 1.5 doubled the wall there (`boss_wall`, 6 mm). The printed-mast base and the rod base differ only in their socket. |
 | Cap | Rim down, as exported | No supports. |
 | Post | Upright, thread down, as exported | No supports. A 45° collar under the foot carries most of its overhang beyond the thread; the base has a shallow groove under the rest, so a little droop there doesn't hold the post up. Use 5 or more walls so the 5 mm tip is solid plastic. Print slowly near the tip, or print two at once, so each layer has time to cool. |
-| Outer tube | Lying down, its lock's boss up, as exported | No supports. 300 mm long: lay it across the bed's diagonal. 4 walls. Its nut slot lies on its side, with a bridged roof, so it gets extra room (`tube_nut_slack`); if a nut still won't go in, raise that rather than filing the nut. |
-| Inner tube | Lying down, the ring flat on the bed, as exported | No supports. About 250 by 96 mm: lay it straight. 4 walls. |
+| Outer tube | Lying down, its lock's boss up, as exported | No supports. At the default 220 mm it lies straight across the bed; a 300 mm tube must go across the diagonal. 4 walls. Turn it so the lock end's open bore faces the part-cooling fan, which helps the nut slot's bridged roof. Its nut slot lies on its side, with a bridged roof, so it gets extra room (`tube_nut_slack`); if a nut still won't go in, raise that rather than filing the nut. |
+| Inner tube | Lying down, the ring flat on the bed, as exported | No supports. About 220 by 135 mm. 4 walls. |
 | Guide (rod) | On its side, knob face up, as exported | No supports. |
 | Lower eye | Upside down, its arm on the bed, as exported | No supports. The eye and the collar's bore come out round. |
 | Peg cap | Upright, as exported | No supports. The pegs' sockets are teardrops, pointed up. |
@@ -309,7 +349,8 @@ rocking.
    collar's foot), and one into the lower eye's collar, from its foot.
 3. **Eyes**, if you're using bought parts. *Grommets:* put the grommet
    through the eye from its flat face (the face that was on the bed), the
-   washer over it in the counterbore, and set it with a #00 setting tool,
+   washer over it in the counterbore, and set it with a setting tool of
+   the same size,
    backing the flat face on the tool's anvil. Tap gently: it's plastic,
    not canvas. *Eyelets:* press the eyelet in from the counterbore side,
    flange down into it, with a drop of glue if it's loose. *Guides:* push
@@ -396,7 +437,7 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `max_spool_d` | 110 | Largest spool or cone, across its foot, that stands clear of the mast. Sets how far the mast stands from the post. |
+| `max_spool_d` | 95 | Largest spool or cone, across its foot, that stands clear of the mast. Sets how far the mast stands from the post. |
 | `spool_rod_clear` | 6 | Clearance between that spool and the mast |
 
 ### Post
@@ -414,7 +455,7 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `base_d`, `base_h` | 140, 40 | Diameter and height |
+| `base_d`, `base_h` | 120, 40 | Diameter and height |
 | `base_wall`, `base_top` | 3, 4 | Wall and top thickness |
 | `ribs`, `rib_t` | 6, 2.4 | Ribs inside the chamber |
 | `base_chamfer` | 2 | Chamfer on the outer edges |
@@ -424,7 +465,7 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `cap_d`, `cap_len`, `cap_pitch` | 90, 8, 3 | Thread diameter (the filling hole), length and pitch; two starts |
+| `cap_d`, `cap_len`, `cap_pitch` | 80, 8, 3 | Thread diameter (the filling hole), length and pitch; two starts |
 | `cap_lip`, `cap_lip_t` | 2, 1.6 | The rim that seats flush in a counterbore |
 | `cap_slot_w` | 3 | Coin slot width (0 for none) |
 | `cap_hand` | right | The cap's thread, right- or left-hand; the base's hole follows it |
@@ -451,8 +492,8 @@ Rendering prints a short report:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `tube_len`, `tube_od` | 300, 30 | The outer tube: length and diameter |
-| `inner_len`, `inner_d` | 245, 22 | The inner tube (solid): length and diameter |
+| `tube_len`, `tube_od` | 220, 25 | The outer tube: length and diameter |
+| `inner_len`, `inner_d` | 210, 17 | The inner tube (solid): length and diameter |
 | `tube_clear` | 0.3 | Clearance round the inner tube, each side |
 | `min_overlap` | 60 | Least overlap of the tubes; the inner tube is marked there |
 | `tube_flat` | 1 | Depth of the flat along each tube's underside, as it prints |
@@ -471,7 +512,7 @@ Rendering prints a short report:
 | Setting | Default | Meaning |
 |---|---|---|
 | `arm_t`, `arm_h` | 8, 10 | The arm's thickness across (also the ring's) and its depth |
-| `eye_d` | 10 | Inside diameter of the ring, at its narrowest |
+| `eye_d` | 20 | Inside diameter of the ring, at its narrowest |
 | `ring_w` | 4 | Width of the ring round it |
 | `ring_reach` | -1 | How far the ring's center is past the post's axis, away from the mast, in mm. -1 puts its outer edge over the base's edge; 0 puts it over the post. A long arm warns if it may not fit the bed |
 | `gusset` | 15 | Gusset under the arm where it meets the mast |
@@ -482,9 +523,9 @@ Rendering prints a short report:
 | Setting | Default | Meaning |
 |---|---|---|
 | `lower_eye` | true | A second, horizontal eye on a collar on the mast |
-| `low_eye_h` | 229 | Its height above the base's top (9", clear of an 8" cone) |
+| `low_eye_h` | 160 | Its height above the base's top (160 clears a half-pound cone; 229, 9", an 8" cone) |
 | `low_eye_d` | 5 | Its inside diameter, unlined |
-| `low_style` | closed | Its style: the same choices as the ring's |
+| `low_style` | grommet | Its style: the same choices as the ring's |
 | `low_tab_t`, `low_arm_w` | 6, 12 | Its arm's thickness and width |
 | `low_col_h`, `low_col_clear` | 22, 0.4 | Its collar's height, and clearance on the mast |
 
@@ -494,9 +535,10 @@ Rendering prints a short report:
 |---|---|---|
 | `slip_w` | 1.2 | Slip: width of the slot |
 | `slip_tilt` | 45 | Slip: the slot's slant from the eye's axis |
-| `grommet_hole` | 5.8 | Hole for a #00 grommet's barrel |
-| `grommet_web` | 1.5 | The plastic it's set through (a #00 takes up to 1.6 mm) |
-| `grommet_cb_d` | 13 | Counterbore for the washer and the setting tool |
+| `grommet_size` | #00 | The grommet's trade size: #00, #0, #1, #2, or custom |
+| `grommet_hole` | 5.8 | Custom grommet: hole for its barrel |
+| `grommet_web` | 1.5 | Custom grommet: the plastic it's set through |
+| `grommet_cb_d` | 13 | Custom grommet: counterbore for the washer and the setting tool |
 | `cer_shank_d`, `cer_flange_d`, `cer_flange_t` | 9.5, 12.7, 1.5 | A ceramic eyelet's shank and flange (default: Eldon B-051-AW) |
 | `cer_fit` | 0.1 | Diametral clearance for its shank (0 or less to press it in) |
 | `gd_w`, `gd_h`, `gd_d` | 16.3, 12.3, 8.4 | A ceramic guide: width across the aperture's face, height from the mounting-hole face, depth along the aperture |
@@ -565,6 +607,16 @@ Rendering prints a short report:
   larger (`base_d`).
 
 ## 9. Version history
+
+- **3.0**: new defaults, from the stand built for Danielle, which prints
+  more easily and suits most machines better than the first: a 120 mm
+  base for spools and cones up to 95 mm across (a half-pound cone), an
+  80 mm cap, a 25 mm outer tube 220 mm long and a 17 mm inner tube 210 mm
+  long (both lie straight across a 256 mm bed), a 20 mm ring, and the
+  lower eye 160 mm above the base with a #00 grommet. "A larger stand"
+  gives the old settings, for 16 oz cones. The grommet's size is now a
+  choice (`grommet_size`: #00, #0, #1, #2 or custom), with wider ranges
+  for a custom grommet's hole, thickness and counterbore.
 
 - **2.8**: the pegs stand 60 mm out of the cap (`peg_len`), so they're
   cut 70 mm long. Pegs that length, in brass, hold every stack-wound spool
